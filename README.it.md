@@ -23,7 +23,7 @@ https://github.com/user-attachments/assets/cdaf1904-0587-4020-b312-bbb24921ab24
 npx skills add lorip01505/manuale-meccanica-ai -g
 ```
 
-Mette il manuale in tutti i progetti di Codex, Antigravity, Claude Code, Cursor e molti altri agenti; per sceglierli da riga di comando aggiungi per esempio `-a codex -a antigravity`. Riavvia l'agente e chiedi:
+Installa il manuale per tutti i tuoi progetti, negli agenti che trova sul computer: Codex, Antigravity, Claude Code, Cursor e molti altri. Per sceglierli tu aggiungi per esempio `-a codex -a antigravity`. Riavvia l'agente e chiedi:
 
 > Che foro passante e che coppia di serraggio servono per una vite M8 10.9?
 >
@@ -57,7 +57,7 @@ affermazioni controllate: 3 (errori 2, avvisi 1, giuste 0). Il resto del testo n
 ```
 <!-- check: on -->
 
-**Sa quali norme sono vive.** Tutte le 33 360 norme del registro ISO Open Data: vigenti, superate, ritirate o inventate. L'elenco si aggiorna da solo ogni settimana.
+**Sa quali norme sono vive.** Contiene tutto il registro ISO Open Data, più di 33 000 norme: vigenti, superate, ritirate. Un numero che non c'è è inventato. L'elenco si aggiorna da solo ogni settimana.
 
 <!-- check: off -->
 ```console
@@ -107,7 +107,7 @@ Controllato dalle prove automatiche a ogni modifica:
 
 - formule delle travi contro un modello a elementi finiti, proprietà delle sezioni contro un'integrazione numerica, un forzamento contro un esempio pubblicato;
 - accoppiamenti foro base e albero base tra loro, sezioni resistenti e diametri dei filetti contro le formule;
-- il controllo dei testi su 1 688 frasi per lingua generate dalle tabelle, alcune giuste e altre sbagliate apposta, più testi neutri che non devono dare allarmi;
+- il controllo dei testi su circa 1700 frasi per lingua generate dalle tabelle, alcune giuste e altre sbagliate apposta, più testi neutri che non devono dare allarmi;
 - le due lingue di ogni scheda: stessi numeri, stesse norme, stessi dati.
 
 Confrontato una volta con dati esterni: 4478 classi ISO 286 contro un programma indipendente, nessuna differenza; coppie entro il 2 % di una tabella VDI 2230 pubblicata per 284 valori su 288; tutte le 349 misure di O-ring AS568 contro il catalogo di un produttore. Il confronto ha trovato anche errori in tabelle pubbliche: sono annotati tra le fonti.

@@ -18,7 +18,7 @@ The right answers are not written in this folder as a list: `esame.py` computes 
 | Gemini 4 Carbon, medium effort | 24 | 1 | 5 | **30** | 23 |
 | Antigravity default model | 25 | 4 | 1 | **30** | 6 |
 
-Antigravity CLI 1.6.4, English questions, one run per case. All answers are in `results-2026-12-27.json`.
+Antigravity CLI 1.6.4, English questions, one run per case. In the memory runs no tool was called. The account had its own global rules active in both cases, so the number of tool calls depends on them too. All answers are in `results-2026-12-27.json`.
 
 ## How to read them
 

@@ -41,6 +41,22 @@ class Installazione(unittest.TestCase):
             self.assertFalse(arrivo.exists())
         self.assertIn("non c'era", self.installa("--rimuovi")[1])
 
+    def test_indicizza_ricostruisce_gli_indici(self):
+        self.installa()
+        arrivo = self.arrivi()[0]
+        indici = ("INDICE.md", "INDEX.md", "indice.json")
+        for nome in indici:
+            (arrivo / nome).unlink()
+        scheda = arrivo / "schede" / "it" / "09-costruzione-macchine" / "spine.md"
+        intatta = scheda.read_bytes()
+        scheda.write_bytes(intatta.replace(b"| 6 | 6.4 | 6.7 | 1.2 | 26.04 |", b"| 6 | 6.4 | 6.7 | 1.2 | 99 |"))
+        self.assertNotEqual(scheda.read_bytes(), intatta)
+        esito = subprocess.run([sys.executable, str(arrivo / "manuale.py"), "indicizza"], capture_output=True, text=True, encoding="utf-8", check=False)
+        self.assertEqual(esito.returncode, 0, esito.stderr)
+        for nome in indici:
+            self.assertEqual((arrivo / nome).read_bytes(), (SKILL / nome).read_bytes(), nome)
+        self.assertEqual(scheda.read_bytes(), intatta)
+
     def test_senza_antigravity_solo_la_cartella_comune(self):
         self.installa()
         self.assertTrue(self.arrivi()[0].exists())

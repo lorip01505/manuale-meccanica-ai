@@ -29,4 +29,5 @@ runs:
         if [ "$LANGUAGE_CODE" = "it" ]; then command=verifica; fi
         options="--github"
         if [ "$STRICT" = "true" ]; then options="$options --strict"; fi
-        python3 "$HANDBOOK" $command $options $FILES
+        python=$(command -v python3 || command -v python)
+        "$python" "$HANDBOOK" $command $options $FILES

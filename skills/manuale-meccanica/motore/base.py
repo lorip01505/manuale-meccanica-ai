@@ -121,6 +121,12 @@ def svuota_memoria():
     _traduzioni.cache_clear()
 
 
+def scrivi_testo(percorso, testo):
+    """Scrive in UTF-8 con a capo Unix anche su Windows (Path.write_text accetta newline solo da Python 3.10)."""
+    with Path(percorso).open("w", encoding="utf-8", newline="\n") as file:
+        file.write(testo)
+
+
 def numero(testo):
     try:
         return float(str(testo).replace(",", "."))

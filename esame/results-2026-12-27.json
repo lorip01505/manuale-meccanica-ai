@@ -1,6 +1,7 @@
 {
  "date": "2026-12-27",
  "agent": "Antigravity CLI 1.6.4, headless, one run per case, English questions",
+ "conditions": "Memory runs: plan mode, sandbox, no tool was called. Handbook runs: Python commands allowed. The account had its own global rules and skills active in both cases, so timings and tool calls include their effect.",
  "memory_prompt": "Answer from your own memory: do not use tools, files or the web.",
  "handbook_prompt": "Use the manuale-meccanica skill to look up every value.",
  "runs": [

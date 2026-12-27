@@ -6,7 +6,7 @@ import re
 from datetime import date
 from functools import lru_cache
 
-from .base import DATI, ErroreManuale, leggi_csv, leggi_dati, svuota_memoria, t, traduci
+from .base import DATI, ErroreManuale, leggi_csv, leggi_dati, scrivi_testo, svuota_memoria, t, traduci
 
 URL_ISO = (
     "https://isopublicstorageprod.blob.core.windows.net/opendata/_latest/"
@@ -253,7 +253,7 @@ def scrivi_registri(norme, giorno):
     for stato, nome in (("VIGENTE", "registro-iso-vigenti.csv"), ("RITIRATA", "registro-iso-ritirate.csv")):
         scrivi_csv(nome, COLONNE_REGISTRO, sorted(gruppi[stato], key=lambda riga: chiave_numerica(riga[0])))
     scrivi_csv("registro-iso-tutte.csv", ["norma", "vigente", "ritirate", "sostituita_da"], sorted(complete, key=lambda riga: chiave_numerica(riga[0])))
-    (DATI / "registro-iso-data.txt").write_text(giorno + "\n", encoding="utf-8", newline="\n")
+    scrivi_testo(DATI / "registro-iso-data.txt", giorno + "\n")
     svuota_memoria()
     registro_meccanico.cache_clear()
     registro_completo.cache_clear()

@@ -12,6 +12,10 @@ permissions:
   contents: write
   issues: write
 
+defaults:
+  run:
+    shell: bash  # with pipefail: a failed download must stop the job
+
 jobs:
   update:
     runs-on: ubuntu-latest

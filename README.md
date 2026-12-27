@@ -23,7 +23,7 @@ https://github.com/user-attachments/assets/2e136956-09b2-4a50-b9d8-1ca776f17dd7
 npx skills add lorip01505/manuale-meccanica-ai -g
 ```
 
-This puts the handbook in every project of Codex, Antigravity, Claude Code, Cursor and many other agents; to choose them on the command line add for example `-a codex -a antigravity`. Restart the agent, then just ask:
+This installs the handbook for all your projects, in the agents found on your computer: Codex, Antigravity, Claude Code, Cursor and many others. To choose them yourself add for example `-a codex -a antigravity`. Restart the agent, then just ask:
 
 > Which clearance hole and tightening torque for an M8 10.9 screw?
 >
@@ -57,7 +57,7 @@ statements checked: 3 (errors 2, warnings 1, correct 0). The rest of the text wa
 ```
 <!-- check: on -->
 
-**It knows which standards are alive.** All 33,360 standards in the ISO Open Data register: current, superseded, withdrawn, or made up. A workflow refreshes the list every week.
+**It knows which standards are alive.** It holds the whole ISO Open Data register, more than 33,000 standards: current, superseded, withdrawn. A number that is not there was made up. A workflow refreshes the list every week.
 
 <!-- check: off -->
 ```console
@@ -107,7 +107,7 @@ Checked by the tests at every change:
 
 - beam formulas against a finite element model, section properties against numerical integration, a press fit against a published example;
 - hole-basis and shaft-basis fits against each other, stress areas and thread diameters against their formulas;
-- the checker on 1,688 sentences per language generated from the tables, some right and some deliberately wrong, plus neutral text that must raise no alarm;
+- the checker on about 1,700 sentences per language generated from the tables, some right and some deliberately wrong, plus neutral text that must raise no alarm;
 - both languages of every sheet: same numbers, same standards, same data.
 
 Compared once with outside data: 4,478 ISO 286 classes against an independent program, no difference; torques within 2 % of a published VDI 2230 table for 284 of 288 values; all 349 AS568 O-ring sizes against a manufacturer's catalogue. The comparison also found mistakes in public tables: they are noted among the sources.

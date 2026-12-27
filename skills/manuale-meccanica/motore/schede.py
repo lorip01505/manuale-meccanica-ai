@@ -7,7 +7,7 @@ from functools import lru_cache
 
 from .base import (
     LINGUE, RADICE, SCHEDE, ErroreManuale, cartelle_personali, imposta_lingua, leggi_csv, lingua, numero,
-    solo_dati_pubblici, svuota_memoria, t, traduci,
+    scrivi_testo, solo_dati_pubblici, svuota_memoria, t, traduci,
 )
 from .norme import stato_norma
 from .tolleranze import scostamenti
@@ -296,7 +296,7 @@ COMANDI = (
 
 def scrivi_se_diverso(percorso, testo):
     if not percorso.exists() or percorso.read_text(encoding="utf-8") != testo:
-        percorso.write_text(testo, encoding="utf-8", newline="\n")
+        scrivi_testo(percorso, testo)
         return True
     return False
 
