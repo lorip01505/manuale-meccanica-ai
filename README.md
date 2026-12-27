@@ -225,4 +225,4 @@ Found a wrong number? That is the most useful issue you can open: [how to report
 
 ## Licence and thanks
 
-Code [MIT](LICENSE), sheets and data [CC BY 4.0](LICENSE-DATA). Based in part on ISO Open Data and on the open work of MechCopilot, iso-fasteners-db, standards-mcp-server, Vantech, kernelCAD, BenchReference and Longze Engineering: [notices](skills/manuale-meccanica/THIRD_PARTY_NOTICES.md). Not affiliated with ISO or with any publisher or manufacturer named here.
+Code [MIT](LICENSE), sheets and data [CC BY 4.0](LICENSE-DATA). Based in part on ISO Open Data and on the open work of MechCopilot, iso-fasteners-db, standards-mcp-server, Vantech, kernelCAD, BenchReference and Longze Engineering: [notices](skills/manuale-meccanica/THIRD_PARTY_NOTICES.md). Not affiliated with Hoepli, ISO, or any other publisher or manufacturer.

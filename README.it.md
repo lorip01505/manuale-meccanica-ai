@@ -226,4 +226,4 @@ Hai trovato un numero sbagliato? È la segnalazione più utile che puoi fare: [c
 
 ## Licenza e ringraziamenti
 
-Codice [MIT](LICENSE), schede e dati [CC BY 4.0](LICENSE-DATA). In parte si basa su ISO Open Data e sul lavoro aperto di MechCopilot, iso-fasteners-db, standards-mcp-server, Vantech, kernelCAD, BenchReference e Longze Engineering: [note](skills/manuale-meccanica/THIRD_PARTY_NOTICES.md). Nessun legame con ISO né con gli editori e i costruttori nominati.
+Codice [MIT](LICENSE), schede e dati [CC BY 4.0](LICENSE-DATA). In parte si basa su ISO Open Data e sul lavoro aperto di MechCopilot, iso-fasteners-db, standards-mcp-server, Vantech, kernelCAD, BenchReference e Longze Engineering: [note](skills/manuale-meccanica/THIRD_PARTY_NOTICES.md). Nessun legame con Hoepli, ISO né con altri editori o costruttori.
