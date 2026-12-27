@@ -1,0 +1,32 @@
+name: Mechanical handbook check
+description: Checks fits, torques, holes, bearings, materials and ISO standards cited in your documents against the handbook.
+author: lorip01505
+branding:
+  icon: check-circle
+  color: blue
+inputs:
+  files:
+    description: Files or patterns, separated by spaces, for example "docs/**/*.md README.md"
+    required: true
+  strict:
+    description: Fail on warnings too (withdrawn standards, superseded editions)
+    default: "false"
+  language:
+    description: Language of the messages, en or it
+    default: en
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        FILES: ${{ inputs.files }}
+        STRICT: ${{ inputs.strict }}
+        LANGUAGE_CODE: ${{ inputs.language }}
+        HANDBOOK: ${{ github.action_path }}/skills/manuale-meccanica/manuale.py
+      run: |
+        set -f
+        command=check
+        if [ "$LANGUAGE_CODE" = "it" ]; then command=verifica; fi
+        options="--github"
+        if [ "$STRICT" = "true" ]; then options="$options --strict"; fi
+        python3 "$HANDBOOK" $command $options $FILES

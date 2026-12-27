@@ -1,0 +1,46 @@
+---
+id: beams
+it: travi
+title: Beams in bending: maximum moments and deflections
+section: 08 Mechanics
+standards: []
+keywords: [beam, deflection, bending, bending moment, cantilever, simply supported, fixed ends, distributed load, point load, propped cantilever, sag, how much it bends]
+data: []
+check: A
+sources: [F00]
+---
+# Beams in bending
+
+> In short: σ = M / W, deflection ∝ L³ / (E·I) with a point load. Consistent units: N, mm, MPa.
+
+P point load in N, q distributed load in N/mm, L span in mm, E in MPa, I in mm⁴. All formulas have been rechecked by solving the beam equation numerically.
+
+## Formulas
+
+Direct calculation: `python manuale.py calc beam case=cantilever-end F=1000 L=500 section=IPE100`.
+
+| Case | Maximum M | Where | Maximum deflection | Where |
+|---|---|---|---|---|
+| cantilever, P at the tip | P·L | wall | P·L³ / (3·E·I) | tip |
+| cantilever, uniform q | q·L² / 2 | wall | q·L⁴ / (8·E·I) | tip |
+| simply supported, P at midspan | P·L / 4 | midspan | P·L³ / (48·E·I) | midspan |
+| simply supported, uniform q | q·L² / 8 | midspan | 5·q·L⁴ / (384·E·I) | midspan |
+| simply supported, P at distances a and b from the supports | P·a·b / L | under the load | P·b·(L² − b²)^1.5 / (9·√3·E·I·L), with b ≤ a | a √((L² − b²)/3) from the support far from the load |
+| fixed ends, P at midspan | P·L / 8 | ends and midspan | P·L³ / (192·E·I) | midspan |
+| fixed ends, uniform q | q·L² / 12 | ends | q·L⁴ / (384·E·I) | midspan |
+| propped cantilever, P at midspan | 3·P·L / 16 | wall | P·L³ / (107.3·E·I) | 0.553·L from the wall |
+| propped cantilever, uniform q | q·L² / 8 | wall | q·L⁴ / (184.6·E·I) | 0.578·L from the wall |
+
+## Example
+
+Cantilever IPE100, L = 500 mm, P = 1000 N. I = 171·10⁴ mm⁴, W = 34.2·10³ mm³, E = 210 000 MPa.
+M = 500 000 N·mm; σ = 14.6 MPa; deflection = 1000·500³ / (3·210000·171·10⁴) = 0.116 mm.
+
+## Limits of validity
+
+- Slender beams, L/h above 10; for stubby beams add the shear deflection.
+- A real wall always yields a little, so the real deflection is larger. In robot joints the compliance of the bearings often dominates.
+- Several loads: add the effects (elastic material, small displacements).
+- Permitted deflection depends on the function; common references L/300–L/500 for structures, much less for machines (check C).
+
+See [section properties](section-properties.md), [strength](strength.md), [steel sections](../09-machine-elements/steel-sections.md).

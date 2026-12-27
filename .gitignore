@@ -1,0 +1,8 @@
+# Personal data: manufacturers' catalogues, pages of the user's own handbook. Never publish them.
+/locale/
+/skills/manuale-meccanica/locale/
+
+__pycache__/
+*.pyc
+/video/.profilo-*/
+/video/*.mp4

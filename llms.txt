@@ -1,0 +1,21 @@
+# Manuale di meccanica
+
+> Mechanical engineering handbook for AI agents, in English and Italian: ISO 286 fits, general tolerances, threads, screws, tightening torque, holes, nuts, bearings, keys, circlips, pins, gears, timing belts, springs, O-rings, lead screws, heat-set inserts, press fits, steels, aluminium, plastics, hardness, beams, buckling, shafts, welds, steel sections, robot flanges, NEMA motors, machine safety, and the status of every ISO standard.
+
+How to use it from a chat that can only read web pages: open the index, pick **one** sheet, and add its path to the base address below. Quote the standard, the sheet and the check level (A two sources, B one source, C typical value). If the index does not list a topic, say so and do not invent values.
+
+Base address of the paths in the index: https://raw.githubusercontent.com/lorip01505/manuale-meccanica-ai/main/skills/manuale-meccanica/
+
+## Index
+
+- [English index](https://raw.githubusercontent.com/lorip01505/manuale-meccanica-ai/main/skills/manuale-meccanica/INDEX.md): 42 sheets by topic and keyword, data tables, standards
+- [Indice italiano](https://raw.githubusercontent.com/lorip01505/manuale-meccanica-ai/main/skills/manuale-meccanica/INDICE.md): le stesse 42 schede in italiano
+
+## Rules and sources
+
+- [Skill instructions](https://raw.githubusercontent.com/lorip01505/manuale-meccanica-ai/main/skills/manuale-meccanica/SKILL.md): rules and commands for agents that can run Python
+- [Sources](https://raw.githubusercontent.com/lorip01505/manuale-meccanica-ai/main/skills/manuale-meccanica/FONTI.md): where every value comes from
+
+## Optional
+
+- [Repository](https://github.com/lorip01505/manuale-meccanica-ai): installation, tests, licence

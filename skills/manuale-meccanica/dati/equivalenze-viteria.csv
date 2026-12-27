@@ -1,0 +1,42 @@
+elemento,UNI,DIN,ISO,verifica,fonti,nota
+vite testa cilindrica esagono incassato,5931,912,4762,A,F24 F25 F26,
+vite testa cilindrica ribassata esagono incassato,9327,7984,,A,F24 F25 F26,nessuna ISO con cava esagonale; ISO 14580 ha impronta Torx
+vite testa svasata piana esagono incassato,5933,7991,10642,A,F24 F25 F26,geometria testa diversa tra DIN 7991 e ISO 10642
+vite testa bombata esagono incassato,,,7380-1,B,F26,ISO 7380-2 con flangia
+vite testa esagonale parzialmente filettata,5737,931,4014,A,F25 F26,chiave diversa per M10 M12 M14 M22
+vite testa esagonale interamente filettata,5739,933,4017,A,F24 F25 F26,chiave diversa per M10 M12 M14 M22
+vite testa esagonale parz. filettata passo fine,5738,960,8765,A,F25 F26,
+vite testa esagonale tutto filetto passo fine,5740,961,8676,A,F24 F25 F26,
+grano esagono incassato estremità piana,5923,913,4026,A,F24 F25 F26,
+grano esagono incassato estremità conica,5927,914,4027,A,F24 F25 F26,
+grano esagono incassato estremità cilindrica,5925,915,4028,A,F24 F25,
+grano esagono incassato estremità a coppa,5929,916,4029,A,F24 F25,
+vite testa cilindrica con intaglio,6107,84,1207,A,F25 F26,
+vite testa svasata piana con intaglio,6109,963,2009,A,F24 F25 F26,
+vite testa cilindrica bombata impronta a croce,7687,7985,7045,A,F25 F26,
+vite testa svasata piana impronta a croce,7688,965,7046,A,F25 F26,
+vite autofilettante testa cilindrica croce,6954,7981,7049,A,F25 F26,
+vite autofilettante testa svasata croce,6955,7982,7050,A,F25 F26,
+dado esagonale normale,5588,934,4032,A,F24 F25 F26,altezza e chiave diverse: vedi dati/dadi.csv
+dado esagonale basso,5589,936,4035,A,F24 F25 F26,altezze diverse da ISO 4035
+dado autobloccante inserto nylon alto,7473,982,7040,A,F24 F25 F26,
+dado autobloccante inserto nylon basso,7474,985,10511,A,F24 F25 F26,altezze e chiavi diverse
+dado cieco a calotta,5721,1587,,A,F24 F25 F26,
+dado ad alette,5448,315,,A,F25 F26,
+rosetta piana,6592,125,7089,A,F24 F25 F26,ISO 7090 se smussata
+rosetta piana larga,6593,9021,7093-1,A,F24 F25 F26,
+rosetta elastica spaccata (grower),1751,127,,A,F25 F26,non è un antisvitamento affidabile: vedi scheda serraggio-viti
+rosetta dentellata,8842,6798,,A,F25 F26,
+anello elastico per alberi,7435,471,,A,F24 F25 F26,
+anello elastico per fori,7437,472,,A,F24 F25 F26,
+anello elastico radiale (benzing),7434,6799,,A,F24 F25 F26,
+linguetta a facce parallele,6604,6885,,A,F24 F25 F26,ISO/R 773:1969 ritirata
+linguetta a disco (Woodruff),6606,6888,,A,F24 F25,
+spina cilindrica temprata rettificata,6364,6325,8734,A,F24 F25,
+spina cilindrica non temprata,1707,7,2338,A,F24 F25,
+spina elastica spaccata,6873,1481,8752,A,F25 F26,
+spina conica,7283,1,2339,A,F24 F25,
+copiglia,1336,94,1234,A,F24 F25 F26,
+golfare maschio,2947,580,3266,A,F25 F26,
+barra filettata,,975,,B,F24,
+chiave a brugola,6753,911,2936,A,F24 F26,

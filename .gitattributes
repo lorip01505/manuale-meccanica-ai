@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.png binary
+*.mp4 binary
+skills/manuale-meccanica/dati/registro-iso-*.csv linguist-generated
+skills/manuale-meccanica/indice.json linguist-generated
+video/registro.js linguist-generated

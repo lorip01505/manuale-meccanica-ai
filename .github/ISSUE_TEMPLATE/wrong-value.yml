@@ -1,0 +1,24 @@
+name: Wrong value — Valore sbagliato
+description: A number, a formula or a standard in the handbook is wrong
+labels: [data]
+body:
+  - type: input
+    id: command
+    attributes:
+      label: Command or sheet — Comando o scheda
+      placeholder: "screw M8 10.9 / schede/en/09-machine-elements/bearings.md"
+    validations:
+      required: true
+  - type: input
+    id: value
+    attributes:
+      label: What it says, and what it should say — Che cosa dice, e che cosa dovrebbe dire
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Your source — La tua fonte
+      description: A link or the title, edition and page. Do not paste the text of a standard. — Un link, oppure titolo, edizione e pagina. Non incollare il testo di una norma.
+    validations:
+      required: true

@@ -1,0 +1,14 @@
+name: New topic — Nuovo argomento
+description: Something the handbook should cover
+labels: [topic]
+body:
+  - type: input
+    id: topic
+    attributes:
+      label: Topic — Argomento
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Free sources you know — Fonti libere che conosci

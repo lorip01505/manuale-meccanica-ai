@@ -1,0 +1,54 @@
+---
+name: manuale-meccanica
+description: Looks up verified mechanical engineering data and checks answers against it. Use whenever a reply needs or contains a standardised value - ISO 286 fits, general and geometrical tolerances, roughness, threads, screws, tightening torque, clearance and tap holes, counterbores, nuts, bearings, keys, circlips, pins, gears, timing belts, springs, O-rings, lead screws, heat-set inserts, press fits, steel, aluminium and plastic properties, hardness, beams, buckling, shafts, welds, robot flanges, NEMA motors, machine safety - or the status of an ISO, DIN or UNI standard. Manuale di meccanica - tolleranze, accoppiamenti, viti, coppie di serraggio, fori, cuscinetti, linguette, materiali, travi, norme vigenti o ritirate. Do not use for thermodynamics, fluid machinery, electronics, CAD commands or the full text of standards.
+license: MIT for code, CC-BY-4.0 for sheets and data
+compatibility: Python 3.9+ recommended, no packages, no network. Without Python read INDEX.md or INDICE.md.
+metadata:
+  version: "2.0.0"
+---
+
+# Mechanical engineering handbook — Manuale di meccanica
+
+Paths are relative to this folder. Every sheet and command exists in Italian and in English: use the user's language and answer in it.
+
+## Rules
+
+1. **Look it up, do not recall it.** Never write a standardised value from memory, even if you are sure.
+2. **Check your own draft.** Before delivering an answer or a document with numbers or standards, save the draft to a file and run `python manuale.py check draft.md` (or pipe it to `check -`). Fix every ERROR; fix or explain every WARNING. It judges only what it recognises.
+3. **Cite** standard with edition, sheet and check level. Example: “Ø25 H7 = +0.021 / 0 mm (ISO 286-2:2010, sheet iso286-fits, check A)”.
+4. **Check level C** means typical value: say so and do not use it for a safety decision.
+5. **Withdrawn standard**: point it out and give the replacement. Old drawings are read with the edition they cite.
+6. **Not covered**: say the handbook does not cover it, use at least two external sources and name them. Do not invent.
+7. The handbook does not replace the text of a standard for contracts, certification or the safety of people.
+
+## Commands
+
+Run from this folder, or give the full quoted path to `manuale.py`. Use `python3` if `python` is missing. The language of the command name decides the language of the reply.
+
+| Need | English | Italiano |
+|---|---|---|
+| any question: direct value plus the right sheet | `python manuale.py search "tightening torque M8 10.9"` | `cerca "coppia di serraggio M8 10.9"` |
+| check a text or a file | `check draft.md` | `verifica bozza.md` |
+| ISO 286 deviations and clearance | `fit 25 H7/g6` | `tolleranza 25 H7/g6` |
+| screw: holes, head, key, torque | `screw M8 10.9 --mu 0.12` | `vite M8 10.9 --mu 0.12` |
+| pipe or trapezoidal thread | `thread G1/2`, `thread Tr16x4` | `filetto G1/2` |
+| bearing | `bearing 6204`, `bearing d=20` | `cuscinetto 6204` |
+| key, circlip, pins | `key 25`, `circlip shaft 20`, `pin 6` | `linguetta 25`, `anello albero 20`, `spina 6` |
+| timing belt with pulley, O-ring, heat-set insert | `belt GT2 20`, `oring 20x2.5`, `insert M3` | `cinghia GT2 20`, `oring 20x2.5`, `inserto M3` |
+| NEMA motor, ISO 9409-1 robot flange | `motor 17`, `flange 50` | `motore 17`, `flangia 50` |
+| steel section, material, hardness | `section IPE200`, `material S355`, `hardness 45 HRC` | `profilo IPE200`, `materiale S355`, `durezza 45 HRC` |
+| is a standard current? equivalents | `standard ISO 2768`, `standard DIN 912` | `norma ISO 2768` |
+| read a sheet or one section | `read bearings life` | `leggi cuscinetti durata` |
+| calculations | `calc` lists them, `calc beam` shows the parameters | `calcola`, `calcola trave` |
+
+Calculations take `name=value` pairs in N, mm, MPa, N·m, for example `calc beam case=cantilever-end F=100 L=300 section=tube:30x2`. Available: beam, section, life, shaft, key, spring, weld, column, gears, belt, press-fit, lead-screw, expansion, engagement.
+
+Need many values? Run several commands in one shell call. Exit codes: 0 fine, 1 `check` found errors, 2 value not available (the message says why: report it).
+
+## Without Python
+
+Read `INDEX.md` (English) or `INDICE.md` (Italian), then open **one** sheet. Do not open the `dati/registro-iso-*.csv` files whole: search the number inside `dati/registro-iso-tutte.csv`. An ISO number missing there does not exist (only some documents withdrawn before 1990 are not in the register).
+
+## The user's own data
+
+Values from the user's catalogues and page numbers of their paper handbook live outside this folder and are merged automatically: `.manuale-meccanica/dati/<same file name>.csv`, `.manuale-meccanica/schede/*.md` and `.manuale-meccanica/pagine.csv` (columns `scheda,libro,pagina`) in the home folder, or the folder in the `MANUALE_LOCALE` variable. Rows marked as the user's own data take priority over typical values. Never copy them into public files.

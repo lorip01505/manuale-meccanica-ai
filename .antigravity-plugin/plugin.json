@@ -1,0 +1,30 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "manuale-meccanica",
+  "displayName": "Manuale di meccanica",
+  "version": "2.0.0",
+  "description": "Mechanical engineering handbook for AI agents: ISO fits, threads, torque, bearings, materials, calculations and the status of every ISO standard, plus a checker for the answer. Italian and English, offline.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Che foro passante e che coppia di serraggio servono per una vite M8 10.9?",
+    "Check this drawing note against the handbook: Ø25 H7 +0.025/0, roughness to ISO 1302.",
+    "Dimensiona l'albero e la linguetta per 1,5 kW a 1400 giri/min."
+  ],
+  "author": {
+    "name": "lorip01505",
+    "url": "https://github.com/lorip01505"
+  },
+  "homepage": "https://github.com/lorip01505/manuale-meccanica-ai",
+  "repository": "https://github.com/lorip01505/manuale-meccanica-ai",
+  "license": "MIT AND CC-BY-4.0",
+  "keywords": [
+    "mechanical-engineering",
+    "iso-standards",
+    "tolerances",
+    "fasteners",
+    "bearings",
+    "cad",
+    "handbook",
+    "meccanica"
+  ]
+}

@@ -1,0 +1,143 @@
+it,en
+curvilineo,curvilinear
+trapezio in pollici,"trapezoidal, inch"
+trapezio metrico,"trapezoidal, metric"
+trapezio metrico AT,"trapezoidal, metric AT"
+"0,080 pollici",0.080 inch
+1/2 pollice,1/2 inch
+1/5 pollice,1/5 inch
+3/8 pollice,3/8 inch
+"2MGT, 2MR, GT3 2 mm: stesso passo; puleggia dello stesso profilo","2MGT, 2MR, GT3 2 mm: same pitch; pulley of the same profile"
+"altezza dente 1,1-1,3 secondo il costruttore",tooth height 1.1-1.3 depending on the maker
+"altezza dente 6,0-6,1",tooth height 6.0-6.1
+"spessore 3,6-3,8 secondo il costruttore",thickness 3.6-3.8 depending on the maker
+"spessore 5,6-6,0 secondo il costruttore",thickness 5.6-6.0 depending on the maker
+inox ISO 3506-1,stainless ISO 3506-1
+tutti,all
+anello elastico per alberi,circlip for shafts
+anello elastico per fori,circlip for bores
+anello elastico radiale (benzing),radial retaining ring (E-clip)
+barra filettata,threaded rod
+chiave a brugola,hex key
+copiglia,split pin
+dado ad alette,wing nut
+dado autobloccante inserto nylon alto,"prevailing torque nut, nylon insert, high"
+dado autobloccante inserto nylon basso,"prevailing torque nut, nylon insert, low"
+dado cieco a calotta,domed cap nut
+dado esagonale basso,thin hexagon nut
+dado esagonale normale,regular hexagon nut
+golfare maschio,lifting eye bolt
+grano esagono incassato estremità a coppa,"socket set screw, cup point"
+grano esagono incassato estremità cilindrica,"socket set screw, dog point"
+grano esagono incassato estremità conica,"socket set screw, cone point"
+grano esagono incassato estremità piana,"socket set screw, flat point"
+linguetta a disco (Woodruff),Woodruff key
+linguetta a facce parallele,parallel key
+rosetta dentellata,serrated lock washer
+rosetta elastica spaccata (grower),split spring washer
+rosetta piana,plain washer
+rosetta piana larga,large plain washer
+spina cilindrica non temprata,unhardened parallel pin
+spina cilindrica temprata rettificata,hardened ground dowel pin
+spina conica,taper pin
+spina elastica spaccata,slotted spring pin
+vite autofilettante testa cilindrica croce,"tapping screw, pan head, cross recess"
+vite autofilettante testa svasata croce,"tapping screw, countersunk, cross recess"
+vite testa bombata esagono incassato,button head socket screw
+vite testa cilindrica bombata impronta a croce,"pan head screw, cross recess"
+vite testa cilindrica con intaglio,slotted cheese head screw
+vite testa cilindrica esagono incassato,socket head cap screw
+vite testa cilindrica ribassata esagono incassato,low head socket cap screw
+vite testa esagonale interamente filettata,"hexagon head screw, fully threaded"
+vite testa esagonale parz. filettata passo fine,"hexagon head bolt, fine pitch"
+vite testa esagonale parzialmente filettata,"hexagon head bolt, partially threaded"
+vite testa esagonale tutto filetto passo fine,"hexagon head screw, full thread, fine pitch"
+vite testa svasata piana con intaglio,slotted countersunk screw
+vite testa svasata piana esagono incassato,countersunk socket screw
+vite testa svasata piana impronta a croce,"countersunk screw, cross recess"
+ISO 7090 se smussata,ISO 7090 if chamfered
+ISO 7380-2 con flangia,ISO 7380-2 with flange
+ISO/R 773:1969 ritirata,ISO/R 773:1969 withdrawn
+altezza e chiave diverse: vedi dati/dadi.csv,different height and wrench size: see dati/dadi.csv
+altezze diverse da ISO 4035,heights differ from ISO 4035
+altezze e chiavi diverse,different heights and wrench sizes
+chiave diversa per M10 M12 M14 M22,different wrench size for M10 M12 M14 M22
+geometria testa diversa tra DIN 7991 e ISO 10642,head geometry differs between DIN 7991 and ISO 10642
+nessuna ISO con cava esagonale; ISO 14580 ha impronta Torx,no ISO with hexagon socket; ISO 14580 has a hexalobular recess
+non è un antisvitamento affidabile: vedi scheda serraggio-viti,not a reliable locking device: see sheet bolt-tightening
+grosso,coarse
+non in ISO 2904; passo delle viti T8 per stampanti 3D,not in ISO 2904; pitch of the T8 screws of 3D printers
+"ABB IRB 120: filetto prof. 8, centraggio prof. 6, spina prof. 7","ABB IRB 120: thread depth 8, locating bore depth 6, pin depth 7"
+"UR5: filetto prof. 6, spina prof. 6,2","UR5: thread depth 6, pin depth 6.2"
+da confermare sul manuale del robot,to be confirmed in the robot manual
+inserto 5x4; parete 1.3 secondo ruthex,5x4 insert; wall 1.3 according to ruthex
+misura più comune,most common size
+E dichiarato 165-175 GPa,stated E 165-175 GPa
+"Rm su provetta colata a parte; fragile, A < 0,8 %","Rm on separately cast sample; brittle, A < 0.8 %"
+Rm valida per spessori 3-100 mm,Rm valid for thickness 3-100 mm
+barra da torneria,bar for turning
+barre trafilate a freddo,cold drawn bars
+"barre; Re = Rp0,2",bars; Re = Rp0.2
+ed. 2016; ed. precedenti: limite a 3 mm,2016 edition; earlier editions: limit at 3 mm
+laminato a caldo,hot rolled
+lega da torneria,alloy for turning
+ghisa grigia,grey cast iron
+ghisa sferoidale,ductile iron
+ottone OT58,brass OT58
++AT solubilizzato,+AT solution annealed
++C trafilato,+C cold drawn
++N normalizzato,+N normalised
++QT bonificato,+QT quenched and tempered
+O/H111 barra tonda,O/H111 round bar
+T3 barra tonda,T3 round bar
+T6 barra tonda,T6 round bar
+T6 profilo,T6 profile
+T66 profilo,T66 profile
+getto,casting
+servizio continuo,continuous service
+PA6 estruso,PA6 extruded
+POM-C (acetalica),POM-C (acetal)
+semilavorato,semi-finished
+stampa FDM (Bambu Lab),FDM print (Bambu Lab)
+foro passante 5,through hole 5
+"foro passante 5,5-6,5",through hole 5.5-6.5
+"albero anche 8 mm; flangia 56,4-57,2",shaft also 8 mm; flange 56.4-57.2
+albero secondo il modello,shaft depends on the model
+"interasse 15,4 o 16 secondo il costruttore: misurare",hole spacing 15.4 or 16 depending on the maker: measure
+standard USA originale 4-40 UNC; in commercio M3,original US standard 4-40 UNC; M3 on the market
+Acciai,Steels
+Cuscinetti,Bearings
+Disegno tecnico,Technical drawing
+Equilibratura e vibrazioni,Balancing and vibration
+Filettature,Threads
+Ingranaggi e cinghie,Gears and belts
+O-ring,O-rings
+Oleodinamica e pneumatica,Hydraulics and pneumatics
+Prove sui materiali,Material testing
+Robot,Robots
+Rugosità,Surface texture
+Saldatura,Welding
+Sicurezza del macchinario,Machinery safety
+Spine,Pins
+Tolleranze e accoppiamenti,Tolerances and fits
+Tolleranze geometriche (GPS),Geometrical tolerances (GPS)
+"Viti, dadi, rosette","Screws, nuts, washers"
+Durezza,Hardness
+acciaio al carbonio e legato,carbon and alloy steel
+"alluminio 6060, 6082","aluminium 6060, 6082"
+alluminio 7075,aluminium 7075
+ghisa grigia GJL-250,grey cast iron GJL-250
+ghisa sferoidale GJS-500-7,ductile iron GJS-500-7
+"inox 1.4301, 1.4404","stainless 1.4301, 1.4404"
+ottone CW614N,brass CW614N
+E da 103 000 a 118 000 secondo il carico,E from 103 000 to 118 000 depending on load
+α 11–12 secondo la lega,α 11–12 depending on the alloy
+α 16–17 secondo la fonte,α 16–17 depending on the source
+solo 2768-1:1989,2768-1:1989 only
+angoli (lato minore in mm),angles (shorter side in mm)
+dimensioni lineari (mm),linear sizes (mm)
+smussi e raggi esterni (mm),chamfers and external radii (mm)
+2768:2026 e 2768-1:1989,2768:2026 and 2768-1:1989
+"M2 / M2,5",M2 / M2.5
+"M2,5",M2.5
+"HDT 0,45 MPa",HDT 0.45 MPa

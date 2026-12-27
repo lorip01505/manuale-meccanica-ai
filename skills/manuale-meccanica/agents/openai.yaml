@@ -1,0 +1,7 @@
+interface:
+  display_name: "Manuale di meccanica"
+  short_description: "Verified mechanical data, live ISO status, and a checker for the answer"
+  brand_color: "#1F4E79"
+  default_prompt: "Use $manuale-meccanica to find the values, cite the standard, and check the draft before answering."
+policy:
+  allow_implicit_invocation: true

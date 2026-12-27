@@ -1,0 +1,11 @@
+materiale,materiale_en,sinonimi,E_MPa,G_MPa,nu,densita_kg_dm3,alfa_1e-6_K,conducibilita_W_mK,nota,fonti
+acciaio al carbonio e legato,carbon and alloy steel,acciaio steel s235 s275 s355 c45 42crmo4,210000,81000,0.30,7.85,12,45–50,α 11–12 secondo la lega,F04 F15
+"inox 1.4301, 1.4404","stainless 1.4301, 1.4404",inox stainless 1.4301 1.4404 304 316 a2 a4,200000,77000,0.30,7.9,16,15–16,α 16–17 secondo la fonte,F15
+ghisa grigia GJL-250,grey cast iron GJL-250,ghisa cast-iron gjl-250 g25,110000,,0.26,7.2,,,E da 103 000 a 118 000 secondo il carico,F32
+ghisa sferoidale GJS-500-7,ductile iron GJS-500-7,ghisa-sferoidale ductile-iron gjs-500-7,169000,,,7.2,,,,F32
+"alluminio 6060, 6082","aluminium 6060, 6082",alluminio aluminium aluminum 6060 6082 6063 6061 anticorodal,70000,26400,0.33,2.7,23.4,170–220,,F08 F09
+alluminio 7075,aluminium 7075,7075 ergal,72000,27100,0.33,2.8,23.4,130–160,,F08
+ottone CW614N,brass CW614N,ottone brass cw614n ot58,97000,,,8.47,21.4,117,,F33
+POM-C,POM-C,pom pom-c delrin acetalica,2800,,,1.41,130,0.39,,F31
+PA66,PA66,pa66 nylon,3500,,,1.15,110,,,F31
+PEEK,PEEK,peek,4200,,,1.31,50,,,F31

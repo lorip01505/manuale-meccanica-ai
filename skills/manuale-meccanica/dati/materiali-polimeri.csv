@@ -1,0 +1,10 @@
+materiale,tipo,Rm_XY_MPa,Rm_Z_MPa,E_XY_MPa,E_Z_MPa,A_rottura_pct,densita_g_cm3,T_max_C,criterio_T,alfa_1e-5_K,verifica,fonti
+POM-C (acetalica),semilavorato,67,,2800,,32,1.41,100,servizio continuo,13,C,F31
+PA6 estruso,semilavorato,79,,3300,,130,1.14,100,servizio continuo,12,C,F31
+PA66,semilavorato,85,,3500,,70,1.15,100,servizio continuo,11,C,F31
+PEEK,semilavorato,116,,4200,,15,1.31,260,servizio continuo,5,C,F31
+PLA Basic,stampa FDM (Bambu Lab),39,35,2680,2160,12.2,1.24,57,"HDT 0,45 MPa",,C,F30
+PETG Basic,stampa FDM (Bambu Lab),51,35,2780,2550,9.5,1.25,71,"HDT 0,45 MPa",,C,F30
+PETG HF,stampa FDM (Bambu Lab),34,23,1810,1540,8.6,1.28,69,"HDT 0,45 MPa",,C,F30
+ABS,stampa FDM (Bambu Lab),33,28,2200,1960,10.5,1.05,87,"HDT 0,45 MPa",,C,F30
+ASA,stampa FDM (Bambu Lab),37,31,2450,2120,9.2,1.05,100,"HDT 0,45 MPa",,C,F30

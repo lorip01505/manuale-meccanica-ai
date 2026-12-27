@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Manuale di meccanica — video</title>
+<script src="testi.js"></script>
+<script src="registro.js"></script>
+<style>
+  :root {
+    --carta: #f7f5ef; --griglia: #e9e5d9; --inchiostro: #12304d; --tenue: #5b7083; --linea: #9fb0bf;
+    --arancio: #ff9f1c; --rosso: #d23f3f; --giallo: #c98a00; --verde: #2a8f62; --azzurro: #2f78b7; --notte: #0f2436;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--carta); }
+  body { font-family: "Bahnschrift", "DIN Alternate", "Segoe UI", sans-serif; color: var(--inchiostro); font-size: 34px; }
+  .griglia { position: absolute; inset: 0; background-image: linear-gradient(var(--griglia) 1px, transparent 1px), linear-gradient(90deg, var(--griglia) 1px, transparent 1px); background-size: 40px 40px; }
+  .cornice { position: absolute; inset: 0; }
+  section { position: absolute; inset: 0; will-change: transform, opacity; }
+  .p { position: absolute; }
+  .didascalia { position: absolute; left: 84px; top: 900px; width: 1200px; height: 124px; display: flex; align-items: center; font-size: 46px; line-height: 1.14; font-weight: 600; letter-spacing: -0.2px; text-wrap: balance; }
+  .mono { font-family: "Consolas", monospace; }
+
+  /* cartiglio */
+  .cartiglio { position: absolute; right: 48px; bottom: 48px; width: 560px; height: 108px; border: 3px solid var(--inchiostro); background: var(--carta); display: grid; grid-template-columns: 108px 1fr 128px; }
+  .cartiglio > div + div { border-left: 2px solid var(--inchiostro); }
+  .cartiglio .righe { display: grid; grid-template-rows: 1fr 1fr; }
+  .cartiglio .righe div { display: flex; align-items: center; padding: 0 16px; white-space: nowrap; }
+  .cartiglio .righe div + div { border-top: 2px solid var(--inchiostro); }
+  .cartiglio .piccolo { font-size: 21px; color: var(--tenue); letter-spacing: 0.6px; }
+  .cartiglio .nome { font-size: 28px; font-weight: 600; }
+  .cartiglio .numero { font-size: 28px; justify-content: center; padding: 0 !important; }
+
+  /* finestra del terminale */
+  .terminale { position: absolute; background: var(--notte); border-radius: 18px; box-shadow: 0 24px 60px rgba(18, 48, 77, 0.28); overflow: hidden; }
+  .terminale .barra { height: 50px; background: #1a3650; display: flex; align-items: center; gap: 12px; padding: 0 22px; }
+  .terminale .barra i { width: 15px; height: 15px; border-radius: 50%; background: #3d5b76; }
+  .terminale .corpo { padding: 26px 32px; font-family: "Consolas", monospace; font-size: 27px; line-height: 1.6; color: #dbe7f0; white-space: pre; }
+  .terminale .comando { color: #fff; }
+  .terminale .comando::before { content: "> "; color: var(--arancio); }
+  .terminale mark { background: rgba(255, 159, 28, 0.24); color: #ffc876; padding: 2px 6px; margin: 0 -6px; border-radius: 6px; }
+
+  /* conversazione */
+  .bolla { position: absolute; border-radius: 26px; padding: 28px 34px; line-height: 1.32; box-shadow: 0 10px 30px rgba(18, 48, 77, 0.10); }
+  .bolla.mia { background: var(--inchiostro); color: #fff; border-bottom-right-radius: 6px; }
+  .bolla.sua { background: #fff; border: 2px solid #d9dfe4; border-bottom-left-radius: 6px; }
+
+  /* foglio della bozza */
+  .foglio { position: absolute; background: #fff; border: 2px solid #d9dfe4; border-radius: 10px; box-shadow: 0 18px 46px rgba(18, 48, 77, 0.14); }
+  .etichetta { display: inline-block; font-size: 24px; font-weight: 600; letter-spacing: 1px; color: #fff; border-radius: 7px; padding: 5px 13px 4px; }
+  .ERROR, .ERRORE { background: var(--rosso); }
+  .WARNING, .AVVISO { background: var(--giallo); }
+  .scheda { position: absolute; background: #fff; border: 2px solid #d9dfe4; border-left: 12px solid var(--azzurro); border-radius: 10px; box-shadow: 0 12px 30px rgba(18, 48, 77, 0.10); padding: 22px 28px; }
+  svg text { font-family: "Bahnschrift", "Segoe UI", sans-serif; }
+</style>
+</head>
+<body>
+<div class="griglia"></div>
+<svg class="cornice" id="cornice" viewBox="0 0 1920 1080" fill="none"></svg>
+<div id="palco"></div>
+<div class="cartiglio" id="cartiglio">
+  <div style="display:flex;align-items:center;justify-content:center"><svg width="74" height="74" viewBox="0 0 512 512"><use href="#marchio"/></svg></div>
+  <div class="righe"><div class="piccolo" id="c-titolo"></div><div class="nome" id="c-scena"></div></div>
+  <div class="righe"><div class="piccolo" style="justify-content:center;padding:0" id="c-tavola"></div><div class="numero" id="c-numero"></div></div>
+</div>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <g id="marchio">
+      <rect width="512" height="512" rx="104" fill="#12304d"/>
+      <path d="M256 32V64M256 448V480M32 256H84M428 256H480" stroke="#5f9bd1" stroke-width="8" stroke-linecap="round"/>
+      <polygon points="405,342 256,428 107,342 107,170 256,84 405,170" fill="none" stroke="#fff" stroke-width="26" stroke-linejoin="round"/>
+      <circle cx="256" cy="256" r="98" fill="none" stroke="#fff" stroke-width="18"/>
+      <path d="M208 260l34 36 66-78" fill="none" stroke="#ff9f1c" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <pattern id="tratteggio" width="13" height="13" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><path d="M0 0V13" stroke="#5b7083" stroke-width="2.4"/></pattern>
+    <pattern id="tratteggio2" width="13" height="13" patternTransform="rotate(-45)" patternUnits="userSpaceOnUse"><path d="M0 0V13" stroke="#5b7083" stroke-width="2.4"/></pattern>
+    <pattern id="tratteggioVerde" width="12" height="12" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#e3f2ea"/><path d="M0 0V12" stroke="#2a8f62" stroke-width="2.4"/></pattern>
+    <pattern id="tratteggioBlu" width="12" height="12" patternTransform="rotate(-45)" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#e2edf6"/><path d="M0 0V12" stroke="#2f78b7" stroke-width="2.4"/></pattern>
+    <marker id="freccia" viewBox="0 0 20 10" refX="19" refY="5" markerWidth="20" markerHeight="10" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L20 5L0 10z" fill="context-stroke"/></marker>
+  </defs>
+</svg>
+<script src="scena.js"></script>
+</body>
+</html>

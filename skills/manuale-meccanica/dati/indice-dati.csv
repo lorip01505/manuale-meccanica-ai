@@ -1,0 +1,40 @@
+file,contenuto,contenuto_en,norma,verifica,fonti
+filettature-metriche.csv,"M1,6–M48 passo grosso e fine: d2, d3, D1, As, preforo, fori passanti","M1.6–M48 coarse and fine pitch: d2, d3, D1, As, tap drill, clearance holes","ISO 261, ISO 724, ISO 273",A,F13 F15 F16 F19
+viti-iso4762.csv,"TCEI: testa, chiave, lamatura","socket head cap screws: head, key, counterbore","ISO 4762, DIN 974-1",A,F13 F14 F15 F16 F20 F36
+viti-iso10642.csv,"TSPEI svasate: testa, chiave, svasatura","countersunk socket screws: head, key, countersink","ISO 10642, DIN 74",A,F13 F15 F21 F36
+viti-iso7380-1.csv,bombate esagono incassato,button head socket screws,ISO 7380-1,A,F13 F16 F21
+viti-esagonali-iso4014-4017.csv,"TE: chiavi ISO e DIN/UNI, testa, dw","hexagon head: ISO and DIN/UNI wrench sizes, head, dw","ISO 4014, ISO 4017",A,F13 F14 F15 F20 F25
+grani-iso4026-4029.csv,"grani: chiave, profondità, estremità","set screws: key, depth, points",ISO 4026–4029,A,F13 F14
+dadi.csv,"dadi ISO 4032, 4035, 7040, DIN 934, 985","nuts ISO 4032, 4035, 7040, DIN 934, 985","ISO 4032, DIN 934",A,F13 F14 F15 F20
+rosette.csv,rosette piane normali e larghe,"plain washers, normal and large","ISO 7089, ISO 7093-1",A,F13 F15 F25
+coppie-serraggio.csv,"precarico e coppia M3–M36, classi 8.8 10.9 12.9, μ 0,08–0,20","preload and torque M3–M36, classes 8.8 10.9 12.9, μ 0.08–0.20",VDI 2230,A,F11
+classi-viti-iso898.csv,"classi 4.6–12.9, A2-70, A4-80: Rm, Re, carico di prova, durezza","property classes 4.6–12.9, A2-70, A4-80: Rm, Re, proof stress, hardness","ISO 898-1, ISO 3506-1",A/B,F12 F15
+equivalenze-viteria.csv,UNI ↔ DIN ↔ ISO per 41 elementi,UNI ↔ DIN ↔ ISO for 41 parts,,A,F24 F25 F26
+linguette-din6885.csv,linguette e cave per alberi 6–230 mm,keys and keyways for shafts 6–230 mm,DIN 6885-1,A,F15 F22
+anelli-alberi-din471.csv,"anelli elastici e gole, alberi 3–100","circlips and grooves, shafts 3–100",DIN 471,A,F02 F13 F27
+anelli-fori-din472.csv,"anelli elastici e gole, fori 8–100","circlips and grooves, bores 8–100",DIN 472,A,F02 F13 F27
+spine-elastiche-iso8752.csv,spine elastiche 1–20 mm: diametri e taglio,spring pins 1–20 mm: diameters and shear,ISO 8752,A,F46
+cuscinetti-radiali-sfere.csv,181 cuscinetti a sfere fino a d 120: dimensioni; C e C0 tipici per 70,181 ball bearings up to d 120: dimensions; typical C and C0 for 70,ISO 15,A/C,F03 F14 F15 F19
+profilati-ipe-hea-heb.csv,"IPE, HEA, HEB: dimensioni e proprietà statiche","IPE, HEA, HEB: dimensions and section properties",EN 10365,A,F14 F15 F23
+iso286-gradi-it.csv,gradi IT01–IT18 in µm fino a 500 mm,IT01–IT18 grades in µm up to 500 mm,ISO 286-1,A,F15 F17 F35
+iso286-scostamenti-alberi.csv,scostamenti fondamentali c–zc in µm,fundamental deviations c–zc in µm,ISO 286-1,A,F15 F17
+iso286-j.csv,posizioni j e J in µm,positions j and J in µm,ISO 286-1,B,F17
+tolleranze-generali-iso2768.csv,"lineari, angolari, smussi: classi f m c v","linear, angular, chamfers: classes f m c v",ISO 2768,A,F18 F37
+materiali-metallici.csv,"acciai, inox, alluminio, ghise, ottone per dimensione","steels, stainless, aluminium, cast irons, brass by size","EN 10025-2, ISO 683, EN 755-2…",A/B,vedi colonna fonti
+materiali-polimeri.csv,"POM, PA, PEEK e filamenti PLA, PETG, ABS, ASA","POM, PA, PEEK and PLA, PETG, ABS, ASA filaments",,C,F30 F31
+flange-robot-iso9409-1.csv,flange porta-utensile dei robot,robot tool flanges,ISO 9409-1,A/B/C,F28 F38 F39
+motori-nema.csv,attacchi motori passo-passo NEMA 8–34,stepper motor mounts NEMA 8–34,NEMA ICS 16,A/B/C,F16 F21 F40
+registro-iso-vigenti.csv,"norme ISO vigenti dei settori meccanici, con le revisioni in corso","current ISO standards of the mechanical sectors, with revisions in progress",,A,F01
+registro-iso-ritirate.csv,"norme ISO ritirate dei settori meccanici, con la sostituta","withdrawn ISO standards of the mechanical sectors, with the replacement",,A,F01
+norme-da-seguire.csv,norme confrontate con le edizioni di marzo 2016,standards compared with their March 2016 editions,,A,F01
+filettature-gas.csv,"gas G e R da 1/16 a 3 pollici: misure, preforo, lunghezze","G and R pipe threads from 1/16 to 3 inch: sizes, tap drill, lengths","ISO 228-1, ISO 7-1",A,F55 F56
+filettature-trapezie.csv,"trapezie Tr8–Tr60 serie preferita: d2, d3, D1, D4","trapezoidal Tr8–Tr60 preferred series: d2, d3, D1, D4",ISO 2904,A,F57 F58
+cinghie-dentate.csv,"21 profili di cinghie dentate: passo, dente, spessore, puleggia","21 timing belt profiles: pitch, tooth, thickness, pulley","ISO 13050, ISO 17396, ISO 19347",A,F47 F48 F49 F50 F51
+o-ring-cave.csv,"cave per O-ring, corde 1–8 mm: statica, dinamica, assiale","O-ring grooves, cross sections 1–8 mm: static, dynamic, axial",ISO 3601-2,A,F52 F53
+o-ring-as568.csv,349 misure di O-ring AS568 in mm,349 AS568 O-ring sizes in mm,ISO 3601-1,A,F19 F52
+inserti-a-caldo.csv,"inserti filettati M2–M10 per plastica: foro, parete","heat-set inserts M2–M10 for plastics: hole, wall",,A,F60 F61
+durezza-acciai.csv,"conversione HV, HB, HRB, HRC e Rm per acciai","conversion between HV, HB, HRB, HRC and Rm for steels",ISO 18265,A,F62 F63 F64
+proprieta-fisiche.csv,"E, G, ν, densità, dilatazione, conducibilità","E, G, ν, density, expansion, conductivity",,B,F04 F08 F09 F15 F31 F32 F33
+registro-iso-tutte.csv,"tutte le norme ISO pubblicate, oltre 33 000: edizione vigente, ritirate, sostituta","all published ISO standards, over 33,000: current edition, withdrawn ones, replacement",,A,F01
+traduzioni.csv,traduzione inglese dei testi nelle tabelle,English translation of the texts in the tables,,,
+argomenti-assenti.csv,argomenti vicini che il manuale non tratta,related topics the handbook does not cover,,,

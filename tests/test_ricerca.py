@@ -1,0 +1,64 @@
+"""Ricerca: la scheda giusta deve uscire per prima o tra le prime tre."""
+
+import unittest
+
+from comune import comando, leggi_json
+
+from motore.base import imposta_lingua
+from motore.ricerca import argomento_assente, cerca, cerca_schede, suggerisci_comando
+
+
+class Ricerca(unittest.TestCase):
+    def tearDown(self):
+        imposta_lingua("it")
+
+    def test_domande_vere(self):
+        """Soglie appena sotto i risultati misurati: un peggioramento fa fallire la prova."""
+        imposta_lingua("it")
+        domande = leggi_json("domande.json")["in_tema"]
+        prime = tre = 0
+        for domanda in domande:
+            trovate = [scheda["id"] for _, scheda, _ in cerca_schede(domanda["domanda"], 3)]
+            prime += trovate[:1] == [domanda["scheda"]]
+            tre += domanda["scheda"] in trovate
+        self.assertGreaterEqual(prime / len(domande), 0.85, f"{prime} su {len(domande)} al primo posto")
+        self.assertGreaterEqual(tre / len(domande), 0.98, f"{tre} su {len(domande)} nei primi tre")
+
+    def test_fuori_tema_dichiarato(self):
+        for domanda in leggi_json("domande.json")["fuori_tema"]:
+            self.assertIn("NON NEL MANUALE", cerca(domanda), domanda)
+        self.assertIn("non lo copre", cerca("ricetta della carbonara"))
+
+    def test_argomenti_trattati_non_dichiarati_assenti(self):
+        for domanda in leggi_json("domande.json")["in_tema"]:
+            self.assertIsNone(argomento_assente(domanda["domanda"]), domanda["domanda"])
+
+    def test_comandi_riconosciuti(self):
+        attesi = {
+            "coppia di serraggio M8 10.9": "vite M8 10.9", "gioco Ø25 H7/g6": "tolleranza 25 H7/g6", "H7/g6 per Ø25": "tolleranza 25 H7/g6",
+            "cuscinetto 6204": "cuscinetto 6204", "seeger albero 20": "anello albero 20", "linguetta per albero 25": "linguetta 25", "peso IPE 200": "profilo IPE200",
+            "ISO 1302 è ancora valida": "norma ISO 1302", "o-ring 20x2,5": "oring 20x2.5", "filetto G1/2": "filetto G1/2", "45 HRC in MPa": "durezza 45HRC",
+            "cinghia GT2": "cinghia GT2", "puleggia GT2 da 20 denti": "cinghia GT2 20", "GT2 pulley 20 teeth": "cinghia GT2 20", "20T HTD5M pulley": "cinghia HTD5M 20", "inserto M3 plastica": "inserto M3", "fori motore NEMA 17": "motore 17",
+            "spina elastica Ø6 taglio": "spina 6", "flangia ISO 9409-1-50-4-M6": "flangia 50-4-M6", "snervamento S355": "materiale S355",
+        }
+        for domanda, atteso in attesi.items():
+            self.assertEqual(suggerisci_comando(domanda), atteso)
+        self.assertIsNone(suggerisci_comando("come si calcola una mensola"))
+
+    def test_risposta_nella_lingua_del_comando(self):
+        _, italiano = comando("cerca", "coppia di serraggio M8 10.9")
+        _, inglese = comando("search", "tightening torque M8 10.9")
+        self.assertIn("coppia max 36.1 N·m", italiano)
+        self.assertIn("max torque 36.1 N·m", inglese)
+        self.assertIn("bolt-tightening", inglese)
+        self.assertNotIn("serraggio-viti", inglese)
+
+    def test_risposta_compatta(self):
+        """Una risposta deve costare poco: in media sotto i 2000 caratteri."""
+        domande = leggi_json("domande.json")["in_tema"][::6]
+        lunghezze = [len(comando("cerca", domanda["domanda"])[1]) for domanda in domande]
+        self.assertLess(sum(lunghezze) / len(lunghezze), 2000)
+
+
+if __name__ == "__main__":
+    unittest.main()

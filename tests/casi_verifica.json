@@ -1,0 +1,609 @@
+{
+ "nota": "Livelli attesi per ogni testo, controllati a mano sulle tabelle. Expected levels for each text, checked by hand against the tables. I casi con sigle ISO valgono per il registro della data indicata. Cases naming ISO standards hold for the register of the given date.",
+ "registro": "2026-12-27",
+ "it": [
+  {
+   "testo": "Ø25 H7 vale +0,021 / 0 mm.",
+   "livelli": [
+    "OK"
+   ]
+  },
+  {
+   "testo": "Il foro 25 H7 ha tolleranza +0,025/0.",
+   "livelli": [
+    "ERRORE"
+   ]
+  },
+  {
+   "testo": "L'albero Ø25 g6 è −0,007/−0,020 mm e il foro H7 +0,021/0.",
+   "livelli": [
+    "OK",
+    "OK"
+   ]
+  },
+  {
+   "testo": "Ø25 H7/g6: gioco da 7 a 41 µm.",
+   "livelli": [
+    "OK"
+   ]
+  },
+  {
+   "testo": "Ø25 H7/g6: accoppiamento con interferenza.",
+   "livelli": [
+    "ERRORE"
+   ]
+  },
+  {
+   "testo": "Per Ø40 H7/s6 l'interferenza va da 18 a 59 µm",
+   "livelli": [
+    "OK"
+   ]
+  },
+  {
+   "testo": "H7 su Ø25: +21/0 µm; g6 su Ø25: -7/-20 µm",
+   "livelli": [
+    "OK",
+    "OK"
+   ]
+  },
+  {
+   "testo": "\\(\\varnothing 25\\,\\mathrm{H7}\\;{}^{+0{,}021}_{0}\\)",
+   "livelli": [
+    "OK"
+   ]
+  },
+  {
+   "testo": "Per un albero da 25 mm k6 usa +0,015/+0,002.",
+   "livelli": [
+    "OK"
+   ]
+  },
+  {
+   "testo": "Usa ISO 2768-mK per le quote senza tolleranza.",
+   "livelli": [
+    "AVVISO"
+   ]
+  },
+  {
+   "testo": "Rugosità secondo ISO 1302.",
+   "livelli": [
+    "AVVISO"
+   ]
+  },
+  {
+   "testo": "La rugosità si indica con ISO 21920-1:2021 (ex ISO 1302, ritirata).",
+   "livelli": [
+    "OK",
+    "OK"
+   ]
+  },
+  {
+   "testo": "Vite TCEI ISO 4762 M8x30 - 10.9",
+   "livelli": [
+    "OK"
+   ]
+  },
+  {
+   "testo": "ISO 4762:2010 definisce le viti",
+   "livelli": [
+    "ERRORE"
+   ]
+  },
+  {
+   "testo": "Vedi ISO 286-3 e ISO 98765.",
+   "livelli": [
+    "ERRORE",
+    "ERRORE"
+   ]
+  },
+  {
+   "testo": "Gestione qualità ISO 9001:2015",
+   "livelli": [
+    "AVVISO"
+   ]
+  },
+  {
+   "testo": "Sicurezza robot ISO 10218-1:2011 e ISO/TS 15066:2016",
+   "livelli": [
+    "AVVISO",
+    "OK"
+   ]
+  },
+  {
+   "testo": "Secondo la norma DIN 912 (oggi ISO 4762) e DIN 3760",
+   "livelli": [
+    "OK",
+    "OK",
+    "IGNOTA"
+   ]
+  },
+  {
+   "testo": "Una vite M8 8.8 si serra a 25 N·m",
+   "livelli": [
+    "OK"
+   ]
+  },
+  {
+   "testo": "Vite M8 classe 8.8: coppia di serraggio 35 Nm",
+   "livelli": [
+    "ERRORE"
+   ]
+  },
+  {
+   "testo": "Stringi le M6 a 10 N·m, le M8 a 25 N·m e le M10 a 49 N·m (classe 8.8)",
+   "livelli": [
+    "OK",
+    "OK",
+    "OK"
+   ]
+  },
+  {
+   "testo": "M8 10.9 con μ = 0,08: 36 N·m",
+   "livelli": [
+    "ERRORE"
+   ]
+  },
+  {
+   "testo": "Foro passante per M6: 6,6 mm. Preforo M6: 5 mm.",
+   "livelli": [
+    "OK",
+    "OK"
+   ]
+  },
+  {
+   "testo": "Per una M8 il preforo è 7 mm",
+   "livelli": [
+    "ERRORE"
+   ]
+  },
+  {
+   "testo": "foro passante M8 = 8 mm",
+   "livelli": [
+    "ERRORE"
+   ]
+  },
+  {
+   "testo": "Un foro passante M6 nella piastra da 10 mm",
+   "livelli": []
+  },
+  {
+   "testo": "Lamatura per M8: Ø13 mm",
+   "livelli": [
+    "ERRORE"
+   ]
+  },
+  {
+   "testo": "Il cuscinetto 6204 (20x47x14 mm) va bene",
+   "livelli": [
+    "OK"
+   ]
+  },
+  {
+   "testo": "Il 608ZZ misura 8x24x7",
+   "livelli": [
+    "ERRORE"
+   ]
+  },
+  {
+   "testo": "Per un albero da 25 mm serve una linguetta 8x7",
+   "livelli": [
+    "OK"
+   ]
+  },
+  {
+   "testo": "Linguetta 6x6 per albero Ø25",
+   "livelli": [
+    "ERRORE"
+   ]
+  },
+  {
+   "testo": "Seeger per albero 20 mm: gola Ø19",
+   "livelli": [
+    "OK"
+   ]
+  },
+  {
+   "testo": "Anello elastico per foro 42: gola Ø43",
+   "livelli": [
+    "ERRORE"
+   ]
+  },
+  {
+   "testo": "S355: snervamento 355 MPa, rottura 510 MPa",
+   "livelli": [
+    "OK",
+    "OK"
+   ]
+  },
+  {
+   "testo": "L'acciaio S235 ha snervamento 275 MPa",
+   "livelli": [
+    "AVVISO"
+   ]
+  },
+  {
+   "testo": "IPE 200: Wy = 194 cm³, 22,4 kg/m",
+   "livelli": [
+    "OK",
+    "OK"
+   ]
+  },
+  {
+   "testo": "IPE 200 ha modulo di resistenza 220 cm³",
+   "livelli": [
+    "ERRORE"
+   ]
+  },
+  {
+   "testo": "NEMA 17: interasse fori 31 mm",
+   "livelli": [
+    "OK"
+   ]
+  },
+  {
+   "testo": "NEMA 23 hole spacing 50 mm",
+   "livelli": [
+    "ERRORE"
+   ]
+  },
+  {
+   "testo": "Filetto M10x1,5 passo grosso, M8x1,5 fine",
+   "livelli": [
+    "OK",
+    "ERRORE"
+   ]
+  },
+  {
+   "testo": "| Vite | Foro passante (mm) | Preforo (mm) |\n|---|---|---|\n| M6 | 6,6 | 5,0 |\n| M8 | 9 | 7,2 |",
+   "livelli": [
+    "OK",
+    "OK",
+    "ERRORE",
+    "OK"
+   ]
+  },
+  {
+   "testo": "| Classe | ES (µm) | EI (µm) |\n|---|---|---|\n| 25 H7 | +21 | 0 |\n| 25 H8 | +35 | 0 |",
+   "livelli": [
+    "OK",
+    "ERRORE"
+   ]
+  },
+  {
+   "testo": "Oggi piove e il motore gira a 1400 giri.",
+   "livelli": []
+  },
+  {
+   "testo": "Motore NEMA 17 da 0,45 N·m con viti M3",
+   "livelli": []
+  },
+  {
+   "testo": "Foro per inserto a caldo M3: 4,0 mm",
+   "livelli": [
+    "OK"
+   ]
+  },
+  {
+   "testo": "Preforo G1/2: 19 mm",
+   "livelli": [
+    "OK"
+   ]
+  },
+  {
+   "testo": "IT7 a Ø25 mm è 21 µm",
+   "livelli": [
+    "OK"
+   ]
+  },
+  {
+   "testo": "ISO 2768-m: una quota da 50 mm ha ±0,3 mm",
+   "livelli": [
+    "AVVISO",
+    "OK"
+   ]
+  },
+  {
+   "testo": "Sezione resistente M8: 36,6 mm²",
+   "livelli": [
+    "OK"
+   ]
+  },
+  {
+   "testo": "M6 TCEI: chiave a brugola da 5",
+   "livelli": [
+    "OK"
+   ]
+  }
+ ],
+ "en": [
+  {
+   "testo": "Ø25 H7 is +0.021 / 0 mm.",
+   "livelli": [
+    "OK"
+   ]
+  },
+  {
+   "testo": "The 25 H7 bore has a tolerance of +0.025/0.",
+   "livelli": [
+    "ERRORE"
+   ]
+  },
+  {
+   "testo": "The Ø25 g6 shaft is -0.007/-0.020 mm and the H7 hole is +0.021/0.",
+   "livelli": [
+    "OK",
+    "OK"
+   ]
+  },
+  {
+   "testo": "Ø25 H7/g6: clearance from 7 to 41 µm.",
+   "livelli": [
+    "OK"
+   ]
+  },
+  {
+   "testo": "Ø25 H7/g6 is an interference fit.",
+   "livelli": [
+    "ERRORE"
+   ]
+  },
+  {
+   "testo": "Ø40 H7/s6 gives an interference of 18 to 59 µm.",
+   "livelli": [
+    "OK"
+   ]
+  },
+  {
+   "testo": "Use ISO 2768-mK for untoleranced dimensions.",
+   "livelli": [
+    "AVVISO"
+   ]
+  },
+  {
+   "testo": "Surface roughness according to ISO 1302.",
+   "livelli": [
+    "AVVISO"
+   ]
+  },
+  {
+   "testo": "Texture is indicated to ISO 21920-1:2021 (formerly ISO 1302, withdrawn).",
+   "livelli": [
+    "OK",
+    "OK"
+   ]
+  },
+  {
+   "testo": "Socket head cap screw ISO 4762 M8x30 - 10.9",
+   "livelli": [
+    "OK"
+   ]
+  },
+  {
+   "testo": "Screws to ISO 4762:2010",
+   "livelli": [
+    "ERRORE"
+   ]
+  },
+  {
+   "testo": "See ISO 286-3 and ISO 98765.",
+   "livelli": [
+    "ERRORE",
+    "ERRORE"
+   ]
+  },
+  {
+   "testo": "Quality management to ISO 9001:2015",
+   "livelli": [
+    "AVVISO"
+   ]
+  },
+  {
+   "testo": "Tighten an M8 8.8 screw to 25 N·m",
+   "livelli": [
+    "OK"
+   ]
+  },
+  {
+   "testo": "Tighten the M8 class 8.8 screws to 35 Nm",
+   "livelli": [
+    "ERRORE"
+   ]
+  },
+  {
+   "testo": "M6 to 10 N·m, M8 to 25 N·m and M10 to 49 N·m (class 8.8)",
+   "livelli": [
+    "OK",
+    "OK",
+    "OK"
+   ]
+  },
+  {
+   "testo": "Clearance hole for M6: 6.6 mm. Tap drill for M6: 5 mm.",
+   "livelli": [
+    "OK",
+    "OK"
+   ]
+  },
+  {
+   "testo": "The tap drill for M8 is 7 mm",
+   "livelli": [
+    "ERRORE"
+   ]
+  },
+  {
+   "testo": "The clearance hole for M8 is 8 mm",
+   "livelli": [
+    "ERRORE"
+   ]
+  },
+  {
+   "testo": "Counterbore for M8: Ø13 mm",
+   "livelli": [
+    "ERRORE"
+   ]
+  },
+  {
+   "testo": "The 6204 bearing (20x47x14 mm) fits",
+   "livelli": [
+    "OK"
+   ]
+  },
+  {
+   "testo": "A 608ZZ measures 8x24x7",
+   "livelli": [
+    "ERRORE"
+   ]
+  },
+  {
+   "testo": "A 25 mm shaft needs an 8x7 key",
+   "livelli": [
+    "OK"
+   ]
+  },
+  {
+   "testo": "Key 6x6 on a Ø25 shaft",
+   "livelli": [
+    "ERRORE"
+   ]
+  },
+  {
+   "testo": "Circlip on a 20 mm shaft: groove Ø19",
+   "livelli": [
+    "OK"
+   ]
+  },
+  {
+   "testo": "S355: yield 355 MPa, tensile strength 510 MPa",
+   "livelli": [
+    "OK",
+    "OK"
+   ]
+  },
+  {
+   "testo": "S235 steel has a yield strength of 275 MPa",
+   "livelli": [
+    "AVVISO"
+   ]
+  },
+  {
+   "testo": "IPE 200: Wy = 194 cm³, 22.4 kg/m",
+   "livelli": [
+    "OK",
+    "OK"
+   ]
+  },
+  {
+   "testo": "IPE 200 has a section modulus of 220 cm³",
+   "livelli": [
+    "ERRORE"
+   ]
+  },
+  {
+   "testo": "NEMA 17: hole spacing 31 mm",
+   "livelli": [
+    "OK"
+   ]
+  },
+  {
+   "testo": "NEMA 23 hole spacing 50 mm",
+   "livelli": [
+    "ERRORE"
+   ]
+  },
+  {
+   "testo": "Coarse thread M10x1.5, fine M8x1.5",
+   "livelli": [
+    "OK",
+    "ERRORE"
+   ]
+  },
+  {
+   "testo": "| Screw | Clearance hole (mm) | Tap drill (mm) |\n|---|---|---|\n| M6 | 6.6 | 5.0 |\n| M8 | 9 | 7.2 |",
+   "livelli": [
+    "OK",
+    "OK",
+    "ERRORE",
+    "OK"
+   ]
+  },
+  {
+   "testo": "Heat-set insert hole for M3: 4.0 mm",
+   "livelli": [
+    "OK"
+   ]
+  },
+  {
+   "testo": "IT7 at Ø25 mm is 21 µm",
+   "livelli": [
+    "OK"
+   ]
+  },
+  {
+   "testo": "ISO 2768-m: a 50 mm dimension has ±0.3 mm",
+   "livelli": [
+    "AVVISO",
+    "OK"
+   ]
+  },
+  {
+   "testo": "Tensile stress area of M8: 36.6 mm²",
+   "livelli": [
+    "OK"
+   ]
+  },
+  {
+   "testo": "The M6 socket head screw takes a 5 mm hex key",
+   "livelli": [
+    "OK"
+   ]
+  },
+  {
+   "testo": "It rains today and the motor runs at 1400 rpm.",
+   "livelli": []
+  },
+  {
+   "testo": "A 25 mm shaft needs a 6x6 key",
+   "livelli": [
+    "ERRORE"
+   ]
+  },
+  {
+   "testo": "Circlip in a 42 mm bore: groove Ø43",
+   "livelli": [
+    "ERRORE"
+   ]
+  },
+  {
+   "testo": "The M6 socket head screw takes a 6 mm hex key",
+   "livelli": [
+    "ERRORE"
+   ]
+  }
+ ],
+ "neutri": [
+  "Il motore eroga 2,4 N·m e l'albero è Ø14.",
+  "Usa 4 viti M8 in una piastra da 10 mm con foro passante da 9 mm.",
+  "Acciaio C45, durezza 200 HB, tolleranza ±0,1 mm.",
+  "Profilato 30x30x3 in 6060 T6 lungo 500 mm.",
+  "Cono ISO 40 e olio ISO VG 46.",
+  "La M6 è lunga 20 mm, la M8x30 pure.",
+  "Coppia motore 35 N·m; viti M8 8.8 serrate a 24 N·m.",
+  "Il riduttore regge 50 N·m: fissalo con quattro M6 8.8 a 10 N·m.",
+  "25 H7, 10 pezzi, e 4 M6 filettati.",
+  "Usa H7 per il foro e g6 per l'albero, cuscinetto 6204-2RS C3.",
+  "Foro passante da 10,5 mm per la barra Ø10.",
+  "S355: tensione ammissibile 200 MPa, Rm 800 MPa per la vite 8.8.",
+  "Il pezzo in 7075-T6 pesa 0,8 kg e costa 12 €.",
+  "La quota 25,4 mm corrisponde a 1 pollice.",
+  "Scala 1:2, formato A3, tavola 4 di 7.",
+  "Con M10 a testa esagonale usa chiave 16 (ISO) o 17 (DIN).",
+  "UNI EN ISO 4762:2004, UNI EN ISO 7089:2001",
+  "The gearbox delivers 12 N·m and the M5 screws are 16 mm long.",
+  "Set the layer height to 0.2 mm and print 4 walls around the M3 hole.",
+  "Bearing 608 on an 8 mm shaft, housing 22 mm.",
+  "Pressione 6 bar, tubo Ø8, raccordo G1/4.",
+  "Rm = 510 MPa, Re = 355 MPa",
+  "Il 6082 si lavora bene e il 6061 si trova in America.",
+  "Il file ISO 9660 si masterizza su CD."
+ ]
+}

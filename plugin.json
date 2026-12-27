@@ -1,0 +1,23 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "manuale-meccanica",
+  "version": "2.0.0",
+  "description": "Mechanical engineering handbook for AI agents: ISO fits, threads, torque, bearings, materials, calculations and the status of every ISO standard, plus a checker for the answer. Italian and English, offline.",
+  "author": {
+    "name": "lorip01505",
+    "url": "https://github.com/lorip01505"
+  },
+  "homepage": "https://github.com/lorip01505/manuale-meccanica-ai",
+  "repository": "https://github.com/lorip01505/manuale-meccanica-ai",
+  "license": "MIT AND CC-BY-4.0",
+  "keywords": [
+    "mechanical-engineering",
+    "iso-standards",
+    "tolerances",
+    "fasteners",
+    "bearings",
+    "cad",
+    "handbook",
+    "meccanica"
+  ]
+}

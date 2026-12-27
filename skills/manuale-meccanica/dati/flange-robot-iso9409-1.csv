@@ -1,0 +1,8 @@
+designazione,d1_interasse_mm,n_fori,filetto,d3_centraggio_H7_mm,d2_esterno_h8_mm,d5_spina_H7_mm,verifica,fonti,nota
+31.5-4-M5,31.5,4,M5,20,40,5,A,F29 F39,"ABB IRB 120: filetto prof. 8, centraggio prof. 6, spina prof. 7"
+40-4-M6,40,4,M6,25,50,6,A,F38 F39,
+50-4-M6,50,4,M6,31.5,63,6,A,F28 F38 F39,"UR5: filetto prof. 6, spina prof. 6,2"
+63-4-M6,63,4,M6,40,80,6,B,F38,
+80-6-M8,80,6,M8,50,100,8,B,F38,
+100-6-M8,100,6,M8,63,125,8,C,,da confermare sul manuale del robot
+125-6-M10,125,6,M10,80,160,10,C,,da confermare sul manuale del robot

@@ -1,0 +1,1312 @@
+{
+ "nota": "Domande vere, italiane e inglesi, con la scheda che deve rispondere. La serie «terza serie» è stata scritta dopo aver finito di regolare la ricerca. Real Italian and English questions with the sheet that must answer. The set “terza serie” was written after the search had been tuned.",
+ "in_tema": [
+  {
+   "domanda": "che foro faccio per una vite M6 passante",
+   "scheda": "fori-lamature",
+   "gruppo": "quotidiane"
+  },
+  {
+   "domanda": "quanto stringo una vite M8 8.8",
+   "scheda": "serraggio-viti",
+   "gruppo": "quotidiane"
+  },
+  {
+   "domanda": "cosa significa ISO 2768-mK",
+   "scheda": "tolleranze-generali",
+   "gruppo": "quotidiane"
+  },
+  {
+   "domanda": "freccia di una mensola",
+   "scheda": "travi",
+   "gruppo": "quotidiane"
+  },
+  {
+   "domanda": "clearance hole M5",
+   "scheda": "fori-lamature",
+   "gruppo": "quotidiane"
+  },
+  {
+   "domanda": "shaft key dimensions",
+   "scheda": "linguette",
+   "gruppo": "quotidiane"
+  },
+  {
+   "domanda": "diametro preforo per maschiare M10",
+   "scheda": "filettature-metriche",
+   "gruppo": "quotidiane"
+  },
+  {
+   "domanda": "passo fine M12",
+   "scheda": "filettature-metriche",
+   "gruppo": "quotidiane"
+  },
+  {
+   "domanda": "sezione resistente vite M16",
+   "scheda": "filettature-metriche",
+   "gruppo": "quotidiane"
+  },
+  {
+   "domanda": "lamatura per vite a brugola M6",
+   "scheda": "fori-lamature",
+   "gruppo": "quotidiane"
+  },
+  {
+   "domanda": "chiave per vite TCEI M8",
+   "scheda": "viti-dimensioni",
+   "gruppo": "quotidiane"
+  },
+  {
+   "domanda": "altezza testa vite svasata M5",
+   "scheda": "viti-dimensioni",
+   "gruppo": "quotidiane"
+  },
+  {
+   "domanda": "dado autobloccante M10 altezza",
+   "scheda": "dadi-rosette",
+   "gruppo": "quotidiane"
+  },
+  {
+   "domanda": "diametro rondella M8",
+   "scheda": "dadi-rosette",
+   "gruppo": "quotidiane"
+  },
+  {
+   "domanda": "resistenza vite 10.9 snervamento",
+   "scheda": "classi-viti",
+   "gruppo": "quotidiane"
+  },
+  {
+   "domanda": "taglio di un bullone M12 8.8",
+   "scheda": "classi-viti",
+   "gruppo": "quotidiane"
+  },
+  {
+   "domanda": "coppia di serraggio con frenafiletti",
+   "scheda": "serraggio-viti",
+   "gruppo": "quotidiane"
+  },
+  {
+   "domanda": "precarico vite",
+   "scheda": "serraggio-viti",
+   "gruppo": "quotidiane"
+  },
+  {
+   "domanda": "dimensioni cuscinetto 6204",
+   "scheda": "cuscinetti",
+   "gruppo": "quotidiane"
+  },
+  {
+   "domanda": "durata cuscinetto L10",
+   "scheda": "cuscinetti",
+   "gruppo": "quotidiane"
+  },
+  {
+   "domanda": "tolleranza albero per cuscinetto",
+   "scheda": "cuscinetti",
+   "gruppo": "quotidiane"
+  },
+  {
+   "domanda": "gola per seeger albero 25",
+   "scheda": "anelli-elastici",
+   "gruppo": "quotidiane"
+  },
+  {
+   "domanda": "linguetta per albero 30",
+   "scheda": "linguette",
+   "gruppo": "quotidiane"
+  },
+  {
+   "domanda": "tolleranza cava linguetta mozzo",
+   "scheda": "linguette",
+   "gruppo": "quotidiane"
+  },
+  {
+   "domanda": "spina di centraggio tolleranza foro",
+   "scheda": "spine",
+   "gruppo": "quotidiane"
+  },
+  {
+   "domanda": "foro per spina elastica 6",
+   "scheda": "spine",
+   "gruppo": "quotidiane"
+  },
+  {
+   "domanda": "modulo ingranaggio unificato",
+   "scheda": "ingranaggi",
+   "gruppo": "quotidiane"
+  },
+  {
+   "domanda": "interasse due ruote dentate",
+   "scheda": "ingranaggi",
+   "gruppo": "quotidiane"
+  },
+  {
+   "domanda": "rigidezza molla a compressione",
+   "scheda": "molle",
+   "gruppo": "quotidiane"
+  },
+  {
+   "domanda": "IPE 200 momento d'inerzia",
+   "scheda": "profilati",
+   "gruppo": "quotidiane"
+  },
+  {
+   "domanda": "coppia da potenza e giri",
+   "scheda": "alberi",
+   "gruppo": "quotidiane"
+  },
+  {
+   "domanda": "dimensionare un albero a torsione",
+   "scheda": "alberi",
+   "gruppo": "quotidiane"
+  },
+  {
+   "domanda": "momento d'inerzia tubo",
+   "scheda": "sezioni",
+   "gruppo": "quotidiane"
+  },
+  {
+   "domanda": "modulo di resistenza a torsione",
+   "scheda": "sezioni",
+   "gruppo": "quotidiane"
+  },
+  {
+   "domanda": "trave appoggiata carico al centro",
+   "scheda": "travi",
+   "gruppo": "quotidiane"
+  },
+  {
+   "domanda": "carico critico di Eulero",
+   "scheda": "instabilita",
+   "gruppo": "quotidiane"
+  },
+  {
+   "domanda": "tensione ideale von Mises",
+   "scheda": "resistenza",
+   "gruppo": "quotidiane"
+  },
+  {
+   "domanda": "coefficiente di sicurezza",
+   "scheda": "resistenza",
+   "gruppo": "quotidiane"
+  },
+  {
+   "domanda": "altezza di gola cordone",
+   "scheda": "saldatura",
+   "gruppo": "quotidiane"
+  },
+  {
+   "domanda": "simboli saldatura sul disegno",
+   "scheda": "saldatura",
+   "gruppo": "quotidiane"
+  },
+  {
+   "domanda": "snervamento S355",
+   "scheda": "acciai",
+   "gruppo": "quotidiane"
+  },
+  {
+   "domanda": "corrispondenza Fe510",
+   "scheda": "acciai",
+   "gruppo": "quotidiane"
+  },
+  {
+   "domanda": "42CrMo4 bonificato rottura",
+   "scheda": "acciai",
+   "gruppo": "quotidiane"
+  },
+  {
+   "domanda": "inox 304 e 316",
+   "scheda": "acciai",
+   "gruppo": "quotidiane"
+  },
+  {
+   "domanda": "6082 T6 snervamento",
+   "scheda": "alluminio",
+   "gruppo": "quotidiane"
+  },
+  {
+   "domanda": "lega ergal",
+   "scheda": "alluminio",
+   "gruppo": "quotidiane"
+  },
+  {
+   "domanda": "ghisa GJL-250",
+   "scheda": "altri-metalli",
+   "gruppo": "quotidiane"
+  },
+  {
+   "domanda": "ottone OT58",
+   "scheda": "altri-metalli",
+   "gruppo": "quotidiane"
+  },
+  {
+   "domanda": "PETG resistenza tra i layer",
+   "scheda": "polimeri-stampa3d",
+   "gruppo": "quotidiane"
+  },
+  {
+   "domanda": "temperatura massima POM",
+   "scheda": "polimeri-stampa3d",
+   "gruppo": "quotidiane"
+  },
+  {
+   "domanda": "densità dell'alluminio",
+   "scheda": "proprieta-fisiche",
+   "gruppo": "quotidiane"
+  },
+  {
+   "domanda": "modulo di Young acciaio",
+   "scheda": "proprieta-fisiche",
+   "gruppo": "quotidiane"
+  },
+  {
+   "domanda": "H7/g6",
+   "scheda": "tolleranze-iso286",
+   "gruppo": "quotidiane"
+  },
+  {
+   "domanda": "accoppiamento con interferenza foro base",
+   "scheda": "tolleranze-iso286",
+   "gruppo": "quotidiane"
+  },
+  {
+   "domanda": "rugosità Ra rettifica",
+   "scheda": "rugosita",
+   "gruppo": "quotidiane"
+  },
+  {
+   "domanda": "simbolo di planarità",
+   "scheda": "tolleranze-geometriche",
+   "gruppo": "quotidiane"
+  },
+  {
+   "domanda": "formato A3 cartiglio",
+   "scheda": "disegno-tecnico",
+   "gruppo": "quotidiane"
+  },
+  {
+   "domanda": "flangia robot ISO 9409",
+   "scheda": "interfacce-robot",
+   "gruppo": "quotidiane"
+  },
+  {
+   "domanda": "interasse fori NEMA 17",
+   "scheda": "interfacce-robot",
+   "gruppo": "quotidiane"
+  },
+  {
+   "domanda": "DIN 933 equivalente ISO",
+   "scheda": "equivalenze-uni-din-iso",
+   "gruppo": "quotidiane"
+  },
+  {
+   "domanda": "svasatura per viti a testa piana M4",
+   "scheda": "fori-lamature",
+   "gruppo": "nuove"
+  },
+  {
+   "domanda": "quanto deve essere profondo il foro filettato nell'ottone",
+   "scheda": "filettature-metriche",
+   "gruppo": "nuove"
+  },
+  {
+   "domanda": "attrito vite zincata",
+   "scheda": "serraggio-viti",
+   "gruppo": "nuove"
+  },
+  {
+   "domanda": "la rosetta grower serve a qualcosa",
+   "scheda": "serraggio-viti",
+   "gruppo": "nuove"
+  },
+  {
+   "domanda": "grano M5 che chiave a brugola",
+   "scheda": "viti-dimensioni",
+   "gruppo": "nuove"
+  },
+  {
+   "domanda": "controdado basso M12",
+   "scheda": "dadi-rosette",
+   "gruppo": "nuove"
+  },
+  {
+   "domanda": "viti inox A2-70 resistenza",
+   "scheda": "classi-viti",
+   "gruppo": "nuove"
+  },
+  {
+   "domanda": "carico statico C0 di un 61804",
+   "scheda": "cuscinetti",
+   "gruppo": "nuove"
+  },
+  {
+   "domanda": "che tolleranza metto sull'alloggiamento del cuscinetto",
+   "scheda": "cuscinetti",
+   "gruppo": "nuove"
+  },
+  {
+   "domanda": "profondità cava mozzo per linguetta",
+   "scheda": "linguette",
+   "gruppo": "nuove"
+  },
+  {
+   "domanda": "anello di arresto per foro 42",
+   "scheda": "anelli-elastici",
+   "gruppo": "nuove"
+  },
+  {
+   "domanda": "spina cilindrica m6 foro H7",
+   "scheda": "spine",
+   "gruppo": "nuove"
+  },
+  {
+   "domanda": "rapporto riduttore epicicloidale",
+   "scheda": "ingranaggi",
+   "gruppo": "nuove"
+  },
+  {
+   "domanda": "quanti denti minimo per evitare il sottotaglio",
+   "scheda": "ingranaggi",
+   "gruppo": "nuove"
+  },
+  {
+   "domanda": "tensione nel filo di una molla",
+   "scheda": "molle",
+   "gruppo": "nuove"
+  },
+  {
+   "domanda": "modulo di resistenza HEB 160",
+   "scheda": "profilati",
+   "gruppo": "nuove"
+  },
+  {
+   "domanda": "velocità critica di un albero",
+   "scheda": "alberi",
+   "gruppo": "nuove"
+  },
+  {
+   "domanda": "diametro albero per flessione e torsione",
+   "scheda": "alberi",
+   "gruppo": "nuove"
+  },
+  {
+   "domanda": "rettangolo cavo inerzia",
+   "scheda": "sezioni",
+   "gruppo": "nuove"
+  },
+  {
+   "domanda": "trave incastrata agli estremi",
+   "scheda": "travi",
+   "gruppo": "nuove"
+  },
+  {
+   "domanda": "snellezza limite",
+   "scheda": "instabilita",
+   "gruppo": "nuove"
+  },
+  {
+   "domanda": "limite di fatica acciaio",
+   "scheda": "resistenza",
+   "gruppo": "nuove"
+  },
+  {
+   "domanda": "livello qualità saldature ISO 5817",
+   "scheda": "saldatura",
+   "gruppo": "nuove"
+  },
+  {
+   "domanda": "acciaio trafilato C45 snervamento",
+   "scheda": "acciai",
+   "gruppo": "nuove"
+  },
+  {
+   "domanda": "equivalente AISI del 42CrMo4",
+   "scheda": "acciai",
+   "gruppo": "nuove"
+  },
+  {
+   "domanda": "profilo 6060 T66",
+   "scheda": "alluminio",
+   "gruppo": "nuove"
+  },
+  {
+   "domanda": "OT58 per tornitura",
+   "scheda": "altri-metalli",
+   "gruppo": "nuove"
+  },
+  {
+   "domanda": "nylon stampato o semilavorato temperatura",
+   "scheda": "polimeri-stampa3d",
+   "gruppo": "nuove"
+  },
+  {
+   "domanda": "dilatazione termica dell'acciaio",
+   "scheda": "proprieta-fisiche",
+   "gruppo": "nuove"
+  },
+  {
+   "domanda": "Ra per sede di un cuscinetto",
+   "scheda": "rugosita",
+   "gruppo": "nuove"
+  },
+  {
+   "domanda": "coassialità simbolo",
+   "scheda": "tolleranze-geometriche",
+   "gruppo": "nuove"
+  },
+  {
+   "domanda": "proiezione primo diedro",
+   "scheda": "disegno-tecnico",
+   "gruppo": "nuove"
+  },
+  {
+   "domanda": "interferenza H7/s6",
+   "scheda": "tolleranze-iso286",
+   "gruppo": "nuove"
+  },
+  {
+   "domanda": "tolleranza sugli interassi non quotati",
+   "scheda": "tolleranze-generali",
+   "gruppo": "nuove"
+  },
+  {
+   "domanda": "pinza robot attacco 50-4-M6",
+   "scheda": "interfacce-robot",
+   "gruppo": "nuove"
+  },
+  {
+   "domanda": "regolamento macchine 2027",
+   "scheda": "macchine-e-robot",
+   "gruppo": "nuove"
+  },
+  {
+   "domanda": "cobot sicurezza norma",
+   "scheda": "macchine-e-robot",
+   "gruppo": "nuove"
+  },
+  {
+   "domanda": "UNI 5739 a cosa corrisponde",
+   "scheda": "equivalenze-uni-din-iso",
+   "gruppo": "nuove"
+  },
+  {
+   "domanda": "la norma è ritirata o vigente",
+   "scheda": "usare-le-norme",
+   "gruppo": "nuove"
+  },
+  {
+   "domanda": "cinghia dentata GT2 passo",
+   "scheda": "cinghie-dentate",
+   "gruppo": "schede 2.0"
+  },
+  {
+   "domanda": "diametro esterno puleggia HTD 5M",
+   "scheda": "cinghie-dentate",
+   "gruppo": "schede 2.0"
+  },
+  {
+   "domanda": "o-ring cava",
+   "scheda": "o-ring",
+   "gruppo": "schede 2.0"
+  },
+  {
+   "domanda": "quanto si schiaccia una guarnizione toroidale",
+   "scheda": "o-ring",
+   "gruppo": "schede 2.0"
+  },
+  {
+   "domanda": "raccordo G1/4 preforo",
+   "scheda": "filettature-gas",
+   "gruppo": "schede 2.0"
+  },
+  {
+   "domanda": "differenza tra gas conico e cilindrico",
+   "scheda": "filettature-gas",
+   "gruppo": "schede 2.0"
+  },
+  {
+   "domanda": "rendimento vite trapezia",
+   "scheda": "viti-trapezie",
+   "gruppo": "schede 2.0"
+  },
+  {
+   "domanda": "la vite T8 della stampante scende da sola senza corrente",
+   "scheda": "viti-trapezie",
+   "gruppo": "schede 2.0"
+  },
+  {
+   "domanda": "inserto M3 a caldo foro",
+   "scheda": "inserti-filettati",
+   "gruppo": "schede 2.0"
+  },
+  {
+   "domanda": "filetto nel PETG con ottone",
+   "scheda": "inserti-filettati",
+   "gruppo": "schede 2.0"
+  },
+  {
+   "domanda": "45 HRC in HB",
+   "scheda": "durezza",
+   "gruppo": "schede 2.0"
+  },
+  {
+   "domanda": "resistenza a trazione da durezza Brinell",
+   "scheda": "durezza",
+   "gruppo": "schede 2.0"
+  },
+  {
+   "domanda": "pressare un mozzo su un albero coppia trasmessa",
+   "scheda": "forzamenti",
+   "gruppo": "schede 2.0"
+  },
+  {
+   "domanda": "calettamento a caldo temperatura",
+   "scheda": "forzamenti",
+   "gruppo": "schede 2.0"
+  },
+  {
+   "domanda": "tightening torque for an M8 bolt",
+   "scheda": "serraggio-viti",
+   "gruppo": "english"
+  },
+  {
+   "domanda": "tap drill size M6",
+   "scheda": "filettature-metriche",
+   "gruppo": "english"
+  },
+  {
+   "domanda": "counterbore for socket head cap screw",
+   "scheda": "fori-lamature",
+   "gruppo": "english"
+  },
+  {
+   "domanda": "countersunk screw head dimensions",
+   "scheda": "viti-dimensioni",
+   "gruppo": "english"
+  },
+  {
+   "domanda": "wrench size for a hex nut",
+   "scheda": "dadi-rosette",
+   "gruppo": "english"
+  },
+  {
+   "domanda": "bolt property class 10.9 yield",
+   "scheda": "classi-viti",
+   "gruppo": "english"
+  },
+  {
+   "domanda": "deep groove ball bearing life",
+   "scheda": "cuscinetti",
+   "gruppo": "english"
+  },
+  {
+   "domanda": "bearing housing tolerance",
+   "scheda": "cuscinetti",
+   "gruppo": "english"
+  },
+  {
+   "domanda": "parallel key and keyway for 25 mm shaft",
+   "scheda": "linguette",
+   "gruppo": "english"
+  },
+  {
+   "domanda": "circlip groove diameter",
+   "scheda": "anelli-elastici",
+   "gruppo": "english"
+  },
+  {
+   "domanda": "dowel pin hole tolerance",
+   "scheda": "spine",
+   "gruppo": "english"
+  },
+  {
+   "domanda": "spring rate formula",
+   "scheda": "molle",
+   "gruppo": "english"
+  },
+  {
+   "domanda": "gear module and centre distance",
+   "scheda": "ingranaggi",
+   "gruppo": "english"
+  },
+  {
+   "domanda": "minimum number of teeth undercut",
+   "scheda": "ingranaggi",
+   "gruppo": "english"
+  },
+  {
+   "domanda": "timing belt pulley outside diameter",
+   "scheda": "cinghie-dentate",
+   "gruppo": "english"
+  },
+  {
+   "domanda": "o-ring groove depth",
+   "scheda": "o-ring",
+   "gruppo": "english"
+  },
+  {
+   "domanda": "BSP thread sizes",
+   "scheda": "filettature-gas",
+   "gruppo": "english"
+  },
+  {
+   "domanda": "lead screw self locking",
+   "scheda": "viti-trapezie",
+   "gruppo": "english"
+  },
+  {
+   "domanda": "heat-set insert hole for M3",
+   "scheda": "inserti-filettati",
+   "gruppo": "english"
+  },
+  {
+   "domanda": "hardness conversion HRC to HB",
+   "scheda": "durezza",
+   "gruppo": "english"
+  },
+  {
+   "domanda": "press fit torque capacity",
+   "scheda": "forzamenti",
+   "gruppo": "english"
+  },
+  {
+   "domanda": "cantilever beam deflection",
+   "scheda": "travi",
+   "gruppo": "english"
+  },
+  {
+   "domanda": "section modulus of a tube",
+   "scheda": "sezioni",
+   "gruppo": "english"
+  },
+  {
+   "domanda": "Euler buckling load",
+   "scheda": "instabilita",
+   "gruppo": "english"
+  },
+  {
+   "domanda": "von Mises stress",
+   "scheda": "resistenza",
+   "gruppo": "english"
+  },
+  {
+   "domanda": "fillet weld throat strength",
+   "scheda": "saldatura",
+   "gruppo": "english"
+  },
+  {
+   "domanda": "IPE beam properties",
+   "scheda": "profilati",
+   "gruppo": "english"
+  },
+  {
+   "domanda": "shaft diameter for torque and bending",
+   "scheda": "alberi",
+   "gruppo": "english"
+  },
+  {
+   "domanda": "yield strength of S355 steel",
+   "scheda": "acciai",
+   "gruppo": "english"
+  },
+  {
+   "domanda": "6082-T6 aluminium strength",
+   "scheda": "alluminio",
+   "gruppo": "english"
+  },
+  {
+   "domanda": "cast iron tensile strength",
+   "scheda": "altri-metalli",
+   "gruppo": "english"
+  },
+  {
+   "domanda": "PETG strength between layers",
+   "scheda": "polimeri-stampa3d",
+   "gruppo": "english"
+  },
+  {
+   "domanda": "density and thermal expansion of steel",
+   "scheda": "proprieta-fisiche",
+   "gruppo": "english"
+  },
+  {
+   "domanda": "H7/g6 clearance",
+   "scheda": "tolleranze-iso286",
+   "gruppo": "english"
+  },
+  {
+   "domanda": "general tolerances ISO 2768",
+   "scheda": "tolleranze-generali",
+   "gruppo": "english"
+  },
+  {
+   "domanda": "surface roughness for ground surfaces",
+   "scheda": "rugosita",
+   "gruppo": "english"
+  },
+  {
+   "domanda": "flatness symbol",
+   "scheda": "tolleranze-geometriche",
+   "gruppo": "english"
+  },
+  {
+   "domanda": "drawing sheet sizes and scales",
+   "scheda": "disegno-tecnico",
+   "gruppo": "english"
+  },
+  {
+   "domanda": "DIN 912 ISO equivalent",
+   "scheda": "equivalenze-uni-din-iso",
+   "gruppo": "english"
+  },
+  {
+   "domanda": "is this standard withdrawn",
+   "scheda": "usare-le-norme",
+   "gruppo": "english"
+  },
+  {
+   "domanda": "machinery regulation 2027",
+   "scheda": "macchine-e-robot",
+   "gruppo": "english"
+  },
+  {
+   "domanda": "robot flange 50-4-M6",
+   "scheda": "interfacce-robot",
+   "gruppo": "english"
+  },
+  {
+   "domanda": "NEMA 17 hole spacing",
+   "scheda": "interfacce-robot",
+   "gruppo": "english"
+  },
+  {
+   "domanda": "quale rosetta metto sotto una vite nel legno",
+   "scheda": "dadi-rosette",
+   "gruppo": "mai viste"
+  },
+  {
+   "domanda": "devo filettare M5 in un blocco di alluminio, che punta uso",
+   "scheda": "filettature-metriche",
+   "gruppo": "mai viste"
+  },
+  {
+   "domanda": "che differenza c'è tra 8.8 e 10.9",
+   "scheda": "classi-viti",
+   "gruppo": "mai viste"
+  },
+  {
+   "domanda": "la chiave dinamometrica quanto sbaglia",
+   "scheda": "serraggio-viti",
+   "gruppo": "mai viste"
+  },
+  {
+   "domanda": "quanto è grande il foro per il cuscinetto 608",
+   "scheda": "cuscinetti",
+   "gruppo": "mai viste"
+  },
+  {
+   "domanda": "il cuscinetto dei giunti del robot gira pochissimo, cosa verifico",
+   "scheda": "cuscinetti",
+   "gruppo": "mai viste"
+  },
+  {
+   "domanda": "come si calcola lo sforzo di taglio sulla linguetta",
+   "scheda": "linguette",
+   "gruppo": "mai viste"
+  },
+  {
+   "domanda": "posso mettere due spine per piastra",
+   "scheda": "spine",
+   "gruppo": "mai viste"
+  },
+  {
+   "domanda": "quanti satelliti posso montare",
+   "scheda": "ingranaggi",
+   "gruppo": "mai viste"
+  },
+  {
+   "domanda": "la mia molla si piega di lato",
+   "scheda": "molle",
+   "gruppo": "mai viste"
+  },
+  {
+   "domanda": "peso al metro di una HEA 200",
+   "scheda": "profilati",
+   "gruppo": "mai viste"
+  },
+  {
+   "domanda": "quanto si torce un albero lungo",
+   "scheda": "alberi",
+   "gruppo": "mai viste"
+  },
+  {
+   "domanda": "trave appoggiata con carico distribuito quanto si abbassa",
+   "scheda": "travi",
+   "gruppo": "mai viste"
+  },
+  {
+   "domanda": "colonna incastrata alla base e libera in cima",
+   "scheda": "instabilita",
+   "gruppo": "mai viste"
+  },
+  {
+   "domanda": "tensione di taglio e flessione insieme",
+   "scheda": "resistenza",
+   "gruppo": "mai viste"
+  },
+  {
+   "domanda": "il lato del cordone e la gola che rapporto hanno",
+   "scheda": "saldatura",
+   "gruppo": "mai viste"
+  },
+  {
+   "domanda": "sostituto di Fe 360",
+   "scheda": "acciai",
+   "gruppo": "mai viste"
+  },
+  {
+   "domanda": "quale alluminio si salda bene",
+   "scheda": "alluminio",
+   "gruppo": "mai viste"
+  },
+  {
+   "domanda": "materiale per una boccola tornita in ottone",
+   "scheda": "altri-metalli",
+   "gruppo": "mai viste"
+  },
+  {
+   "domanda": "l'ABS a che temperatura si ammorbidisce",
+   "scheda": "polimeri-stampa3d",
+   "gruppo": "mai viste"
+  },
+  {
+   "domanda": "quanto pesa un cubo di acciaio",
+   "scheda": "proprieta-fisiche",
+   "gruppo": "mai viste"
+  },
+  {
+   "domanda": "che rugosità ottengo con la fresa",
+   "scheda": "rugosita",
+   "gruppo": "mai viste"
+  },
+  {
+   "domanda": "tolleranza di posizione dei fori per viti",
+   "scheda": "tolleranze-geometriche",
+   "gruppo": "mai viste"
+  },
+  {
+   "domanda": "quale scala posso usare in tavola",
+   "scheda": "disegno-tecnico",
+   "gruppo": "mai viste"
+  },
+  {
+   "domanda": "albero k6 a cosa serve",
+   "scheda": "tolleranze-iso286",
+   "gruppo": "mai viste"
+  },
+  {
+   "domanda": "smusso senza tolleranza sul disegno",
+   "scheda": "tolleranze-generali",
+   "gruppo": "mai viste"
+  },
+  {
+   "domanda": "dove metto i fori sulla flangia del polso",
+   "scheda": "interfacce-robot",
+   "gruppo": "mai viste"
+  },
+  {
+   "domanda": "marcatura CE del mio braccio robotico",
+   "scheda": "macchine-e-robot",
+   "gruppo": "mai viste"
+  },
+  {
+   "domanda": "la DIN 7991 e la ISO 10642 sono uguali",
+   "scheda": "equivalenze-uni-din-iso",
+   "gruppo": "mai viste"
+  },
+  {
+   "domanda": "il manuale Hoepli del 2016 è ancora attuale",
+   "scheda": "novita-dopo-2016",
+   "gruppo": "mai viste"
+  },
+  {
+   "domanda": "quanti denti deve avere la cinghia",
+   "scheda": "cinghie-dentate",
+   "gruppo": "mai viste"
+  },
+  {
+   "domanda": "l'olio passa tra pistone e cilindro, che guarnizione",
+   "scheda": "o-ring",
+   "gruppo": "mai viste"
+  },
+  {
+   "domanda": "il raccordo da mezzo pollice quanto misura",
+   "scheda": "filettature-gas",
+   "gruppo": "mai viste"
+  },
+  {
+   "domanda": "la vite dell'asse z va frenata",
+   "scheda": "viti-trapezie",
+   "gruppo": "mai viste"
+  },
+  {
+   "domanda": "come metto una filettatura robusta in un pezzo stampato",
+   "scheda": "inserti-filettati",
+   "gruppo": "mai viste"
+  },
+  {
+   "domanda": "quanti HB sono 30 HRC",
+   "scheda": "durezza",
+   "gruppo": "mai viste"
+  },
+  {
+   "domanda": "riscaldare il mozzo per montarlo",
+   "scheda": "forzamenti",
+   "gruppo": "mai viste"
+  },
+  {
+   "domanda": "what size drill for tapping M10",
+   "scheda": "filettature-metriche",
+   "gruppo": "mai viste"
+  },
+  {
+   "domanda": "how tight should I make a stainless M6 screw",
+   "scheda": "serraggio-viti",
+   "gruppo": "mai viste"
+  },
+  {
+   "domanda": "is 6804 the same as 61804",
+   "scheda": "cuscinetti",
+   "gruppo": "mai viste"
+  },
+  {
+   "domanda": "which side of the keyway is deeper",
+   "scheda": "linguette",
+   "gruppo": "mai viste"
+  },
+  {
+   "domanda": "retaining ring for a 30 mm bore",
+   "scheda": "anelli-elastici",
+   "gruppo": "mai viste"
+  },
+  {
+   "domanda": "how much does a steel bar grow when heated",
+   "scheda": "proprieta-fisiche",
+   "gruppo": "mai viste"
+  },
+  {
+   "domanda": "hollow bar stiffness in torsion",
+   "scheda": "sezioni",
+   "gruppo": "mai viste"
+  },
+  {
+   "domanda": "safe load on a pinned strut",
+   "scheda": "instabilita",
+   "gruppo": "mai viste"
+  },
+  {
+   "domanda": "minimum bolt depth in aluminium",
+   "scheda": "filettature-metriche",
+   "gruppo": "mai viste"
+  },
+  {
+   "domanda": "gland dimensions for a face seal",
+   "scheda": "o-ring",
+   "gruppo": "mai viste"
+  },
+  {
+   "domanda": "is my trapezoidal screw going to back-drive",
+   "scheda": "viti-trapezie",
+   "gruppo": "mai viste"
+  },
+  {
+   "domanda": "convert Vickers to Rockwell",
+   "scheda": "durezza",
+   "gruppo": "mai viste"
+  },
+  {
+   "domanda": "what replaced ISO 1302",
+   "scheda": "rugosita",
+   "gruppo": "mai viste"
+  },
+  {
+   "domanda": "hub slipping on the shaft without a key",
+   "scheda": "forzamenti",
+   "gruppo": "mai viste"
+  },
+  {
+   "domanda": "pulley diameter for 5 mm pitch belt",
+   "scheda": "cinghie-dentate",
+   "gruppo": "mai viste"
+  },
+  {
+   "domanda": "che chiave serve per un dado M16",
+   "scheda": "dadi-rosette",
+   "gruppo": "terza serie"
+  },
+  {
+   "domanda": "spessore della rondella per M10",
+   "scheda": "dadi-rosette",
+   "gruppo": "terza serie"
+  },
+  {
+   "domanda": "quanto filetto serve in ghisa per una M12",
+   "scheda": "filettature-metriche",
+   "gruppo": "terza serie"
+  },
+  {
+   "domanda": "il gambo della vite può lavorare a taglio",
+   "scheda": "classi-viti",
+   "gruppo": "terza serie"
+  },
+  {
+   "domanda": "la vite si allenta con le vibrazioni",
+   "scheda": "serraggio-viti",
+   "gruppo": "terza serie"
+  },
+  {
+   "domanda": "schermi o tenute in gomma sul cuscinetto",
+   "scheda": "cuscinetti",
+   "gruppo": "terza serie"
+  },
+  {
+   "domanda": "quanto è larga la gola dell'anello seeger",
+   "scheda": "anelli-elastici",
+   "gruppo": "terza serie"
+  },
+  {
+   "domanda": "una ruota da 12 denti si può fare",
+   "scheda": "ingranaggi",
+   "gruppo": "terza serie"
+  },
+  {
+   "domanda": "la molla tocca a pacco",
+   "scheda": "molle",
+   "gruppo": "terza serie"
+  },
+  {
+   "domanda": "un tubo quadro 40x40x3 quanto è rigido",
+   "scheda": "sezioni",
+   "gruppo": "terza serie"
+  },
+  {
+   "domanda": "altezza reale di una HEB 200",
+   "scheda": "profilati",
+   "gruppo": "terza serie"
+  },
+  {
+   "domanda": "mensola caricata in punta",
+   "scheda": "travi",
+   "gruppo": "terza serie"
+  },
+  {
+   "domanda": "asta sottile compressa",
+   "scheda": "instabilita",
+   "gruppo": "terza serie"
+  },
+  {
+   "domanda": "fattore di intaglio e cicli",
+   "scheda": "resistenza",
+   "gruppo": "terza serie"
+  },
+  {
+   "domanda": "che norma cito per saldare acciaio",
+   "scheda": "saldatura",
+   "gruppo": "terza serie"
+  },
+  {
+   "domanda": "bonificare un perno da 60 mm",
+   "scheda": "acciai",
+   "gruppo": "terza serie"
+  },
+  {
+   "domanda": "profilo estruso per telaio",
+   "scheda": "alluminio",
+   "gruppo": "terza serie"
+  },
+  {
+   "domanda": "la ghisa regge a trazione",
+   "scheda": "altri-metalli",
+   "gruppo": "terza serie"
+  },
+  {
+   "domanda": "il pezzo in PLA si deforma al sole",
+   "scheda": "polimeri-stampa3d",
+   "gruppo": "terza serie"
+  },
+  {
+   "domanda": "lucidatura e lappatura",
+   "scheda": "rugosita",
+   "gruppo": "terza serie"
+  },
+  {
+   "domanda": "perpendicolarità di una spalla",
+   "scheda": "tolleranze-geometriche",
+   "gruppo": "terza serie"
+  },
+  {
+   "domanda": "tratto e punto per gli assi",
+   "scheda": "disegno-tecnico",
+   "gruppo": "terza serie"
+  },
+  {
+   "domanda": "gioco di una boccola che ruota",
+   "scheda": "tolleranze-iso286",
+   "gruppo": "terza serie"
+  },
+  {
+   "domanda": "raccordi e smussi non quotati",
+   "scheda": "tolleranze-generali",
+   "gruppo": "terza serie"
+  },
+  {
+   "domanda": "attacco per pinza sul cobot",
+   "scheda": "interfacce-robot",
+   "gruppo": "terza serie"
+  },
+  {
+   "domanda": "arresto di emergenza obbligatorio",
+   "scheda": "macchine-e-robot",
+   "gruppo": "terza serie"
+  },
+  {
+   "domanda": "la UNI 5588 com'è in ISO",
+   "scheda": "equivalenze-uni-din-iso",
+   "gruppo": "terza serie"
+  },
+  {
+   "domanda": "cinghia HTD su puleggia GT2",
+   "scheda": "cinghie-dentate",
+   "gruppo": "terza serie"
+  },
+  {
+   "domanda": "pressione massima di un o-ring senza anelli di sostegno",
+   "scheda": "o-ring",
+   "gruppo": "terza serie"
+  },
+  {
+   "domanda": "NPT e gas insieme",
+   "scheda": "filettature-gas",
+   "gruppo": "terza serie"
+  },
+  {
+   "domanda": "quanta coppia serve per sollevare 50 kg con una Tr12x3",
+   "scheda": "viti-trapezie",
+   "gruppo": "terza serie"
+  },
+  {
+   "domanda": "parete minima intorno all'inserto",
+   "scheda": "inserti-filettati",
+   "gruppo": "terza serie"
+  },
+  {
+   "domanda": "resistenza di un acciaio da 200 HB",
+   "scheda": "durezza",
+   "gruppo": "terza serie"
+  },
+  {
+   "domanda": "bloccare un ingranaggio sull'albero per interferenza",
+   "scheda": "forzamenti",
+   "gruppo": "terza serie"
+  },
+  {
+   "domanda": "socket screw key size M12",
+   "scheda": "viti-dimensioni",
+   "gruppo": "terza serie"
+  },
+  {
+   "domanda": "hole size for M20 bolt with clearance",
+   "scheda": "fori-lamature",
+   "gruppo": "terza serie"
+  },
+  {
+   "domanda": "allowable shear of a grade 8.8 bolt",
+   "scheda": "classi-viti",
+   "gruppo": "terza serie"
+  },
+  {
+   "domanda": "locknut height M8",
+   "scheda": "dadi-rosette",
+   "gruppo": "terza serie"
+  },
+  {
+   "domanda": "how long will my bearing last",
+   "scheda": "cuscinetti",
+   "gruppo": "terza serie"
+  },
+  {
+   "domanda": "key length needed for 100 Nm",
+   "scheda": "linguette",
+   "gruppo": "terza serie"
+  },
+  {
+   "domanda": "roll pin hole",
+   "scheda": "spine",
+   "gruppo": "terza serie"
+  },
+  {
+   "domanda": "spring stiffness from wire diameter",
+   "scheda": "molle",
+   "gruppo": "terza serie"
+  },
+  {
+   "domanda": "planetary ratio with fixed ring",
+   "scheda": "ingranaggi",
+   "gruppo": "terza serie"
+  },
+  {
+   "domanda": "I-beam weight per metre",
+   "scheda": "profilati",
+   "gruppo": "terza serie"
+  },
+  {
+   "domanda": "bending stress in a round shaft",
+   "scheda": "alberi",
+   "gruppo": "terza serie"
+  },
+  {
+   "domanda": "stainless 316 yield",
+   "scheda": "acciai",
+   "gruppo": "terza serie"
+  },
+  {
+   "domanda": "can I weld 7075",
+   "scheda": "alluminio",
+   "gruppo": "terza serie"
+  },
+  {
+   "domanda": "layer adhesion strength",
+   "scheda": "polimeri-stampa3d",
+   "gruppo": "terza serie"
+  },
+  {
+   "domanda": "Ra 0.8 process",
+   "scheda": "rugosita",
+   "gruppo": "terza serie"
+  },
+  {
+   "domanda": "withdrawn drawing standard for tolerances",
+   "scheda": "tolleranze-generali",
+   "gruppo": "terza serie"
+  }
+ ],
+ "fuori_tema": [
+  "portata di una pompa centrifuga",
+  "rendimento di un ciclo Rankine",
+  "programmazione PLC",
+  "calculate a V-belt drive",
+  "resistenza elettrica di un cavo",
+  "velocità di taglio per fresare acciaio",
+  "raggio di piega lamiera 2 mm",
+  "tapered roller bearing life",
+  "molla di trazione",
+  "dimensioni UPN 100",
+  "vite a ricircolo di sfere",
+  "gear tooth bending strength",
+  "portata di una fune in acciaio",
+  "dimensionare un cilindro pneumatico",
+  "blind rivet shear strength"
+ ]
+}

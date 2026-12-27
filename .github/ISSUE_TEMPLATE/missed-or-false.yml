@@ -1,0 +1,16 @@
+name: Checker missed something, or a false alarm — Il controllo sbaglia
+description: "`check` did not catch a wrong statement, or flagged a right one"
+labels: [checker]
+body:
+  - type: textarea
+    id: text
+    attributes:
+      label: The exact text — Il testo esatto
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What it should have said — Che cosa avrebbe dovuto dire
+    validations:
+      required: true
