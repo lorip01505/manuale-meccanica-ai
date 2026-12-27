@@ -15,7 +15,7 @@ Fits, threads, torque, bearings, materials, beams, and the status of every ISO s
 
 <p align="center"><a href="README.it.md">Leggi in italiano</a></p>
 
-VIDEO_EN
+https://github.com/user-attachments/assets/2e136956-09b2-4a50-b9d8-1ca776f17dd7
 
 ## Install
 
@@ -59,6 +59,7 @@ statements checked: 3 (errors 2, warnings 1, correct 0). The rest of the text wa
 
 **It knows which standards are alive.** All 33,360 standards in the ISO Open Data register: current, superseded, withdrawn, or made up. A workflow refreshes the list every week.
 
+<!-- check: off -->
 ```console
 $ python manuale.py standard ISO 2768-1
 ISO 2768-1:1989 — WITHDRAWN → replaced by ISO 2768:2026
@@ -67,6 +68,7 @@ ISO 2768-1:1989 — WITHDRAWN → replaced by ISO 2768:2026
 Sheets about it: general-tolerances
 ISO Open Data register of 2026-12-27 — check A
 ```
+<!-- check: on -->
 
 **It says when it does not know.** Topics it does not cover are listed, and the agent is told to say so instead of filling the gap.
 

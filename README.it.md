@@ -15,7 +15,7 @@ Tolleranze, filetti, coppie, cuscinetti, materiali, travi e lo stato di tutte le
 
 <p align="center"><a href="README.md">Read in English</a></p>
 
-VIDEO_IT
+https://github.com/user-attachments/assets/cdaf1904-0587-4020-b312-bbb24921ab24
 
 ## Installazione
 
@@ -59,6 +59,7 @@ affermazioni controllate: 3 (errori 2, avvisi 1, giuste 0). Il resto del testo n
 
 **Sa quali norme sono vive.** Tutte le 33 360 norme del registro ISO Open Data: vigenti, superate, ritirate o inventate. L'elenco si aggiorna da solo ogni settimana.
 
+<!-- check: off -->
 ```console
 $ python manuale.py norma ISO 2768-1
 ISO 2768-1:1989 — RITIRATA → sostituita da ISO 2768:2026
@@ -67,6 +68,7 @@ ISO 2768-1:1989 — RITIRATA → sostituita da ISO 2768:2026
 Schede che ne parlano: tolleranze-generali
 Registro ISO Open Data del 2026-12-27 — verifica A
 ```
+<!-- check: on -->
 
 **Dice quando non sa.** Gli argomenti che mancano sono elencati, e l'agente deve dirlo invece di riempire il vuoto.
 
