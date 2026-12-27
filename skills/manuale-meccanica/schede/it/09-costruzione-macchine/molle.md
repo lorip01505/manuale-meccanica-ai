@@ -4,7 +4,7 @@ en: compression-springs
 titolo: Molle elicoidali di compressione
 sezione: 09 Costruzione di macchine
 norme: [EN 13906-1, EN 10270-1, EN 10270-3]
-parole: [molla, molla di compressione, costante elastica, rigidezza, filo, spire, lunghezza a pacco, indice della molla, spring, spring rate]
+parole: [molla, molla di compressione, costante elastica, rigidezza, filo, spire, lunghezza a pacco, indice della molla, spring, spring rate, molla che si piega di lato]
 dati: []
 verifica: A
 fonti: [F44]
@@ -43,4 +43,4 @@ d = 4, D = 32, n = 8,5, acciaio: R = 81 500·4⁴ / (8·32³·8,5) = 9,36 N/mm. 
 - Indice w tra 4 e 16; fuori da qui la molla è difficile da avvolgere o instabile.
 - Molla snella (lunghezza libera oltre 3–4·D): guidala su perno o in foro, può sbandare.
 - La tensione ammissibile dipende da filo, diametro e cicli: prendila dal produttore del filo.
-- Trazione: EN 13906-2; torsione: EN 13906-3. Formule non presenti qui.
+- Trazione, torsione, molle a tazza e a gas: [molle-altre](molle-altre.md).

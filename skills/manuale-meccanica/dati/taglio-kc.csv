@@ -1,0 +1,16 @@
+materiale,sinonimi,gruppo_ISO,kc11_MPa,mc
+S235,S235JR;St37;Fe360;C15;acciaio dolce;mild steel,P,1780,0.17
+E295,St50;S355;S355J2;S355JR;Fe510,P,1990,0.26
+C45,Ck45;C45E;C40;AISI 1045;1045,P,2220,0.14
+C60,Ck60,P,2130,0.18
+16MnCr5,20MnCr5;16NiCr4;18NiCrMo5;acciaio da cementazione;case hardening steel,P,2100,0.26
+34CrMo4,25CrMo4,P,2240,0.21
+42CrMo4,39NiCrMo3;AISI 4140;4140;1.7225;bonificato,P,2500,0.26
+1.4301,AISI 304;304;304L;1.4307;AISI 316;316;316L;1.4401;1.4404;X5CrNi18-10;inox;stainless,M,2350,0.21
+GJL-250,EN-GJL-250;GJL-200;G25;ghisa;ghisa grigia;cast iron;cast-iron;grey cast iron,K,1160,0.26
+GJS-500,EN-GJS-500-7;GJS-400;GJS-600;ghisa sferoidale;ductile iron,K,1400,0.28
+AlMgSi,6082;6082-T6;6060;6061;6063;alluminio;aluminium;aluminum;AlMgSi1,N,800,0.25
+CuZn39Pb3,CW614N;OT58;ottone;brass,N,780,0.18
+Ti6Al4V,titanio;titanium;grade 5;ti-6al-4v,S,1500,0.25
+Inconel 718,nichel;nickel;2.4668,S,2800,0.25
+acciaio temprato 50 HRC,temprato;hardened;hardened steel,H,3000,0.25

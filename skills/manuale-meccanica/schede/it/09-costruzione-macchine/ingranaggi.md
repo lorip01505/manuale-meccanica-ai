@@ -49,4 +49,6 @@ Calcolo diretto: `python manuale.py calcola ingranaggi m=2 z1=18 z2=54 T=10 n=14
 
 ## Resistenza
 
-La verifica a flessione e a pitting segue ISO 6336 e **non** è in questo manuale: servono materiale, trattamento, precisione ISO 1328-1 e fattori di carico. Per ruote stampate in 3D non esistono ammissibili normati: si prova.
+Verifica rapida a flessione e a pitting, con le tensioni limite dei materiali: [resistenza-ingranaggi](resistenza-ingranaggi.md). Quella completa segue ISO 6336. Elicoidali, coniche, viti senza fine e riduttori per robot: [ruote-speciali](ruote-speciali.md). Per ruote stampate in 3D non esistono ammissibili normati: si prova.
+
+Cinghia, catena o ingranaggi: [scelta della trasmissione](scelta-trasmissione.md).

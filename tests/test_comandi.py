@@ -25,6 +25,12 @@ COMANDI = (
     (("spina", "6"), ("pin", "6"), "26.04 kN"),
     (("cinghia", "GT2"), ("belt", "GT2"), "0.508"),
     (("cinghia", "HTD", "5M", "40"), ("belt", "HTD", "5M", "40"), "62.52"),
+    (("cinghia", "SPA", "100"), ("belt", "SPA", "100"), "105.6"),
+    (("catena", "08B", "17"), ("chain", "08B", "17"), "69.116"),
+    (("paraolio", "25x40x7"), ("oil-seal", "25x40x7"), "40"),
+    (("tabella", "tubi", "DN50"), ("table", "pipes", "DN50"), "60.3 mm"),
+    (("cuscinetto", "30205"), ("bearing", "30205"), "16.25"),
+    (("profilo", "UPN100"), ("section", "UPN100"), "10.6"),
     (("motore", "17"), ("motor", "NEMA", "17"), "31 mm"),
     (("flangia", "50"), ("flange", "ISO", "9409-1-50-4-M6"), "Ø31.5 H7"),
     (("oring", "20x2.5"), ("oring", "20x2.5"), "3.3"),
@@ -42,7 +48,7 @@ ITALIANO = re.compile(r"(?i)\b(?:verifica [ABC]|scheda|schede|foro|albero|coppia
 IMPOSSIBILI = (
     ("tolleranza", "600", "H7"), ("tolleranza", "ciao"), ("vite", "M7,3"), ("vite", "M8", "13.9"), ("cuscinetto", "9999"), ("linguetta", "500"), ("anello", "albero", "19.5"),
     ("anello", "boh", "20"), ("profilo", "IPE999"), ("materiale", "kryptonite"), ("norma", "ISO", "98765"), ("leggi", "scheda-inventata"), ("filetto", "G9"),
-    ("durezza", "45", "XYZ"), ("inserto", "M20"), ("cinghia", "ZZZ"), ("spina", "7"), ("motore", "99"), ("flangia", "77"), ("comando-inventato",), (),
+    ("catena", "99Z"), ("paraolio", "3"), ("tabella", "boh"), ("tabella", "tubi", "DN9999"), ("tabella", "flange"), ("durezza", "45", "XYZ"), ("inserto", "M20"), ("cinghia", "ZZZ"), ("spina", "7"), ("motore", "99"), ("flangia", "77"), ("comando-inventato",), (),
 )
 
 

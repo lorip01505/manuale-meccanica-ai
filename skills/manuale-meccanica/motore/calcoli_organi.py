@@ -31,9 +31,42 @@ def fattori_assiali(rapporto):
     return FATTORI_CUSCINETTI[-1][1:]
 
 
+def carichi_equivalenti(riga, radiale, assiale, statico, f0):
+    """(P, P0, nota) in N secondo ISO 281 e ISO 76 per il tipo di cuscinetto."""
+    tipo = riga.get("tipo", "")
+    if tipo.startswith("assiale"):
+        if radiale:
+            raise ErroreManuale(t("un cuscinetto assiale non porta carico radiale", "a thrust bearing carries no radial load"))
+        return assiale, assiale, ""
+    if tipo == "rulli cilindrici" or tipo.startswith("rullini"):
+        if assiale:
+            raise ErroreManuale(t("NU e rullini non portano carico assiale: aggiungi un cuscinetto che lo prenda", "NU and needle bearings carry no axial load: add a bearing that takes it"))
+        return radiale, radiale, ""
+    if tipo:
+        limite, y1, y2, y0 = (numero(riga[nome]) or 0 for nome in ("e", "Y1", "Y2", "Y0"))
+        x2, x0 = {
+            "obliquo a sfere 40°": (0.35, 0.5), "obliquo a due corone": (0.63, 1), "orientabile a sfere": (0.65, 1),
+            "orientabile a rulli": (0.67, 1), "rulli conici": (0.4, 0.5),
+        }[tipo]
+        if assiale and (radiale == 0 or assiale / radiale > limite):
+            equivalente, nota = x2 * radiale + y2 * assiale, f" (X {x2:g}, Y {y2:g}, e {limite:g})"
+        else:
+            equivalente, nota = radiale + y1 * assiale, f" (X 1, Y {y1:g}, e {limite:g})" if assiale else ""
+        return equivalente, max(radiale, x0 * radiale + y0 * assiale), nota
+    if not assiale:
+        return radiale, radiale, ""
+    if not statico:
+        raise ErroreManuale(t("con carico assiale serve anche C0 in kN", "with an axial load C0 in kN is needed too"))
+    limite, fattore = fattori_assiali(f0 * assiale / (statico * 1000))
+    statica = max(radiale, 0.6 * radiale + 0.5 * assiale)
+    if radiale == 0 or assiale / radiale > limite:
+        return 0.56 * radiale + fattore * assiale, statica, f" (X 0.56, Y {cifre(fattore, 3)}, e {cifre(limite, 2)})"
+    return radiale, statica, ""
+
+
 def calcola_durata(p):
     dinamico, statico = p.get("C"), p.get("C0")
-    intestazione = ""
+    intestazione, riga = "", {}
     if p.get("sigla"):
         trovate = trova_cuscinetto(str(p["sigla"]))
         if not trovate:
@@ -44,32 +77,30 @@ def calcola_durata(p):
         statico = statico or numero(riga["C0_kN"])
     if not dinamico:
         raise ErroreManuale(t("serve C in kN dal catalogo del costruttore", "C in kN from the manufacturer's catalogue is needed"))
-    radiale, assiale = p["Fr"], p.get("Fa") or 0
-    equivalente = radiale
-    nota = ""
-    if assiale:
-        if not statico:
-            raise ErroreManuale(t("con carico assiale serve anche C0 in kN", "with an axial load C0 in kN is needed too"))
-        limite, fattore = fattori_assiali((p.get("f0") or 14) * assiale / (statico * 1000))
-        if radiale == 0 or assiale / radiale > limite:
-            equivalente = 0.56 * radiale + fattore * assiale
-            nota = f" (X 0.56, Y {cifre(fattore, 3)}, e {cifre(limite, 2)})"
-    durata = (dinamico * 1000 / equivalente) ** 3
+    radiale, assiale = p.get("Fr") or 0, p.get("Fa") or 0
+    if not radiale and not assiale:
+        raise ErroreManuale(t("serve Fr oppure Fa in N", "Fr or Fa in N is needed"))
+    equivalente, carico_statico, nota = carichi_equivalenti(riga, radiale, assiale, statico, p.get("f0") or 14)
+    rulli = "rull" in riga.get("tipo", "")
+    esponente = 10 / 3 if rulli else 3
+    durata = (dinamico * 1000 / equivalente) ** esponente
+    formula = "(C/P)^(10/3)" if rulli else "(C/P)³"
     righe = [
         f"{intestazione}C {dinamico:g} kN, " + t("carico equivalente", "equivalent load") + f" P {cifre(equivalente)} N{nota}",
-        t(f"L10 = (C/P)³ = {cifre(durata)} milioni di giri", f"L10 = (C/P)³ = {cifre(durata)} million revolutions"),
+        t(f"L10 = {formula} = {cifre(durata)} milioni di giri", f"L10 = {formula} = {cifre(durata)} million revolutions"),
     ]
     giri = p.get("n")
     if giri:
         righe[-1] += t(f" = {cifre(durata * 1e6 / (60 * giri))} ore a {giri:g} giri/min", f" = {cifre(durata * 1e6 / (60 * giri))} hours at {giri:g} rpm")
         if p.get("ore"):
-            necessario = equivalente * (60 * giri * p["ore"] / 1e6) ** (1 / 3) / 1000
+            necessario = equivalente * (60 * giri * p["ore"] / 1e6) ** (1 / esponente) / 1000
             righe.append(t(f"per {p['ore']:g} ore serve C ≥ {cifre(necessario)} kN", f"for {p['ore']:g} hours C ≥ {cifre(necessario)} kN is needed"))
     if statico:
-        carico_statico = max(radiale, 0.6 * radiale + 0.5 * assiale)
         righe.append(t(f"statica: s0 = C0/P0 = {cifre(statico * 1000 / carico_statico, 3)}", f"static: s0 = C0/P0 = {cifre(statico * 1000 / carico_statico, 3)}"))
     if equivalente > 500 * dinamico:
         righe.append(t("Attenzione: P oltre 0,5·C, la formula di durata non è più affidabile.", "Caution: P above 0.5·C, the life formula is no longer reliable."))
+    if riga.get("tipo"):
+        righe.append(t("Fattori, coppie e montaggio di questo tipo: scheda cuscinetti-rulli", "Factors, pairs and mounting of this type: sheet roller-thrust-bearings"))
     return righe
 
 

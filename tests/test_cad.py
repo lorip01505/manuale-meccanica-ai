@@ -99,6 +99,44 @@ class Valori(unittest.TestCase):
         self.assertAlmostEqual(misure("gear m=2 z=20")["base_diameter"], 40 * math.cos(math.radians(20)), places=3)
 
 
+class NuoviElementi(unittest.TestCase):
+    def test_valori_da_catalogo(self):
+        for richiesta, attese in {
+            "sprocket 08B 17": {"pitch_diameter": 69.116, "root_diameter": 60.606},
+            "oil-seal 25x40x7": {"housing_diameter": 40, "shaft_diameter": 25},
+            "spline 6x23x26": {"hub_minor_diameter": 23, "hub_major_diameter": 26},
+            "linear-bearing LM8UU": {"housing_diameter": 15, "bearing_length": 24},
+            "linear-rail MGN12H": {"rail_width": 12, "rail_hole_pitch": 25},
+            "undercut 40": {"undercut_bottom_diameter": 39.4, "undercut_width": 2.5, "undercut_radius": 0.8},
+            "undercut 40 fatigue": {"undercut_radius": 1.2, "undercut_depth_in_the_shaft": 0.2},
+            "centre-hole M8": {"tap_drill": 6.8, "drill_depth_min": 25},
+            "centre-hole A2.5": {"countersink_diameter": 5.3},
+            "knurl 30 RGE 1": {"blank_diameter": 29.33},
+            "t-slot M8": {"slot_width": 10, "head_width": 16},
+            "morse-taper 3": {"taper_large_diameter": 23.825, "taper_length": 80.96},
+        }.items():
+            quote = misure(richiesta)
+            for nome, valore in attese.items():
+                self.assertIn(nome, quote, richiesta)
+                self.assertAlmostEqual(quote[nome], valore, places=2, msg=f"{richiesta}: {nome}")
+
+    def test_coni_morse_coerenti(self):
+        """(D − d) · conicità = L, entro l'arrotondamento della tabella."""
+        for riga in leggi_csv("coni-morse.csv"):
+            lunghezza = (numero(riga["D_mm"]) - numero(riga["d_mm"])) * numero(riga["conicita_1_su"])
+            self.assertAlmostEqual(lunghezza, numero(riga["L_mm"]), delta=0.03, msg=riga["cono"])
+
+    def test_foro_centro_scelto_dal_diametro(self):
+        """Il foro da centro consigliato sta nell'albero, con parete su entrambi i lati."""
+        for diametro in (8, 12, 15, 20, 24, 30, 38, 50, 80, 120):
+            self.assertLess(misure(f"centre-hole {diametro}")["countersink_diameter"], 0.8 * diametro)
+
+    def test_ogni_paraolio_ha_la_sede(self):
+        for riga in leggi_csv("paraolio.csv"):
+            for misura in riga["misure_d2xb"].split():
+                self.assertGreater(misure(f"oil-seal {riga['d1_mm']}x{misura}")["housing_diameter"], numero(riga["d1_mm"]))
+
+
 class Confronto(unittest.TestCase):
     def esito(self, richiesta, **misurate):
         return [voce["ok"] for voce in confronta(quote_per(richiesta.split()), [f"{nome}={valore}" for nome, valore in misurate.items()])]
@@ -174,6 +212,7 @@ class Richieste(unittest.TestCase):
         for richiesta in (
             "bearing-seat 9999", "screw-hole M7,3", "screw-hole M5 quadra", "tapped-hole M5 legno", "keyway 500", "circlip-groove shaft 19.5", "circlip-groove 20", "o-ring-groove 20", "o-ring-groove bore=40 2.2",
             "insert M20", "insert M3 9", "motor-mount 99", "pulley GT2 0", "gear m=2", "gear m=0 z=20", "pipe-thread G9", "fit 20 H7", "pin-hole 7", "robot-flange 77", "pin-hole 6 counterbore M5", "ciao",
+            "sprocket 08B 5", "v-pulley SPA", "oil-seal 7", "spline 5x23x26", "linear-rail MGN99", "undercut 1", "undercut 40 boh", "centre-hole M7", "knurl 30 XYZ", "knurl 30 RGE 3", "t-slot 11", "morse-taper 9",
         ):
             with self.subTest(richiesta=richiesta), self.assertRaises(ErroreManuale):
                 quote_per(richiesta.split())

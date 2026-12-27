@@ -21,9 +21,19 @@ def trova_cuscinetto(richiesta):
         diametro = numero(re.sub(r"^d=?", "", testo))
         return [riga for riga in righe if numero(riga["d_mm"]) == diametro]
     base = re.match(r"\d+(?:/\d+(?:\.\d+)?)?", testo)
-    if not base:
+    trovate = [riga for riga in righe if base and base.group() in (riga["sigla"], riga["sigla_alternativa"])]
+    return trovate or trova_altro_cuscinetto(testo)
+
+
+def trova_altro_cuscinetto(testo):
+    """Righe per obliqui, rulli, conici, assiali, rullini: 7204, NU204ECP, 30204-A, 32008, HK1612, NA4904, AXK2035."""
+    pulito = testo.upper().replace("-", "")
+    sigla = re.match(r"(?:NU|NJ|NUP|N|HK|BK|NA|AXK)?\d{3,6}", pulito)
+    if not sigla:
         return []
-    return [riga for riga in righe if base.group() in (riga["sigla"], riga["sigla_alternativa"])]
+    cercata = re.sub(r"^(?:NJ|NUP|N)(?=\d)", "NU", sigla.group()).replace("BK", "HK")
+    varianti = (cercata, cercata + "B", cercata + "X")
+    return [riga for riga in leggi_dati("cuscinetti-altri.csv") if riga["sigla"] in varianti or (riga["sigla_alternativa"] and riga["sigla_alternativa"] == cercata)]
 
 
 def cuscinetto(richiesta):
@@ -37,6 +47,8 @@ def cuscinetto(richiesta):
     for riga in trovate:
         alternativa = f" ({riga['sigla_alternativa']})" if riga["sigla_alternativa"] else ""
         testo = f"{riga['sigla']}{alternativa}: {riga['d_mm']}×{riga['D_mm']}×{riga['B_mm']} mm"
+        if riga.get("tipo"):
+            testo += f", {traduci(riga['tipo'])}"
         if riga["C_kN"]:
             testo += f", C {riga['C_kN']} kN, C0 {riga['C0_kN']} kN"
         else:
@@ -49,8 +61,10 @@ def cuscinetto(richiesta):
             testo += t(f" [dato personale: {riga['fonte_personale']}]", f" [your own data: {riga['fonte_personale']}]")
         righe.append(testo)
     righe.append(t(
-        "Dimensioni ISO 15 (verifica A); C e C0 pubblici sono valori tipici (verifica C): per il calcolo definitivo usa il catalogo del costruttore. Scheda: cuscinetti",
-        "Dimensions ISO 15 (check A); public C and C0 are typical values (check C): use the manufacturer's catalogue for the final calculation. Sheet: bearings",
+        "Dimensioni ISO 15 (verifica A); C e C0 pubblici sono valori tipici (verifica C): per il calcolo definitivo usa il catalogo del costruttore. Scheda: "
+        + ("cuscinetti-rulli" if trovate[0].get("tipo") else "cuscinetti"),
+        "Dimensions ISO 15 (check A); public C and C0 are typical values (check C): use the manufacturer's catalogue for the final calculation. Sheet: "
+        + ("roller-thrust-bearings" if trovate[0].get("tipo") else "bearings"),
     ))
     return "\n".join(righe)
 
@@ -192,9 +206,10 @@ def flangia(richiesta):
 # --------------------------------------------------------------------------
 
 def profilo(sigla):
-    riga = riga_uguale("profilati-ipe-hea-heb.csv", "sigla", sigla.replace(" ", ""))
+    nome = re.sub(r"\s", "", sigla).replace(",", ".").replace("×", "x")
+    riga = riga_uguale("profilati-ipe-hea-heb.csv", "sigla", nome)
     if riga is None:
-        raise ErroreManuale(t("profilo non presente: IPE80–600, HEA/HEB100–600", "section not present: IPE80–600, HEA/HEB100–600"))
+        return profilo_u_l(nome)
     return "\n".join((
         f"{riga['sigla']}: h {riga['h_mm']}, b {riga['b_mm']}, tw {riga['tw_mm']}, tf {riga['tf_mm']}, r {riga['r_mm']} mm; {riga['massa_kg_m']} kg/m, A {riga['A_cm2']} cm²",
         t("  asse forte y", "  strong axis y") + f": Iy {riga['Iy_cm4']} cm⁴, Wy {riga['Wy_cm3']} cm³, iy {riga['iy_cm']} cm",
@@ -204,6 +219,32 @@ def profilo(sigla):
             "Properties recalculated from the dimensions and compared with the tables — sheet steel-sections — check A",
         ),
     ))
+
+
+def trova_u_l(nome):
+    """Riga di un UPN, UPE o angolare a lati uguali: UPN100, UPE200, L50x5, L50x50x5."""
+    pulito = re.sub(r"^(L)(\d+)x\2x", r"\1\2x", nome.upper().replace("X", "x"))
+    return riga_uguale("profilati-u-l.csv", "sigla", pulito)
+
+
+def profilo_u_l(nome):
+    riga = trova_u_l(nome)
+    if riga is None:
+        raise ErroreManuale(t(
+            "profilo non presente: IPE80–600, HEA/HEB100–600, UPN50–400, UPE80–300, L20x3–L200x20",
+            "section not present: IPE80–600, HEA/HEB100–600, UPN50–400, UPE80–300, L20x3–L200x20",
+        ))
+    angolare = riga["sigla"].startswith("L")
+    misure = f"b {riga['b_mm']}, s {riga['tw_mm']}, r {riga['r1_mm']} mm" if angolare else f"h {riga['h_mm']}, b {riga['b_mm']}, tw {riga['tw_mm']}, tf {riga['tf_mm']}, r {riga['r1_mm']} mm"
+    righe = [f"{riga['sigla']}: {misure}; {riga['massa_kg_m']} kg/m, A {riga['A_cm2']} cm²"]
+    if angolare:
+        righe.append(t("  assi paralleli ai lati", "  axes parallel to the legs") + f": I {riga['Iy_cm4']} cm⁴, W {riga['Wy_cm3']} cm³, i {riga['iy_cm']} cm; " + t("i minimo", "minimum i") + f" {riga['i_min_cm']} cm")
+    else:
+        righe.append(t("  asse forte y", "  strong axis y") + f": Iy {riga['Iy_cm4']} cm⁴, Wy {riga['Wy_cm3']} cm³, iy {riga['iy_cm']} cm")
+        righe.append(t("  asse debole z", "  weak axis z") + f": Iz {riga['Iz_cm4']} cm⁴, Wz {riga['Wz_cm3']} cm³, iz {riga['i_min_cm']} cm")
+    righe.append(t(f"  baricentro a {riga['baricentro_mm']} mm dal dorso", f"  centroid {riga['baricentro_mm']} mm from the back"))
+    righe.append(t("Proprietà ricalcolate dalle dimensioni e confrontate con le tabelle — scheda profilati-u-l — verifica A", "Properties recalculated from the dimensions and compared with the tables — sheet channels-angles — check A"))
+    return "\n".join(righe)
 
 
 def misura_prodotto(riga):
@@ -223,7 +264,7 @@ def descrivi_metalli(righe):
     testo = []
     precedente = None
     for riga in righe:
-        intestazione = f"{riga['materiale']} ({traduci(riga['numero'])}) — {riga['norma']}, {traduci(riga['stato'])} — E {riga['E_MPa']} MPa, {riga['densita_kg_dm3']} kg/dm³"
+        intestazione = f"{traduci(riga['materiale'])} ({traduci(riga['numero'])}) — {riga['norma']}, {traduci(riga['stato'])} — E {riga['E_MPa']} MPa, {riga['densita_kg_dm3']} kg/dm³"
         intestazione += f" [{t('verifica', 'check')} {riga['verifica']}]" + (f" — {traduci(riga['nota'])}" if riga["nota"] else "")
         if intestazione != precedente:
             testo.append(intestazione)
@@ -254,7 +295,9 @@ def descrivi_polimero(riga):
 def scheda_del_materiale(nome):
     if nome.startswith("EN AW"):
         return t("alluminio", "aluminium")
-    return t("altri-metalli", "other-metals") if nome.startswith(("EN-GJ", "CW")) else t("acciai", "steels")
+    if nome.startswith(("EN-GJ", "CW", "CC", "Titanio", "Magnesio", "Zama")):
+        return t("altri-metalli", "other-metals")
+    return t("acciai-speciali", "special-steels") if nome.startswith(("16MnCr5", "20MnCr5", "18NiCrMo5", "51CrV4")) else t("acciai", "steels")
 
 
 def materiale(nome):
@@ -353,7 +396,9 @@ def trova_cinghia(nome):
 
 
 def cinghia(richiesta):
-    """'GT2', oppure 'GT2 20' per avere anche la puleggia da 20 denti."""
+    """'GT2', oppure 'GT2 20' per avere anche la puleggia da 20 denti; 'SPA' o 'SPA 100' per le trapezoidali."""
+    if riga_uguale("cinghie-trapezoidali.csv", "profilo", richiesta.split()[0]):
+        return cinghia_trapezoidale(richiesta)
     riga, denti = trova_cinghia(richiesta), None
     trovato = re.fullmatch(r"(?i)(.+?)[\s,]+(?:z\s*=?\s*)?(\d{1,3})(?:\s*(?:denti|teeth|t))?", richiesta.strip())
     if riga is None and trovato:
@@ -380,6 +425,70 @@ def cinghia(richiesta):
         ))
     righe.append(t(f"{norma} — scheda cinghie-dentate — verifica A", f"{norma} — sheet timing-belts — check A"))
     return "\n".join(righe)
+
+
+def cinghia_trapezoidale(richiesta):
+    """'SPA' oppure 'SPA 100': sezione della cinghia e gola della puleggia."""
+    parole = richiesta.split()
+    riga = riga_uguale("cinghie-trapezoidali.csv", "profilo", parole[0])
+    diametro = numero(parole[1]) if len(parole) > 1 else None
+    righe = [t(
+        f"{riga['profilo']}: cinghia {riga['b_mm']}×{riga['h_mm']} mm, larghezza primitiva {riga['bd_mm']}, puleggia minima dd {riga['dd_min_mm']} mm",
+        f"{riga['profilo']}: belt {riga['b_mm']}×{riga['h_mm']} mm, datum width {riga['bd_mm']}, smallest pulley dd {riga['dd_min_mm']} mm",
+    ), t(
+        f"  gola: profonda {riga['t_gola_mm']}, distanza tra gole {riga['e_mm']}, dal bordo {riga['f_mm']}, angolo {riga['angolo_piccolo']}° fino a dd {riga['dd_limite_mm']}, poi {riga['angolo_grande']}°",
+        f"  groove: depth {riga['t_gola_mm']}, spacing {riga['e_mm']}, from the edge {riga['f_mm']}, angle {riga['angolo_piccolo']}° up to dd {riga['dd_limite_mm']}, then {riga['angolo_grande']}°",
+    )]
+    if diametro:
+        righe.append(t(f"  puleggia dd {diametro:g}: esterno {cifre(diametro + 2 * numero(riga['c_mm']))} mm", f"  pulley dd {diametro:g}: outside {cifre(diametro + 2 * numero(riga['c_mm']))} mm"))
+    righe.append(t("ISO 4183, DIN 2211 — scheda cinghie-trapezoidali — verifica A", "ISO 4183, DIN 2211 — sheet v-belts — check A"))
+    return "\n".join(righe)
+
+
+def catena(richiesta):
+    """'08B' oppure '08B 17' per avere anche il pignone."""
+    from .calcoli_trasmissioni import geometria_pignone, trova_catena
+    parole = richiesta.split()
+    riga = trova_catena(parole[0]) or (trova_catena(parole[1]) if len(parole) > 1 else None)
+    if riga is None:
+        sigle = ", ".join(voce["sigla"] for voce in leggi_dati("catene-iso606.csv"))
+        raise ErroreManuale(t(f"catene presenti: {sigle}", f"available chains: {sigle}"))
+    ansi = f" (ANSI {riga['ansi']})" if riga["ansi"] else ""
+    righe = [t(
+        f"{riga['sigla']}{ansi}: passo {riga['p_mm']}, larghezza interna {riga['b1_min_mm']}, rullo Ø{riga['d1_max_mm']}, perno Ø{riga['d2_perno_mm']}, piastra {riga['h2_max_mm']} mm, {riga['massa_kg_m']} kg/m",
+        f"{riga['sigla']}{ansi}: pitch {riga['p_mm']}, inner width {riga['b1_min_mm']}, roller Ø{riga['d1_max_mm']}, pin Ø{riga['d2_perno_mm']}, plate {riga['h2_max_mm']} mm, {riga['massa_kg_m']} kg/m",
+    ), t(
+        f"  rottura minima: {riga['Fu_semplice_kN']} kN semplice, {riga['Fu_doppia_kN']} doppia, {riga['Fu_tripla_kN']} tripla; passo trasversale {riga['pt_mm']} mm",
+        f"  minimum breaking load: {riga['Fu_semplice_kN']} kN simplex, {riga['Fu_doppia_kN']} duplex, {riga['Fu_tripla_kN']} triplex; transverse pitch {riga['pt_mm']} mm",
+    )]
+    denti = numero(parole[-1]) if len(parole) > 1 and riga["ansi"] != parole[-1] else None
+    if denti and denti == int(denti) and 7 <= denti <= 150:
+        misure = geometria_pignone(riga, denti)
+        righe.append(t(
+            f"  pignone z {denti:g}: primitivo {cifre(misure['primitivo'], 5)}, esterno {cifre(misure['esterno_min'], 5)}–{cifre(misure['esterno_max'], 5)}, fondo {cifre(misure['fondo'], 5)}, dente largo {cifre(misure['larghezza_dente'], 3)} mm",
+            f"  sprocket z {denti:g}: pitch diameter {cifre(misure['primitivo'], 5)}, tip {cifre(misure['esterno_min'], 5)}–{cifre(misure['esterno_max'], 5)}, root {cifre(misure['fondo'], 5)}, tooth width {cifre(misure['larghezza_dente'], 3)} mm",
+        ))
+    righe.append(t("ISO 606:2015 — scheda catene — verifica A", "ISO 606:2015 — sheet roller-chains — check A"))
+    return "\n".join(righe)
+
+
+def paraolio(richiesta):
+    """'25' elenca le misure per quell'albero; '25x40x7' dà sede e albero."""
+    from .cad_organi import misure_paraolio
+    testo = richiesta.lower().replace("×", "x").replace(" ", "").replace(",", ".")
+    if "x" in testo:
+        from .cad import come_testo
+        from .cad_organi import paraolio as quote_paraolio
+        return come_testo(quote_paraolio([testo]))
+    albero = numero(testo)
+    misure = misure_paraolio(albero) if albero else []
+    if not misure:
+        raise ErroreManuale(t("diametri tabellati: alberi da 6 a 100 mm; scrivi per esempio: paraolio 25", "tabulated diameters: shafts from 6 to 100 mm; write for example: oil-seal 25"))
+    elenco = ", ".join(f"{albero:g}×{esterno:g}×{larghezza:g}" for esterno, larghezza in misure)
+    return "\n".join((
+        t(f"Paraolio per albero Ø{albero:g}: {elenco}", f"Rotary seals for shaft Ø{albero:g}: {elenco}"),
+        t("Misure presenti in almeno due cataloghi; sede H8, albero h11 — scheda paraolio — verifica A", "Sizes found in at least two catalogues; housing H8, shaft h11 — sheet shaft-seals — check A"),
+    ))
 
 
 def oring(richiesta):

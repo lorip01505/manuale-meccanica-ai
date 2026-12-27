@@ -49,4 +49,6 @@ Direct calculation: `python manuale.py calc gears m=2 z1=18 z2=54 T=10 n=1400`.
 
 ## Strength
 
-The bending and pitting check follows ISO 6336 and is **not** in this handbook: it needs material, treatment, ISO 1328-1 accuracy and load factors. For 3D printed gears no standard allowable stresses exist: test them.
+Quick bending and pitting check, with the material limits: [gear-strength](gear-strength.md). The complete one follows ISO 6336. Helical, bevel and worm gears and robot reducers: [helical-bevel-worm-gears](helical-bevel-worm-gears.md). For 3D printed gears no standard allowable stresses exist: test them.
+
+Belt, chain or gears: [choosing a drive](choosing-a-drive.md).

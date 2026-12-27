@@ -7,7 +7,7 @@ norme: []
 parole: [von Mises, tensione ideale, Tresca, coefficiente di sicurezza, fatica, Goodman, intaglio, tensione ammissibile, taglio, torsione, flessione, stress, fatigue, tensioni combinate, taglio e flessione insieme, si rompe]
 dati: []
 verifica: A/C
-fonti: [F00]
+fonti: [F00, F144]
 ---
 # Verifica di resistenza
 
@@ -43,10 +43,24 @@ W e Wt: [sezioni](sezioni.md).
 | materiale fragile o stampa 3D | 3–4 e prove |
 | sollevamento e sicurezza delle persone | lo fissa la norma di prodotto |
 
-## Fatica, stima preliminare per acciaio (verifica C)
+## Casi particolari
 
-- Limite a flessione alternata su provino: circa 0,5·Rm fino a Rm 1400 MPa; per il pezzo reale moltiplicare per finitura, dimensione, affidabilità.
-- Con intaglio: moltiplica la tensione nominale per il fattore di concentrazione.
-- Goodman: σ_a / σ_D + σ_m / Rm ≤ 1 / n, con σ_a ampiezza e σ_m media.
-- L'alluminio non ha un vero limite di fatica: serve la curva S–N a un numero di cicli dichiarato.
-- Queste stime orientano il progetto: la verifica finale richiede dati del materiale e del dettaglio.
+| Caso | Formula |
+|---|---|
+| tensioni principali | σ₁,₂ = (σx + σy)/2 ± √(((σx − σy)/2)² + τ²) |
+| taglio massimo nel piano | τ_max = (σ₁ − σ₂)/2 |
+| deformazione (Hooke) | ε = σ/E; contrazione laterale ν·ε; G = E/(2·(1 + ν)) |
+| barra bloccata che si scalda di ΔT | σ = E·α·ΔT: acciaio 2,5 MPa per °C |
+| torsione di un tubo chiuso sottile | τ = T/(2·Am·s), con Am area racchiusa |
+| taglio in un piolo o rivetto | τ = F/(n·A), con n sezioni di taglio |
+| schiacciamento di un foro | p = F/(d·s) |
+| urto | moltiplica la tensione statica per 1 + √(1 + 2·h/δ), vedi [dinamica](dinamica.md) |
+
+Trave curva (ganci, staffe strette), sezione b × h con raggio interno ri ed esterno re = ri + h: l'asse neutro si sposta verso l'interno, rn = h / ln(re/ri). Tensione all'interno σ = M·(rn − ri) / (b·h·e·ri), con e = ri + h/2 − rn. Con ri = h/2 vale 1,52 volte M/W; con ri = 2·h solo 1,15 volte.
+
+## Fatica e altri danni
+
+- Carico ripetuto più di qualche migliaio di volte: [fatica e intagli](fatica-intagli.md), con il calcolo `calcola fatica`.
+- Aste compresse: [carico di punta](instabilita.md). Contatti su punti o linee: [contatto di Hertz](contatto-hertz.md). Lamiere piane in pressione: [piastre](piastre-gusci.md).
+- A freddo gli acciai comuni diventano fragili: sotto 0 °C controlla la resilienza, vedi [prove meccaniche](../06-materiali/prove-meccaniche.md).
+- A caldo lo snervamento cala: per l'acciaio per caldaie P265GH da 265 MPa a freddo a 205 a 200 °C, 173 a 300 °C e 150 a 400 °C (EN 10028-2, verifica A); oltre, comincia lo scorrimento viscoso.

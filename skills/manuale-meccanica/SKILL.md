@@ -1,6 +1,6 @@
 ---
 name: manuale-meccanica
-description: Verified mechanical engineering data for designing parts and for checking answers. Use whenever you design, model or draw a mechanical part - in SolidWorks, Fusion, FreeCAD, Onshape, CadQuery, OpenSCAD, Blender or any CAD tool, script or MCP - to get the sizes of screw and tapped holes, counterbores, bearing seats, shaft shoulders, keyways, circlip and O-ring grooves, pins, heat-set inserts, NEMA and robot mounts, gears, pulleys and fits before modelling, and to compare the finished model with them. Use also when a reply contains a standardised value - ISO 286, general tolerances, threads, torque, materials, hardness, beams, welds, or the status of an ISO, DIN or UNI standard. Manuale di meccanica per progettare - quote, fori, sedi, tolleranze, viti, cuscinetti, materiali, travi, norme. Not for thermodynamics, fluid machinery, electronics or how to operate a CAD program.
+description: Verified mechanical engineering data for designing parts and for checking answers. Use whenever you design, model or draw a mechanical part - in SolidWorks, Fusion, FreeCAD, Onshape, CadQuery, OpenSCAD, Blender or any CAD tool, script or MCP - to get the sizes of holes, counterbores, bearing seats, keyways, circlip and O-ring grooves, undercuts, inserts, motor and robot mounts, gears, sprockets, pulleys, oil seals, splines, linear guides and fits before modelling, and to compare the finished model with them. Use also for standardised values and sizing - ISO 286, threads, torque, materials, heat treatment, beams, trusses, fatigue, bearings, gears, belts, chains, springs, motors, cutting speeds, sheet metal, casting, welds, tolerance stack-up, or the status of an ISO, DIN or UNI standard. Manuale di meccanica - quote, fori, tolleranze, viti, cuscinetti, ingranaggi, materiali, lavorazioni, calcoli, norme. Not for thermodynamics, fluid machinery, electronics or how to operate a CAD program.
 license: MIT for code, CC-BY-4.0 for sheets and data
 compatibility: Python 3.9+ recommended, no packages, no network. Without Python read INDEX.md or INDICE.md.
 metadata:
@@ -15,7 +15,7 @@ Paths are relative to this folder. Every sheet and command exists in Italian and
 
 When the task is a part, an assembly, a drawing or a CAD script, do this before the first sketch, without being asked:
 
-1. List the standard features: holes for screws, threads, bearing seats, keyways, grooves, inserts, motor mounts, fits.
+1. List the standard features: holes for screws, threads, bearing seats, keyways, grooves, undercuts, inserts, seals, guides, sprockets, motor mounts, fits.
 2. Get all their sizes in one call. Do not search the web or PDFs for them.
    `python manuale.py cad "bearing-seat 6204, screw-hole M5 socket, circlip-groove bore 47"`
    Add `--python` for a script or `--json` for another program. `cad` alone lists the features.
@@ -23,7 +23,8 @@ When the task is a part, an assembly, a drawing or a CAD script, do this before 
 4. Read the sizes back from the finished model and compare them:
    `python manuale.py cad screw-hole M5 --compare clearance_hole=5.5 counterbore_diameter=10`
    Fix or explain every REVIEW.
-5. Say which sizes come from the handbook and which are your own design choices. Loads, life and torque: `calc` and `screw`.
+5. Size what carries load instead of guessing: motors, shafts, gears, belts, bearings, springs, fatigue, deflection, tolerance stack. `calc` lists 46 calculations.
+6. Say which sizes come from the handbook and which are your own design choices. Before release read the sheet of the process that makes the part (sheet metal, casting, moulding, 3D printing, turning and milling).
 
 In Italian: `cad "sede-cuscinetto 6204, foro-vite M5 cilindrica"` and `--confronta`.
 
@@ -51,14 +52,21 @@ Run from this folder, or give the full quoted path to `manuale.py`. Use `python3
 | pipe or trapezoidal thread | `thread G1/2`, `thread Tr16x4` | `filetto G1/2` |
 | bearing | `bearing 6204`, `bearing d=20` | `cuscinetto 6204` |
 | key, circlip, pins | `key 25`, `circlip shaft 20`, `pin 6` | `linguetta 25`, `anello albero 20`, `spina 6` |
-| timing belt with pulley, O-ring, heat-set insert | `belt GT2 20`, `oring 20x2.5`, `insert M3` | `cinghia GT2 20`, `oring 20x2.5`, `inserto M3` |
+| belts and chains with pulley or sprocket | `belt GT2 20`, `belt SPA 100`, `chain 08B 17` | `cinghia GT2 20`, `catena 08B 17` |
+| O-ring, oil seal, heat-set insert | `oring 20x2.5`, `oil-seal 25x40x7`, `insert M3` | `oring 20x2.5`, `paraolio 25x40x7`, `inserto M3` |
 | NEMA motor, ISO 9409-1 robot flange | `motor 17`, `flange 50` | `motore 17`, `flangia 50` |
-| steel section, material, hardness | `section IPE200`, `material S355`, `hardness 45 HRC` | `profilo IPE200`, `materiale S355`, `durezza 45 HRC` |
+| steel section, material, hardness | `section UPN100`, `material S355`, `hardness 45 HRC` | `profilo UPN100`, `materiale S355`, `durezza 45 HRC` |
+| one row of any data table | `table pipes DN50`; `table` lists 66 tables | `tabella tubi DN50` |
 | is a standard current? equivalents | `standard ISO 2768`, `standard DIN 912` | `norma ISO 2768` |
 | read a sheet or one section | `read bearings life` | `leggi cuscinetti durata` |
 | calculations | `calc` lists them, `calc beam` shows the parameters | `calcola`, `calcola trave` |
 
-Calculations take `name=value` pairs in N, mm, MPa, N·m, for example `calc beam case=cantilever-end F=100 L=300 section=tube:30x2`. Available: beam, section, life, shaft, key, spring, weld, column, gears, belt, press-fit, lead-screw, expansion, engagement.
+Calculations take `name=value` pairs in N, mm, MPa, N·m, for example `calc beam case=cantilever-end F=100 L=300 section=tube:30x2`. `calc <name>` alone explains the parameters. Available:
+
+- mechanics: beam, section, column, truss, plate, contact, notch, fatigue, inertia, motion, motor, vibration, balancing, expansion, stack-up;
+- drives: shaft, key, press-fit, gears, tooth, worm, belt, v-belt, chain, lead-screw, ball-screw, linear-guide, life, bushing, crank, flywheel, brake;
+- fasteners, springs, vessels: engagement, weld, spring, extension-spring, torsion-spring, disc-spring, pipe, rope;
+- manufacturing: cutting, bend, development, punching, deep-drawing, moulding.
 
 Need many values? Run several commands in one shell call. Exit codes: 0 fine, 1 `check` found errors, 2 value not available (the message says why: report it).
 

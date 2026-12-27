@@ -4,7 +4,7 @@ en: iso286-fits
 titolo: Tolleranze dimensionali e accoppiamenti ISO 286
 sezione: 05 Disegno e tecniche di progettazione
 norme: [ISO 286-1, ISO 286-2]
-parole: [tolleranza, accoppiamento, foro base, albero base, H7, g6, h6, k6, p6, gioco, interferenza, grado IT, scostamento, fits and tolerances, albero k6, foro H7, quanto gioco]
+parole: [tolleranza, accoppiamento, foro base, albero base, H7, g6, h6, k6, p6, gioco, interferenza, grado IT, scostamento, fits and tolerances, albero k6, foro H7, quanto gioco, H7/g6, H7/h6, quale accoppiamento scelgo]
 dati: [iso286-gradi-it.csv, iso286-scostamenti-alberi.csv, iso286-j.csv]
 verifica: A
 fonti: [F15, F17, F18, F35]

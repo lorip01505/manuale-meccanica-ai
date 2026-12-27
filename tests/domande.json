@@ -1,5 +1,5 @@
 {
- "nota": "Domande vere, italiane e inglesi, con la scheda che deve rispondere. La serie «terza serie» è stata scritta dopo aver finito di regolare la ricerca. Real Italian and English questions with the sheet that must answer. The set “terza serie” was written after the search had been tuned.",
+ "nota": "Domande vere, italiane e inglesi, con la scheda (o le schede) che devono rispondere. La «quinta serie» è stata scritta dopo aver finito di regolare la ricerca e non è mai stata usata per migliorarla: al primo posto 48 su 55, nei primi tre 52 su 55. Real Italian and English questions with the sheet (or sheets) that must answer. The set “quinta serie” was written after the search had been tuned and was never used to improve it: 48 of 55 in first place, 52 of 55 in the top three.",
  "in_tema": [
   {
    "domanda": "che foro faccio per una vite M6 passante",
@@ -408,7 +408,7 @@
   },
   {
    "domanda": "limite di fatica acciaio",
-   "scheda": "resistenza",
+   "scheda": "fatica-intagli",
    "gruppo": "nuove"
   },
   {
@@ -463,7 +463,10 @@
   },
   {
    "domanda": "interferenza H7/s6",
-   "scheda": "tolleranze-iso286",
+   "scheda": [
+    "tolleranze-iso286",
+    "forzamenti"
+   ],
    "gruppo": "nuove"
   },
   {
@@ -788,7 +791,10 @@
   },
   {
    "domanda": "devo filettare M5 in un blocco di alluminio, che punta uso",
-   "scheda": "filettature-metriche",
+   "scheda": [
+    "filettature-metriche",
+    "foratura-filettatura"
+   ],
    "gruppo": "mai viste"
   },
   {
@@ -868,7 +874,10 @@
   },
   {
    "domanda": "quale alluminio si salda bene",
-   "scheda": "alluminio",
+   "scheda": [
+    "alluminio",
+    "saldatura"
+   ],
    "gruppo": "mai viste"
   },
   {
@@ -923,7 +932,10 @@
   },
   {
    "domanda": "la DIN 7991 e la ISO 10642 sono uguali",
-   "scheda": "equivalenze-uni-din-iso",
+   "scheda": [
+    "equivalenze-uni-din-iso",
+    "viti-dimensioni"
+   ],
    "gruppo": "mai viste"
   },
   {
@@ -968,7 +980,10 @@
   },
   {
    "domanda": "what size drill for tapping M10",
-   "scheda": "filettature-metriche",
+   "scheda": [
+    "filettature-metriche",
+    "foratura-filettatura"
+   ],
    "gruppo": "mai viste"
   },
   {
@@ -1108,7 +1123,7 @@
   },
   {
    "domanda": "fattore di intaglio e cicli",
-   "scheda": "resistenza",
+   "scheda": "fatica-intagli",
    "gruppo": "terza serie"
   },
   {
@@ -1118,7 +1133,10 @@
   },
   {
    "domanda": "bonificare un perno da 60 mm",
-   "scheda": "acciai",
+   "scheda": [
+    "acciai",
+    "trattamenti-termici"
+   ],
    "gruppo": "terza serie"
   },
   {
@@ -1138,7 +1156,7 @@
   },
   {
    "domanda": "lucidatura e lappatura",
-   "scheda": "rugosita",
+   "scheda": "rettifica-finitura",
    "gruppo": "terza serie"
   },
   {
@@ -1153,7 +1171,7 @@
   },
   {
    "domanda": "gioco di una boccola che ruota",
-   "scheda": "tolleranze-iso286",
+   "scheda": "cuscinetti-radenti",
    "gruppo": "terza serie"
   },
   {
@@ -1290,23 +1308,2055 @@
    "domanda": "withdrawn drawing standard for tolerances",
    "scheda": "tolleranze-generali",
    "gruppo": "terza serie"
+  },
+  {
+   "domanda": "come si quota un pezzo tornito",
+   "scheda": "quotatura",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "simbolo della lamatura nel disegno",
+   "scheda": "quotatura",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "quote in serie o in parallelo",
+   "scheda": "quotatura",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "how do I dimension a drilled plate",
+   "scheda": "quotatura",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "lettering height on an A3 drawing",
+   "scheda": "quotatura",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "quali pezzi non si sezionano",
+   "scheda": "viste-sezioni",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "come si disegna un filetto in sezione",
+   "scheda": "viste-sezioni",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "dove metto la vista da sinistra",
+   "scheda": "viste-sezioni",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "half section of a symmetrical part",
+   "scheda": "viste-sezioni",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "conventional representation of gears",
+   "scheda": "viste-sezioni",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "gola di scarico per rettifica albero 40",
+   "scheda": "particolari-lavorazione",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "dimensioni foro da centro",
+   "scheda": "particolari-lavorazione",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "diametro prima della zigrinatura",
+   "scheda": "particolari-lavorazione",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "Morse taper 3 dimensions",
+   "scheda": "particolari-lavorazione",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "T-slot size for M12 bolts",
+   "scheda": "particolari-lavorazione",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "nota spigoli ISO 13715",
+   "scheda": "particolari-lavorazione",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "come scelgo tra tre soluzioni",
+   "scheda": "metodi-progettazione",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "numeri normali serie R10",
+   "scheda": "metodi-progettazione",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "FMEA gravità e frequenza",
+   "scheda": "metodi-progettazione",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "break-even quantity mould or 3D printing",
+   "scheda": "metodi-progettazione",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "design for assembly rules",
+   "scheda": "metodi-progettazione",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "catena di tolleranze gioco minimo",
+   "scheda": "catena-tolleranze",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "quanto gioco resta sommando le tolleranze",
+   "scheda": "catena-tolleranze",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "worst case or RSS tolerance stack",
+   "scheda": "catena-tolleranze",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "tolerance stack-up of an assembly",
+   "scheda": "catena-tolleranze",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "quale strumento per misurare 0,01 mm",
+   "scheda": "metrologia",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "incertezza di misura calibro",
+   "scheda": "metrologia",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "micrometer or caliper accuracy",
+   "scheda": "metrologia",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "blocchetti pian paralleli classi",
+   "scheda": "metrologia",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "prova di trazione provetta",
+   "scheda": "prove-meccaniche",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "che cosa misura la prova Charpy",
+   "scheda": "prove-meccaniche",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "impact test temperature",
+   "scheda": "prove-meccaniche",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "controlli non distruttivi ultrasuoni",
+   "scheda": "prove-meccaniche",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "diagramma ferro carbonio",
+   "scheda": "ferro-carbonio",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "temperatura di austenitizzazione C45",
+   "scheda": "ferro-carbonio",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "perlite e martensite",
+   "scheda": "ferro-carbonio",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "eutectoid carbon content",
+   "scheda": "ferro-carbonio",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "temperatura di rinvenimento 42CrMo4",
+   "scheda": "trattamenti-termici",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "profondità di cementazione",
+   "scheda": "trattamenti-termici",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "differenza tra bonifica e tempra a induzione",
+   "scheda": "trattamenti-termici",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "nitriding hardness and depth",
+   "scheda": "trattamenti-termici",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "case hardening steel temperature",
+   "scheda": "trattamenti-termici",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "spessore anodizzazione dura",
+   "scheda": "trattamenti-superficiali",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "zincatura a caldo spessore minimo",
+   "scheda": "trattamenti-superficiali",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "brunitura o nichelatura chimica",
+   "scheda": "trattamenti-superficiali",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "zinc plating thickness on screws",
+   "scheda": "trattamenti-superficiali",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "hard anodizing tolerance",
+   "scheda": "trattamenti-superficiali",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "alluminio a contatto con inox si corrode",
+   "scheda": "corrosione-usura",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "corrosione galvanica",
+   "scheda": "corrosione-usura",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "come evito l'usura",
+   "scheda": "corrosione-usura",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "galvanic corrosion aluminium and steel",
+   "scheda": "corrosione-usura",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "fretting wear",
+   "scheda": "corrosione-usura",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "acciaio per stampi",
+   "scheda": "acciai-speciali",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "acciaio per molle 51CrV4",
+   "scheda": "acciai-speciali",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "acciaio da cementazione per ingranaggi",
+   "scheda": "acciai-speciali",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "bearing steel 100Cr6",
+   "scheda": "acciai-speciali",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "high speed steel HSS grade",
+   "scheda": "acciai-speciali",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "fibra di carbonio modulo elastico",
+   "scheda": "sinterizzati-compositi",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "metalli sinterizzati porosità",
+   "scheda": "sinterizzati-compositi",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "carbide insert cemented carbide grade",
+   "scheda": "sinterizzati-compositi",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "laminato in fibra di vetro resistenza",
+   "scheda": "sinterizzati-compositi",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "velocità di taglio per fresare acciaio",
+   "scheda": "taglio",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "giri fresa 10 mm alluminio",
+   "scheda": "taglio",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "potenza per tornire",
+   "scheda": "taglio",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "cutting speed for stainless steel turning",
+   "scheda": "taglio",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "feed per tooth end mill",
+   "scheda": "taglio",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "inserto CNMG 120408 significato",
+   "scheda": "utensili",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "quale rivestimento per la fresa",
+   "scheda": "utensili",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "durata dell'utensile Taylor",
+   "scheda": "utensili",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "ISO insert designation",
+   "scheda": "utensili",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "tool wear causes",
+   "scheda": "utensili",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "velocità per maschiare M8",
+   "scheda": "foratura-filettatura",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "preforo per maschio a rullare",
+   "scheda": "foratura-filettatura",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "giri trapano punta 8 acciaio",
+   "scheda": "foratura-filettatura",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "reamer allowance",
+   "scheda": "foratura-filettatura",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "deep hole drilling pecking",
+   "scheda": "foratura-filettatura",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "mola per acciaio temprato",
+   "scheda": "rettifica-finitura",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "sovrametallo di rettifica",
+   "scheda": "rettifica-finitura",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "lappatura e levigatura",
+   "scheda": "rettifica-finitura",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "grinding wheel specification",
+   "scheda": "rettifica-finitura",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "honing allowance",
+   "scheda": "rettifica-finitura",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "tolleranza taglio laser",
+   "scheda": "lavorazioni-non-convenzionali",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "elettroerosione a filo precisione",
+   "scheda": "lavorazioni-non-convenzionali",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "taglio a getto d'acqua spessore",
+   "scheda": "lavorazioni-non-convenzionali",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "wire EDM kerf",
+   "scheda": "lavorazioni-non-convenzionali",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "laser cutting minimum hole",
+   "scheda": "lavorazioni-non-convenzionali",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "codice G per filettare",
+   "scheda": "controllo-numerico",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "differenza G54 e G92",
+   "scheda": "controllo-numerico",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "programma CNC foratura G81",
+   "scheda": "controllo-numerico",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "tool radius compensation G41",
+   "scheda": "controllo-numerico",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "M codes list",
+   "scheda": "controllo-numerico",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "raggio di piega lamiera 2 mm",
+   "scheda": "lamiera",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "sviluppo lamiera piegata",
+   "scheda": "lamiera",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "forza della pressa piegatrice",
+   "scheda": "lamiera",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "bend allowance K factor",
+   "scheda": "lamiera",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "deep drawing ratio",
+   "scheda": "lamiera",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "gioco punzone matrice",
+   "scheda": "lamiera",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "angolo di sformo stampaggio a caldo",
+   "scheda": "deformazione-plastica",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "laminazione a freddo incrudimento",
+   "scheda": "deformazione-plastica",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "estrusione alluminio spessore minimo",
+   "scheda": "deformazione-plastica",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "forging draft angle",
+   "scheda": "deformazione-plastica",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "rolling and extrusion",
+   "scheda": "deformazione-plastica",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "spessore minimo getto in sabbia",
+   "scheda": "fonderia",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "tolleranze dei getti",
+   "scheda": "fonderia",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "ritiro della ghisa in fonderia",
+   "scheda": "fonderia",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "die casting wall thickness",
+   "scheda": "fonderia",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "casting machining allowance",
+   "scheda": "fonderia",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "ritiro ABS stampaggio",
+   "scheda": "stampaggio-plastiche",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "spessore nervatura plastica",
+   "scheda": "stampaggio-plastiche",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "angolo di sformo plastica",
+   "scheda": "stampaggio-plastiche",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "injection moulding clamping force",
+   "scheda": "stampaggio-plastiche",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "moulding boss design",
+   "scheda": "stampaggio-plastiche",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "tolleranza stampa FDM",
+   "scheda": "stampa-3d",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "spessore minimo SLA",
+   "scheda": "stampa-3d",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "orientamento del pezzo in stampa 3D",
+   "scheda": "stampa-3d",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "SLS clearance between moving parts",
+   "scheda": "stampa-3d",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "metal 3D printing wall",
+   "scheda": "stampa-3d",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "potenza tipica di un tornio",
+   "scheda": "macchine-utensili",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "attacco mandrino ISO 40 o HSK",
+   "scheda": "macchine-utensili",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "come fisso il pezzo sulla fresatrice",
+   "scheda": "macchine-utensili",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "spindle taper BT40",
+   "scheda": "macchine-utensili",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "machine tool accuracy",
+   "scheda": "macchine-utensili",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "reazioni vincolari di una trave appoggiata",
+   "scheda": "statica",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "baricentro di un trapezio",
+   "scheda": "statica",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "coppia statica sul giunto della spalla",
+   "scheda": "statica",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "centroid of a semicircle",
+   "scheda": "statica",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "pulley hoist force",
+   "scheda": "statica",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "velocità di un giunto che fa 90 gradi in mezzo secondo",
+   "scheda": "cinematica",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "profilo trapezoidale di velocità",
+   "scheda": "cinematica",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "cinematica inversa braccio a due aste",
+   "scheda": "cinematica",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "four-bar linkage Grashof",
+   "scheda": "cinematica",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "inverse kinematics two link arm",
+   "scheda": "cinematica",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "momento d'inerzia di un cilindro",
+   "scheda": "dinamica",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "come scelgo il motore per un giunto",
+   "scheda": "dinamica",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "inerzia ridotta all'albero motore",
+   "scheda": "dinamica",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "motor sizing with gearbox",
+   "scheda": "dinamica",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "impact force of a falling mass",
+   "scheda": "dinamica",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "coefficiente d'attrito acciaio su bronzo",
+   "scheda": "attriti-rendimenti",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "rendimento di un riduttore",
+   "scheda": [
+    "attriti-rendimenti",
+    "ruote-speciali"
+   ],
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "attrito volvente ruota",
+   "scheda": "attriti-rendimenti",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "friction coefficient steel on PTFE",
+   "scheda": "attriti-rendimenti",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "efficiency of a gear stage",
+   "scheda": [
+    "attriti-rendimenti",
+    "ruote-speciali"
+   ],
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "sforzi in una travatura reticolare",
+   "scheda": "travature",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "capriata carico in cima",
+   "scheda": "travature",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "aste tese e compresse",
+   "scheda": "travature",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "truss bar forces",
+   "scheda": "travature",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "method of joints",
+   "scheda": "travature",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "fattore di intaglio spallamento albero",
+   "scheda": "fatica-intagli",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "limite di fatica acciaio lavorato",
+   "scheda": "fatica-intagli",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "quanti cicli regge a fatica",
+   "scheda": "fatica-intagli",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "stress concentration factor hole in plate",
+   "scheda": "fatica-intagli",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "fatigue of a welded joint",
+   "scheda": "fatica-intagli",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "pressione di contatto sfera su piano",
+   "scheda": "contatto-hertz",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "pressione hertziana rullo",
+   "scheda": "contatto-hertz",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "Hertz contact stress cylinder on plane",
+   "scheda": "contatto-hertz",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "ball on aluminium indentation",
+   "scheda": "contatto-hertz",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "freccia di una piastra sotto pressione",
+   "scheda": "piastre-gusci",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "spessore coperchio serbatoio piano",
+   "scheda": "piastre-gusci",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "circular plate clamped stress",
+   "scheda": "piastre-gusci",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "external pressure buckling of a tube",
+   "scheda": "piastre-gusci",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "frequenza propria di una mensola",
+   "scheda": "vibrazioni-equilibratura",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "equilibratura G6.3",
+   "scheda": "vibrazioni-equilibratura",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "come isolo le vibrazioni",
+   "scheda": "vibrazioni-equilibratura",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "natural frequency of a beam",
+   "scheda": "vibrazioni-equilibratura",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "balancing grade for a fan",
+   "scheda": "vibrazioni-equilibratura",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "quante cinghie SPA per 5 kW",
+   "scheda": "cinghie-trapezoidali",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "puleggia per cinghia trapezoidale",
+   "scheda": "cinghie-trapezoidali",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "calculate a V-belt drive",
+   "scheda": "cinghie-trapezoidali",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "SPZ belt pulley groove",
+   "scheda": "cinghie-trapezoidali",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "catena 08B tiro massimo",
+   "scheda": "catene",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "pignone per catena a rulli",
+   "scheda": "catene",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "chain and sprocket centre distance",
+   "scheda": "catene",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "lubrificazione della catena",
+   "scheda": "catene",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "giunto elastico per motore passo passo",
+   "scheda": "giunti",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "giunto cardanico angolo",
+   "scheda": "giunti",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "jaw coupling size",
+   "scheda": "giunti",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "coupling misalignment",
+   "scheda": "giunti",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "coppia di un freno a disco",
+   "scheda": "freni-innesti",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "innesto a frizione superfici",
+   "scheda": "freni-innesti",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "band brake force",
+   "scheda": "freni-innesti",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "clutch torque",
+   "scheda": "freni-innesti",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "tapered roller bearing life",
+   "scheda": "cuscinetti-rulli",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "cuscinetto a rulli conici 30205",
+   "scheda": "cuscinetti-rulli",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "cuscinetto assiale a sfere",
+   "scheda": "cuscinetti-rulli",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "needle bearing HK housing",
+   "scheda": "cuscinetti-rulli",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "cuscinetti obliqui montaggio a O",
+   "scheda": "cuscinetti-rulli",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "boccola in bronzo sinterizzato",
+   "scheda": "cuscinetti-radenti",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "pressione ammessa boccola PTFE",
+   "scheda": "cuscinetti-radenti",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "plain bearing pv limit",
+   "scheda": "cuscinetti-radenti",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "gioco albero bronzina",
+   "scheda": "cuscinetti-radenti",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "gear tooth bending strength",
+   "scheda": "resistenza-ingranaggi",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "verifica dei denti a flessione",
+   "scheda": "resistenza-ingranaggi",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "fattore di Lewis",
+   "scheda": "resistenza-ingranaggi",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "pitting dei denti",
+   "scheda": "resistenza-ingranaggi",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "module needed for a torque",
+   "scheda": "resistenza-ingranaggi",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "ruote elicoidali spinta assiale",
+   "scheda": "ruote-speciali",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "vite senza fine rendimento",
+   "scheda": "ruote-speciali",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "riduttore epicicloidale rapporto",
+   "scheda": [
+    "ruote-speciali",
+    "ingranaggi"
+   ],
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "bevel gear pitch angle",
+   "scheda": "ruote-speciali",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "harmonic drive ratio",
+   "scheda": "ruote-speciali",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "molla di trazione",
+   "scheda": "molle-altre",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "molla di torsione",
+   "scheda": "molle-altre",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "molle a tazza in serie",
+   "scheda": "molle-altre",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "disc spring force",
+   "scheda": "molle-altre",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "extension spring hook stress",
+   "scheda": "molle-altre",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "paraolio albero 25",
+   "scheda": "paraolio",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "sede del paraolio tolleranza",
+   "scheda": "paraolio",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "rotary shaft seal speed",
+   "scheda": "paraolio",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "tenuta su albero rotante",
+   "scheda": "paraolio",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "albero scanalato 6x23x26",
+   "scheda": "scanalati",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "profilo scanalato tolleranze",
+   "scheda": "scanalati",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "spline shaft torque",
+   "scheda": "scanalati",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "mozzo scorrevole su scanalato",
+   "scheda": "scanalati",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "blind rivet shear strength",
+   "scheda": "perni-rivetti-incollaggi",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "rivetto per lamiera 2 mm",
+   "scheda": "perni-rivetti-incollaggi",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "resistenza di un incollaggio",
+   "scheda": "perni-rivetti-incollaggi",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "adhesive overlap length",
+   "scheda": "perni-rivetti-incollaggi",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "perno con copiglia",
+   "scheda": "perni-rivetti-incollaggi",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "dimensioni UPN 100",
+   "scheda": "profilati-u-l",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "angolare 50x5 peso",
+   "scheda": "profilati-u-l",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "channel section UPE",
+   "scheda": "profilati-u-l",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "momento d'inerzia angolare a L",
+   "scheda": "profilati-u-l",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "manovellismo di spinta corsa",
+   "scheda": "biella-manovella-volano",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "velocità del pistone",
+   "scheda": "biella-manovella-volano",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "dimensionare un volano",
+   "scheda": "biella-manovella-volano",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "slider crank acceleration",
+   "scheda": "biella-manovella-volano",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "flywheel inertia",
+   "scheda": "biella-manovella-volano",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "camma legge di moto cicloidale",
+   "scheda": "camme-arpionismi",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "angolo di pressione della camma",
+   "scheda": "camme-arpionismi",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "croce di Malta",
+   "scheda": "camme-arpionismi",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "ratchet and pawl",
+   "scheda": "camme-arpionismi",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "cam follower motion",
+   "scheda": "camme-arpionismi",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "tubo DN50 diametro esterno",
+   "scheda": "tubi-recipienti",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "spessore tubo in pressione",
+   "scheda": "tubi-recipienti",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "flangia PN16",
+   "scheda": "tubi-recipienti",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "pressure vessel wall thickness",
+   "scheda": "tubi-recipienti",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "fondo bombato serbatoio",
+   "scheda": "tubi-recipienti",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "portata di una fune in acciaio",
+   "scheda": "sollevamento",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "golfare M10 portata",
+   "scheda": "sollevamento",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "angolo delle braghe",
+   "scheda": "sollevamento",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "sling angle load",
+   "scheda": "sollevamento",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "crane rope safety factor",
+   "scheda": "sollevamento",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "vite a ricircolo di sfere",
+   "scheda": "guide-lineari",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "guida lineare MGN12 carico",
+   "scheda": "guide-lineari",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "durata di una guida a sfere",
+   "scheda": "guide-lineari",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "ball screw critical speed",
+   "scheda": "guide-lineari",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "linear rail mounting",
+   "scheda": "guide-lineari",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "quanto deve essere lunga la braca a due bracci",
+   "scheda": "sollevamento",
+   "gruppo": "quarta serie"
+  },
+  {
+   "domanda": "che anello di tenuta metto su un albero da 35 che gira a 3000 giri",
+   "scheda": "paraolio",
+   "gruppo": "quarta serie"
+  },
+  {
+   "domanda": "la chiavetta non basta, posso usare uno scanalato",
+   "scheda": "scanalati",
+   "gruppo": "quarta serie"
+  },
+  {
+   "domanda": "quanta forza mi serve per piegare 3 mm di acciaio largo 1 metro",
+   "scheda": "lamiera",
+   "gruppo": "quarta serie"
+  },
+  {
+   "domanda": "la punta da 6 a quanti giri la faccio andare",
+   "scheda": "foratura-filettatura",
+   "gruppo": "quarta serie"
+  },
+  {
+   "domanda": "come faccio un foro H7 da 20",
+   "scheda": "foratura-filettatura",
+   "gruppo": "quarta serie"
+  },
+  {
+   "domanda": "differenza tra fusione in sabbia e pressofusione",
+   "scheda": "fonderia",
+   "gruppo": "quarta serie"
+  },
+  {
+   "domanda": "perché il pezzo di plastica ha i risucchi",
+   "scheda": "stampaggio-plastiche",
+   "gruppo": "quarta serie"
+  },
+  {
+   "domanda": "che acciaio prendo per un albero da temprare a induzione",
+   "scheda": [
+    "acciai",
+    "trattamenti-termici"
+   ],
+   "gruppo": "quarta serie"
+  },
+  {
+   "domanda": "la zincatura cambia la tolleranza del filetto",
+   "scheda": "trattamenti-superficiali",
+   "gruppo": "quarta serie"
+  },
+  {
+   "domanda": "ruggine tra due pezzi che vibrano",
+   "scheda": "corrosione-usura",
+   "gruppo": "quarta serie"
+  },
+  {
+   "domanda": "quanto si può allungare una provetta prima di rompersi",
+   "scheda": "prove-meccaniche",
+   "gruppo": "quarta serie"
+  },
+  {
+   "domanda": "come misuro la perpendicolarità di una faccia",
+   "scheda": "metrologia",
+   "gruppo": "quarta serie"
+  },
+  {
+   "domanda": "quando si forma la martensite",
+   "scheda": "ferro-carbonio",
+   "gruppo": "quarta serie"
+  },
+  {
+   "domanda": "posso fare un tubo in fibra di carbonio più leggero dell'alluminio",
+   "scheda": "sinterizzati-compositi",
+   "gruppo": "quarta serie"
+  },
+  {
+   "domanda": "quanta coppia regge un giunto a stella taglia 24",
+   "scheda": "giunti",
+   "gruppo": "quarta serie"
+  },
+  {
+   "domanda": "freno per tenere fermo il braccio senza corrente",
+   "scheda": "freni-innesti",
+   "gruppo": "quarta serie"
+  },
+  {
+   "domanda": "la catena fa rumore, quanti denti deve avere il pignone",
+   "scheda": "catene",
+   "gruppo": "quarta serie"
+  },
+  {
+   "domanda": "quante gole servono sulla puleggia trapezoidale",
+   "scheda": "cinghie-trapezoidali",
+   "gruppo": "quarta serie"
+  },
+  {
+   "domanda": "cuscinetto che regge spinta e peso insieme",
+   "scheda": "cuscinetti-rulli",
+   "gruppo": "quarta serie"
+  },
+  {
+   "domanda": "boccola autolubrificante quanto carico porta",
+   "scheda": "cuscinetti-radenti",
+   "gruppo": "quarta serie"
+  },
+  {
+   "domanda": "i denti si rompono alla base",
+   "scheda": "resistenza-ingranaggi",
+   "gruppo": "quarta serie"
+  },
+  {
+   "domanda": "trasmissione tra assi perpendicolari",
+   "scheda": "ruote-speciali",
+   "gruppo": "quarta serie"
+  },
+  {
+   "domanda": "molla che tira",
+   "scheda": "molle-altre",
+   "gruppo": "quarta serie"
+  },
+  {
+   "domanda": "incollare due tubi di alluminio",
+   "scheda": "perni-rivetti-incollaggi",
+   "gruppo": "quarta serie"
+  },
+  {
+   "domanda": "quanto pesa al metro un UPN 80",
+   "scheda": "profilati-u-l",
+   "gruppo": "quarta serie"
+  },
+  {
+   "domanda": "forza sul pistone e coppia all'albero",
+   "scheda": "biella-manovella-volano",
+   "gruppo": "quarta serie"
+  },
+  {
+   "domanda": "come disegno il profilo della camma",
+   "scheda": "camme-arpionismi",
+   "gruppo": "quarta serie"
+  },
+  {
+   "domanda": "spessore di un serbatoio per aria compressa",
+   "scheda": "tubi-recipienti",
+   "gruppo": "quarta serie"
+  },
+  {
+   "domanda": "scorrevole a sfere per l'asse x",
+   "scheda": "guide-lineari",
+   "gruppo": "quarta serie"
+  },
+  {
+   "domanda": "il braccio del robot quanta coppia vuole da fermo",
+   "scheda": "statica",
+   "gruppo": "quarta serie"
+  },
+  {
+   "domanda": "quanto tempo ci mette l'asse a fare 300 mm",
+   "scheda": "cinematica",
+   "gruppo": "quarta serie"
+  },
+  {
+   "domanda": "quanto pesa e che inerzia ha una puleggia",
+   "scheda": "dinamica",
+   "gruppo": "quarta serie"
+  },
+  {
+   "domanda": "quanto si perde in una trasmissione a tre stadi",
+   "scheda": "attriti-rendimenti",
+   "gruppo": "quarta serie"
+  },
+  {
+   "domanda": "traliccio con aste da 30",
+   "scheda": "travature",
+   "gruppo": "quarta serie"
+  },
+  {
+   "domanda": "il raccordo da 1 mm è troppo piccolo",
+   "scheda": "fatica-intagli",
+   "gruppo": "quarta serie"
+  },
+  {
+   "domanda": "la sfera segna la lamiera di alluminio",
+   "scheda": "contatto-hertz",
+   "gruppo": "quarta serie"
+  },
+  {
+   "domanda": "un coperchio quadrato con un bar dentro",
+   "scheda": "piastre-gusci",
+   "gruppo": "quarta serie"
+  },
+  {
+   "domanda": "il telaio risuona a 25 Hz",
+   "scheda": "vibrazioni-equilibratura",
+   "gruppo": "quarta serie"
+  },
+  {
+   "domanda": "due quote di fila o tutte dallo stesso spigolo",
+   "scheda": "quotatura",
+   "gruppo": "quarta serie"
+  },
+  {
+   "domanda": "un albero si taglia in sezione",
+   "scheda": "viste-sezioni",
+   "gruppo": "quarta serie"
+  },
+  {
+   "domanda": "a cosa serve la gola vicino allo spallamento",
+   "scheda": "particolari-lavorazione",
+   "gruppo": "quarta serie"
+  },
+  {
+   "domanda": "come decido se fare lo stampo o stampare in 3D",
+   "scheda": "metodi-progettazione",
+   "gruppo": "quarta serie"
+  },
+  {
+   "domanda": "sommando gli spessori resta sempre gioco",
+   "scheda": "catena-tolleranze",
+   "gruppo": "quarta serie"
+  },
+  {
+   "domanda": "how thick must a clamped round cover be",
+   "scheda": "piastre-gusci",
+   "gruppo": "quarta serie"
+  },
+  {
+   "domanda": "what torque does my robot elbow motor need",
+   "scheda": [
+    "dinamica",
+    "statica"
+   ],
+   "gruppo": "quarta serie"
+  },
+  {
+   "domanda": "spring that pushes with very little travel",
+   "scheda": "molle-altre",
+   "gruppo": "quarta serie"
+  },
+  {
+   "domanda": "which welding process for thin aluminium",
+   "scheda": "saldatura",
+   "gruppo": "quarta serie"
+  },
+  {
+   "domanda": "drill feed for 10 mm hole in steel",
+   "scheda": [
+    "foratura-filettatura",
+    "taglio"
+   ],
+   "gruppo": "quarta serie"
+  },
+  {
+   "domanda": "surface finish after grinding",
+   "scheda": [
+    "rettifica-finitura",
+    "rugosita"
+   ],
+   "gruppo": "quarta serie"
+  },
+  {
+   "domanda": "G code for circular move",
+   "scheda": "controllo-numerico",
+   "gruppo": "quarta serie"
+  },
+  {
+   "domanda": "will aluminium rust next to steel in salt water",
+   "scheda": "corrosione-usura",
+   "gruppo": "quarta serie"
+  },
+  {
+   "domanda": "how deep is a carburized layer",
+   "scheda": "trattamenti-termici",
+   "gruppo": "quarta serie"
+  },
+  {
+   "domanda": "minimum wall for PA12 powder printing",
+   "scheda": "stampa-3d",
+   "gruppo": "quarta serie"
+  },
+  {
+   "domanda": "how do I hold a round bar on the mill",
+   "scheda": "macchine-utensili",
+   "gruppo": "quarta serie"
+  },
+  {
+   "domanda": "recommended backlash for a ball screw",
+   "scheda": "guide-lineari",
+   "gruppo": "quarta serie"
+  },
+  {
+   "domanda": "crossed threads knurl finished diameter",
+   "scheda": "particolari-lavorazione",
+   "gruppo": "quarta serie"
+  },
+  {
+   "domanda": "how to show a weld on a drawing",
+   "scheda": [
+    "saldatura",
+    "viste-sezioni"
+   ],
+   "gruppo": "quarta serie"
+  },
+  {
+   "domanda": "three supports beam bending moment",
+   "scheda": "travi",
+   "gruppo": "quarta serie"
+  },
+  {
+   "domanda": "shaft whirling speed",
+   "scheda": [
+    "alberi",
+    "vibrazioni-equilibratura"
+   ],
+   "gruppo": "quarta serie"
+  },
+  {
+   "domanda": "che grillo serve per 500 kg",
+   "scheda": "sollevamento",
+   "gruppo": "quinta serie"
+  },
+  {
+   "domanda": "tenuta per albero che gira in olio",
+   "scheda": "paraolio",
+   "gruppo": "quinta serie"
+  },
+  {
+   "domanda": "mozzo che scorre lungo l'albero e porta coppia",
+   "scheda": "scanalati",
+   "gruppo": "quinta serie"
+  },
+  {
+   "domanda": "sviluppo in piano di una staffa a L",
+   "scheda": "lamiera",
+   "gruppo": "quinta serie"
+  },
+  {
+   "domanda": "quanto deve essere profondo il foro prima di alesare",
+   "scheda": "foratura-filettatura",
+   "gruppo": "quinta serie"
+  },
+  {
+   "domanda": "quale lega per una cassa pressofusa",
+   "scheda": [
+    "fonderia",
+    "altri-metalli"
+   ],
+   "gruppo": "quinta serie"
+  },
+  {
+   "domanda": "nervature in un guscio di ABS iniettato",
+   "scheda": "stampaggio-plastiche",
+   "gruppo": "quinta serie"
+  },
+  {
+   "domanda": "durezza dopo tempra e rinvenimento del C45",
+   "scheda": [
+    "trattamenti-termici",
+    "acciai"
+   ],
+   "gruppo": "quinta serie"
+  },
+  {
+   "domanda": "nichel chimico o cromo duro",
+   "scheda": "trattamenti-superficiali",
+   "gruppo": "quinta serie"
+  },
+  {
+   "domanda": "viti zincate in alluminio in ambiente marino",
+   "scheda": "corrosione-usura",
+   "gruppo": "quinta serie"
+  },
+  {
+   "domanda": "prova di durezza e prova di trazione differenze",
+   "scheda": [
+    "prove-meccaniche",
+    "durezza"
+   ],
+   "gruppo": "quinta serie"
+  },
+  {
+   "domanda": "strumento per misurare un foro da 20 H7",
+   "scheda": "metrologia",
+   "gruppo": "quinta serie"
+  },
+  {
+   "domanda": "acciaio ipoeutettoidico struttura",
+   "scheda": "ferro-carbonio",
+   "gruppo": "quinta serie"
+  },
+  {
+   "domanda": "resistenza di un laminato unidirezionale",
+   "scheda": "sinterizzati-compositi",
+   "gruppo": "quinta serie"
+  },
+  {
+   "domanda": "disallineamento ammesso tra due alberi",
+   "scheda": "giunti",
+   "gruppo": "quinta serie"
+  },
+  {
+   "domanda": "forza della molla per una frizione multidisco",
+   "scheda": "freni-innesti",
+   "gruppo": "quinta serie"
+  },
+  {
+   "domanda": "passo della catena 12B",
+   "scheda": "catene",
+   "gruppo": "quinta serie"
+  },
+  {
+   "domanda": "lunghezza della cinghia trapezoidale dato l'interasse",
+   "scheda": "cinghie-trapezoidali",
+   "gruppo": "quinta serie"
+  },
+  {
+   "domanda": "due cuscinetti conici montati a X",
+   "scheda": "cuscinetti-rulli",
+   "gruppo": "quinta serie"
+  },
+  {
+   "domanda": "valore pv ammesso per il POM",
+   "scheda": "cuscinetti-radenti",
+   "gruppo": "quinta serie"
+  },
+  {
+   "domanda": "tensione al piede del dente",
+   "scheda": "resistenza-ingranaggi",
+   "gruppo": "quinta serie"
+  },
+  {
+   "domanda": "angolo d'elica e spinta",
+   "scheda": "ruote-speciali",
+   "gruppo": "quinta serie"
+  },
+  {
+   "domanda": "gancio di una molla di trazione",
+   "scheda": "molle-altre",
+   "gruppo": "quinta serie"
+  },
+  {
+   "domanda": "taglio di un perno in doppia sezione",
+   "scheda": [
+    "perni-rivetti-incollaggi",
+    "resistenza",
+    "spine"
+   ],
+   "gruppo": "quinta serie"
+  },
+  {
+   "domanda": "modulo di resistenza di un angolare 60x6",
+   "scheda": "profilati-u-l",
+   "gruppo": "quinta serie"
+  },
+  {
+   "domanda": "accelerazione massima del pistone",
+   "scheda": "biella-manovella-volano",
+   "gruppo": "quinta serie"
+  },
+  {
+   "domanda": "nottolino e ruota a denti di sega",
+   "scheda": "camme-arpionismi",
+   "gruppo": "quinta serie"
+  },
+  {
+   "domanda": "spessore minimo del mantello di un recipiente",
+   "scheda": "tubi-recipienti",
+   "gruppo": "quinta serie"
+  },
+  {
+   "domanda": "carico di punta di una vite a sfere",
+   "scheda": "guide-lineari",
+   "gruppo": "quinta serie"
+  },
+  {
+   "domanda": "trovare le reazioni agli appoggi",
+   "scheda": "statica",
+   "gruppo": "quinta serie"
+  },
+  {
+   "domanda": "polinomio 3-4-5 per un servo",
+   "scheda": [
+    "cinematica",
+    "camme-arpionismi"
+   ],
+   "gruppo": "quinta serie"
+  },
+  {
+   "domanda": "coppia di accelerazione con riduttore 50:1",
+   "scheda": "dinamica",
+   "gruppo": "quinta serie"
+  },
+  {
+   "domanda": "cavo in guaina quanta forza perde",
+   "scheda": "attriti-rendimenti",
+   "gruppo": "quinta serie"
+  },
+  {
+   "domanda": "struttura labile o iperstatica",
+   "scheda": [
+    "travature",
+    "statica"
+   ],
+   "gruppo": "quinta serie"
+  },
+  {
+   "domanda": "sensibilità all'intaglio q",
+   "scheda": "fatica-intagli",
+   "gruppo": "quinta serie"
+  },
+  {
+   "domanda": "raggio della sede per abbassare la pressione di contatto",
+   "scheda": "contatto-hertz",
+   "gruppo": "quinta serie"
+  },
+  {
+   "domanda": "lastra incastrata ai bordi freccia al centro",
+   "scheda": "piastre-gusci",
+   "gruppo": "quinta serie"
+  },
+  {
+   "domanda": "antivibranti per un compressore",
+   "scheda": "vibrazioni-equilibratura",
+   "gruppo": "quinta serie"
+  },
+  {
+   "domanda": "come scrivo la profondità di un foro filettato sul disegno",
+   "scheda": "quotatura",
+   "gruppo": "quinta serie"
+  },
+  {
+   "domanda": "sezione a piani sfalsati",
+   "scheda": "viste-sezioni",
+   "gruppo": "quinta serie"
+  },
+  {
+   "domanda": "gola DIN 509 tipo F",
+   "scheda": "particolari-lavorazione",
+   "gruppo": "quinta serie"
+  },
+  {
+   "domanda": "matrice delle decisioni con pesi",
+   "scheda": "metodi-progettazione",
+   "gruppo": "quinta serie"
+  },
+  {
+   "domanda": "tolleranza della somma di cinque anelli",
+   "scheda": "catena-tolleranze",
+   "gruppo": "quinta serie"
+  },
+  {
+   "domanda": "nominal chip thickness and milling power",
+   "scheda": "taglio",
+   "gruppo": "quinta serie"
+  },
+  {
+   "domanda": "insert nose radius and surface roughness",
+   "scheda": [
+    "taglio",
+    "utensili",
+    "rugosita"
+   ],
+   "gruppo": "quinta serie"
+  },
+  {
+   "domanda": "superfinishing of a shaft",
+   "scheda": "rettifica-finitura",
+   "gruppo": "quinta serie"
+  },
+  {
+   "domanda": "waterjet or laser for 10 mm plate",
+   "scheda": "lavorazioni-non-convenzionali",
+   "gruppo": "quinta serie"
+  },
+  {
+   "domanda": "peck drilling cycle G83",
+   "scheda": "controllo-numerico",
+   "gruppo": "quinta serie"
+  },
+  {
+   "domanda": "draft on a hot forged part",
+   "scheda": "deformazione-plastica",
+   "gruppo": "quinta serie"
+  },
+  {
+   "domanda": "build orientation for strength",
+   "scheda": [
+    "stampa-3d",
+    "polimeri-stampa3d"
+   ],
+   "gruppo": "quinta serie"
+  },
+  {
+   "domanda": "mill spindle power for steel",
+   "scheda": [
+    "macchine-utensili",
+    "taglio"
+   ],
+   "gruppo": "quinta serie"
+  },
+  {
+   "domanda": "tool steel for a punch",
+   "scheda": "acciai-speciali",
+   "gruppo": "quinta serie"
+  },
+  {
+   "domanda": "continuous beam on four supports",
+   "scheda": "travi",
+   "gruppo": "quinta serie"
+  },
+  {
+   "domanda": "sheet metal hole distance from the bend line",
+   "scheda": "lamiera",
+   "gruppo": "quinta serie"
+  },
+  {
+   "domanda": "worm gear cannot be driven backwards",
+   "scheda": [
+    "ruote-speciali",
+    "attriti-rendimenti"
+   ],
+   "gruppo": "quinta serie"
+  },
+  {
+   "domanda": "ghiera per albero da 20",
+   "scheda": "ghiere",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "come blocco un cuscinetto con una ghiera",
+   "scheda": "ghiere",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "KM lock nut keyway depth",
+   "scheda": "ghiere",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "lock washer MB5",
+   "scheda": "ghiere",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "filetto M25x1,5 per ghiera",
+   "scheda": "ghiere",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "meglio cinghia o catena",
+   "scheda": "scelta-trasmissione",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "quale riduttore per un giunto di robot",
+   "scheda": "scelta-trasmissione",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "which drive for a long distance between shafts",
+   "scheda": "scelta-trasmissione",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "gioco angolare di un riduttore",
+   "scheda": "scelta-trasmissione",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "bombatura della puleggia piana",
+   "scheda": "scelta-trasmissione",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "sviluppo di un tronco di cono in lamiera",
+   "scheda": "assonometrie-sviluppi",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "angoli della vista isometrica",
+   "scheda": "assonometrie-sviluppi",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "flat pattern of a cone",
+   "scheda": "assonometrie-sviluppi",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "come disegno una cavaliera",
+   "scheda": "assonometrie-sviluppi",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "gomito a spicchi",
+   "scheda": "assonometrie-sviluppi",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "che file mando per il taglio laser",
+   "scheda": "cad-fem",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "STEP o STL",
+   "scheda": "cad-fem",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "mesh convergence check",
+   "scheda": "cad-fem",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "la tensione FEM cresce sempre se infittisco",
+   "scheda": "cad-fem",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "how fine should the STL be",
+   "scheda": "cad-fem",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "quale gomma resiste all'olio",
+   "scheda": "gomme-legno-vetro",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "temperatura massima EPDM",
+   "scheda": "gomme-legno-vetro",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "Shore A of a gasket",
+   "scheda": "gomme-legno-vetro",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "resistenza del legno C24",
+   "scheda": "gomme-legno-vetro",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "vetro temperato per un riparo",
+   "scheda": "gomme-legno-vetro",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "quale processo per 5000 pezzi",
+   "scheda": "scelta-processo",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "meglio fusione o lavorazione da pieno",
+   "scheda": "scelta-processo",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "which process gives tight tolerance",
+   "scheda": "scelta-processo",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "da quanti pezzi conviene lo stampo a iniezione",
+   "scheda": [
+    "scelta-processo",
+    "metodi-progettazione",
+    "stampaggio-plastiche"
+   ],
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "economic batch die casting",
+   "scheda": [
+    "scelta-processo",
+    "fonderia"
+   ],
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "che grado IP serve per un quadro in officina",
+   "scheda": "macchine-e-robot",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "difference between IP65 and IP67",
+   "scheda": "macchine-e-robot",
+   "gruppo": "cinque capitoli"
   }
  ],
  "fuori_tema": [
   "portata di una pompa centrifuga",
   "rendimento di un ciclo Rankine",
   "programmazione PLC",
-  "calculate a V-belt drive",
   "resistenza elettrica di un cavo",
-  "velocità di taglio per fresare acciaio",
-  "raggio di piega lamiera 2 mm",
-  "tapered roller bearing life",
-  "molla di trazione",
-  "dimensioni UPN 100",
-  "vite a ricircolo di sfere",
-  "gear tooth bending strength",
-  "portata di una fune in acciaio",
   "dimensionare un cilindro pneumatico",
-  "blind rivet shear strength"
+  "turbina a vapore",
+  "scambiatore di calore a piastre",
+  "motore diesel cilindrata",
+  "lotto economico di acquisto",
+  "hydraulic pump sizing",
+  "transformer windings"
  ]
 }

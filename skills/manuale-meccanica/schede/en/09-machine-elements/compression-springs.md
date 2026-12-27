@@ -4,7 +4,7 @@ it: molle
 title: Helical compression springs
 section: 09 Machine elements
 standards: [EN 13906-1, EN 10270-1, EN 10270-3]
-keywords: [spring, compression spring, spring rate, spring constant, stiffness, wire, coils, solid length, spring index]
+keywords: [spring, compression spring, spring rate, spring constant, stiffness, wire, coils, solid length, spring index, spring bends sideways]
 data: []
 check: A
 sources: [F44]
@@ -43,4 +43,4 @@ d = 4, D = 32, n = 8.5, steel: R = 81 500·4⁴ / (8·32³·8.5) = 9.36 N/mm. Wi
 - Index w between 4 and 16; outside this range the spring is hard to wind or unstable.
 - Slender spring (free length above 3–4·D): guide it on a rod or in a bore, it can buckle.
 - The allowable stress depends on wire, diameter and cycles: take it from the wire manufacturer.
-- Extension: EN 13906-2; torsion: EN 13906-3. Formulas not included here.
+- Extension, torsion, disc and gas springs: [other-springs](other-springs.md).

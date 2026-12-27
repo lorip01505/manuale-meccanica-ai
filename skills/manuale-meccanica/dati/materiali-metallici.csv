@@ -74,3 +74,27 @@ EN-GJS-500-7,ghisa sferoidale,EN 1563,getto,,,500,,320,7,150-220,169000,7.2,B,F3
 EN-GJS-700-2,ghisa sferoidale,EN 1563,getto,,,700,,420,2,225-305,176000,7.2,B,F32,
 CW614N (CuZn39Pb3),ottone OT58,EN 12164,R430,2,60,430,,220,10,,97000,8.47,B,F33,barra da torneria
 CW614N (CuZn39Pb3),ottone OT58,EN 12164,R500,2,14,500,,350,5,,97000,8.47,B,F33,barra da torneria
+16MnCr5,1.7131,ISO 683-3,"nucleo temprato, saggio 30 mm",,,740,1030,490,9,,210000,7.85,B,F121,superficie 58-62 HRC dopo cementazione
+20MnCr5,1.7147,ISO 683-3,"nucleo temprato, saggio 30 mm",,,930,1230,690,8,,210000,7.85,B,F121,superficie 58-62 HRC dopo cementazione
+18NiCrMo5,1.7218,EN 10084,"nucleo temprato, saggio 30 mm",,,980,1270,735,9,,210000,7.85,B,F121,superficie 58-62 HRC dopo cementazione
+51CrV4,1.8159,EN 10083-3,+QT bonificato,0,16,1100,1300,900,9,,206000,7.85,B,F121,
+51CrV4,1.8159,EN 10083-3,+QT bonificato,16,40,1000,1200,800,10,,206000,7.85,B,F121,
+51CrV4,1.8159,EN 10083-3,+QT bonificato,40,100,900,1100,700,12,,206000,7.85,B,F121,
+51CrV4,1.8159,EN 10083-3,+QT bonificato,100,160,850,1000,650,13,,206000,7.85,B,F121,
+EN-GJL-150,ghisa grigia,EN 1561,getto,,,150,250,,,125-205,78000-103000,7.1,B,F32 F122,"Rm su provetta colata a parte; fragile, A < 0,8 %"
+EN-GJL-300,ghisa grigia,EN 1561,getto,,,300,400,,,200-275,108000-137000,7.25,B,F32 F122,"Rm su provetta colata a parte; fragile, A < 0,8 %"
+EN-GJL-350,ghisa grigia,EN 1561,getto,,,350,450,,,210-280,123000-143000,7.3,B,F32 F122,"Rm su provetta colata a parte; fragile, A < 0,8 %"
+EN-GJS-400-18,ghisa sferoidale,EN 1563,getto,,,400,,250,18,130-175,169000,7.1,B,F32 F122,
+EN-GJS-600-3,ghisa sferoidale,EN 1563,getto,,,600,,370,3,190-270,174000,7.2,B,F32 F122,
+EN-GJS-800-2,ghisa sferoidale,EN 1563,getto,,,800,,480,2,245-335,176000,7.2,B,F32 F122,
+CC483K (CuSn12-C),bronzo allo stagno,EN 1982,colata centrifuga,,,280,,150,5,90,95000,8.7,B,F123,
+CC493K (CuSn7Zn4Pb7-C),bronzo al piombo,EN 1982,colata centrifuga,,,260,,120,12,70,95000,8.8,B,F123,
+CW307G (CuAl10Ni5Fe4),bronzo all'alluminio,EN 12163,barra,,,640,740,270,10,170-190,120000,7.6,C,F123,valori tipici: chiedi lo stato R680 o R740
+CW453K (CuSn8),bronzo allo stagno,EN 12163,R450,,,450,,300,,,115000,8.8,C,F123,"valori tipici, secondo l'incrudimento"
+CW004A (Cu-ETP),rame,EN 13601,R250,,,250,300,200,8,65-95,130000,8.92,C,F123,"valori tipici, secondo l'incrudimento"
+Titanio Grade 2,3.7035,ASTM B348,ricotto,,,345,,275,20,,105000,4.51,B,F124,
+Titanio Grade 5 (Ti6Al4V),3.7165,ASTM B348,ricotto,,,895,,828,10,,114000,4.43,B,F124,
+Magnesio AZ91D,MC21120,ASTM B94,pressofuso,,,230,,160,3,75,45000,1.81,C,F124,valori tipici
+Magnesio AZ31B,MA21110,ASTM B90,lamiera,,,290,,200,15,60,45000,1.77,C,F124,valori tipici
+Zama ZP3,ZnAl4,EN 12844,pressofuso,,,280,,200,10,83,85000,6.7,C,F124,valori tipici
+Zama ZP5,ZnAl4Cu1,EN 12844,pressofuso,,,330,,250,5,92,85000,6.7,C,F124,valori tipici

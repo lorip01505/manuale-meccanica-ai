@@ -110,7 +110,7 @@
    ]
   },
   {
-   "testo": "Secondo la norma DIN 912 (oggi ISO 4762) e DIN 3760",
+   "testo": "Secondo la norma DIN 912 (oggi ISO 4762) e DIN 8076",
    "livelli": [
     "OK",
     "OK",
@@ -312,6 +312,90 @@
    "testo": "M6 TCEI: chiave a brugola da 5",
    "livelli": [
     "OK"
+   ]
+  },
+  {
+   "testo": "Preforo per maschio a rullare M6: 5,55 mm",
+   "livelli": [
+    "OK"
+   ]
+  },
+  {
+   "testo": "Preforo per maschio a rullare M6: 5 mm",
+   "livelli": [
+    "ERRORE"
+   ]
+  },
+  {
+   "testo": "Il cuscinetto a rulli conici 30205 misura 25×52×16,25.",
+   "livelli": [
+    "OK"
+   ]
+  },
+  {
+   "testo": "Il cuscinetto NU205 è 25×47×15 mm.",
+   "livelli": [
+    "ERRORE"
+   ]
+  },
+  {
+   "testo": "La catena 08B ha passo 12,7 mm.",
+   "livelli": [
+    "OK"
+   ]
+  },
+  {
+   "testo": "La catena 08B ha passo 15,875 mm.",
+   "livelli": [
+    "ERRORE"
+   ]
+  },
+  {
+   "testo": "Un UPN 100 pesa 10,6 kg/m.",
+   "livelli": [
+    "OK"
+   ]
+  },
+  {
+   "testo": "Un UPN 100 pesa 12,5 kg/m.",
+   "livelli": [
+    "ERRORE"
+   ]
+  },
+  {
+   "testo": "Il tubo DN50 ha diametro esterno 60,3 mm.",
+   "livelli": [
+    "OK"
+   ]
+  },
+  {
+   "testo": "La flangia DN50 PN16 ha interasse fori 120 mm.",
+   "livelli": [
+    "ERRORE"
+   ]
+  },
+  {
+   "testo": "Paraolio 25x40x7 sull'albero.",
+   "livelli": [
+    "OK"
+   ]
+  },
+  {
+   "testo": "Paraolio 25x41x7 sull'albero.",
+   "livelli": [
+    "AVVISO"
+   ]
+  },
+  {
+   "testo": "Un golfare M10 per 500 kg.",
+   "livelli": [
+    "ERRORE"
+   ]
+  },
+  {
+   "testo": "Il cuscinetto 6204 è 20×47×12.",
+   "livelli": [
+    "ERRORE"
    ]
   }
  ],
@@ -578,6 +662,42 @@
    "livelli": [
     "ERRORE"
    ]
+  },
+  {
+   "testo": "Form tap drill for M8: 7.4 mm.",
+   "livelli": [
+    "OK"
+   ]
+  },
+  {
+   "testo": "Tapered roller bearing 30205 (25 × 47 × 15 mm).",
+   "livelli": [
+    "ERRORE"
+   ]
+  },
+  {
+   "testo": "The 12B chain has a pitch of 19.05 mm.",
+   "livelli": [
+    "OK"
+   ]
+  },
+  {
+   "testo": "A UPE 200 weighs 25 kg/m.",
+   "livelli": [
+    "ERRORE"
+   ]
+  },
+  {
+   "testo": "DN50 pipe, outside diameter 63 mm.",
+   "livelli": [
+    "ERRORE"
+   ]
+  },
+  {
+   "testo": "M10 eyebolt lifting 200 kg.",
+   "livelli": [
+    "OK"
+   ]
   }
  ],
  "neutri": [
@@ -604,7 +724,9 @@
   "Pressione 6 bar, tubo Ø8, raccordo G1/4.",
   "Rm = 510 MPa, Re = 355 MPa",
   "Il 6082 si lavora bene e il 6061 si trova in America.",
-  "Il file ISO 9660 si masterizza su CD."
+  "Il file ISO 9660 si masterizza su CD.",
+  "Interruttore da 16A e cavo DN20 lungo 50 m.",
+  "Nel 2205 pezzi 100x50x20 mm."
  ],
  "script": [
   {

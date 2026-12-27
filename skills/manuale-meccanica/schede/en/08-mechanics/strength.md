@@ -7,7 +7,7 @@ standards: []
 keywords: [von Mises, equivalent stress, Tresca, safety factor, fatigue, Goodman, notch, allowable stress, shear, torsion, bending, stress, combined stress, will it break]
 data: []
 check: A/C
-sources: [F00]
+sources: [F00, F144]
 ---
 # Strength check
 
@@ -43,10 +43,24 @@ W and Wt: [section properties](section-properties.md).
 | brittle material or 3D print | 3–4 and tests |
 | lifting and safety of people | set by the product standard |
 
-## Fatigue, preliminary estimate for steel (check C)
+## Special cases
 
-- Reversed bending limit on a sample: about 0.5·Rm up to Rm 1400 MPa; for the real part multiply by finish, size and reliability factors.
-- With a notch: multiply the nominal stress by the concentration factor.
-- Goodman: σ_a / σ_D + σ_m / Rm ≤ 1 / n, with σ_a amplitude and σ_m mean.
-- Aluminium has no true fatigue limit: the S–N curve at a stated number of cycles is needed.
-- These estimates guide the design: the final check needs data for the material and the detail.
+| Case | Formula |
+|---|---|
+| principal stresses | σ₁,₂ = (σx + σy)/2 ± √(((σx − σy)/2)² + τ²) |
+| maximum in-plane shear | τ_max = (σ₁ − σ₂)/2 |
+| strain (Hooke) | ε = σ/E; lateral contraction ν·ε; G = E/(2·(1 + ν)) |
+| blocked bar heated by ΔT | σ = E·α·ΔT: steel 2.5 MPa per °C |
+| torsion of a thin closed tube | τ = T/(2·Am·s), with Am the enclosed area |
+| shear in a pin or rivet | τ = F/(n·A), with n shear planes |
+| bearing in a hole | p = F/(d·s) |
+| impact | multiply the static stress by 1 + √(1 + 2·h/δ), see [dynamics](dynamics.md) |
+
+Curved beam (hooks, tight brackets), section b × h with inside radius ri and outside radius re = ri + h: the neutral axis moves inwards, rn = h / ln(re/ri). Stress at the inside σ = M·(rn − ri) / (b·h·e·ri), with e = ri + h/2 − rn. With ri = h/2 it is 1.52 times M/W; with ri = 2·h only 1.15 times.
+
+## Fatigue and other failures
+
+- Load repeated more than a few thousand times: [fatigue and notches](fatigue-notches.md), with the calculation `calc fatigue`.
+- Compressed bars: [buckling](buckling.md). Contacts on points or lines: [Hertz contact](hertz-contact.md). Flat sheets under pressure: [plates](plates-shells.md).
+- In the cold common steels become brittle: below 0 °C check the impact energy, see [mechanical testing](../06-materials/mechanical-testing.md).
+- In the heat yield strength drops: for boiler steel P265GH from 265 MPa cold to 205 at 200 °C, 173 at 300 °C and 150 at 400 °C (EN 10028-2, check A); beyond that, creep begins.

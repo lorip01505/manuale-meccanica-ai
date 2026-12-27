@@ -147,9 +147,10 @@ def giudica_coppia(frammento, filetto, classe, coppia, attrito):
 PAROLE_PONTE = (
     r"(?:[\s:=≈~Ø()|,;>-]|\b(?:da|di|del|della|diametro|diameter|dia|of|is|be|è|e'|sono|are|should|deve essere|medi[oa]|fine|larg[oa]|medium|normal|close|free|loose|"
     r"coarse|serie|series|iso|standard|nominale|nominal|per|for|un|una|il|la|a|an|the|with|con|filett\w+|thread\w*|vit[ei]|screws?|bolts?|tcei|classe|h1[2-4]|std|"
-    r"consigliat\w+|recommended|circa|about|socket|head|cap|testa|cilindric\w+|mm|passo grosso|passo|pitch|punta|drill|bit|foro|hole|size)\b)*"
+    r"consigliat\w+|recommended|circa|about|socket|head|cap|testa|cilindric\w+|mm|passo grosso|passo|pitch|punta|drill|bit|foro|hole|size|maschi[oa]?|rullare|forming|tap)\b)*"
 )
 PREFORO = r"(?:pre-?for[oi]|for[oi] (?:di|da|per) (?:pre)?maschia\w+|punta per (?:il )?(?:maschi\w+|filettare)|tap(?:ping)?[ -]?drill(?:ed)?|tapping hole|drill (?:size )?for (?:the )?tap\w*|pilot hole)"
+RULLATURA = r"(?i)\brulla(?:re|ti|to|tura)\b|\bform(?:ing)? taps?\b|\bthread[- ]forming\b|\broll(?:ing|ed)? taps?\b|\bcold[- ]form\w*"
 PASSANTE = r"(?:for[oi] passant[ei]|for[oi] liber[oi]|for[oi] di passaggio|clearance[ -]holes?|through[ -]holes?)"
 LAMATURA = r"(?:lamatur[ae]|allargatur[ae]|counterbores?|spotface)"
 
@@ -194,9 +195,15 @@ def controlla_fori(frammento):
         filetto = vite_del_foro(testo, posizione, frammento.contesto)
         if not filetto or not 0.6 * numero(filetto["d_mm"]) <= valore <= 1.3 * numero(filetto["d_mm"]):
             continue
+        citato = con_sigla(filetto["sigla"], citato)
+        if re.search(RULLATURA, testo):  # il maschio a rullare sposta il materiale: preforo d − 0,45·P
+            passo = numero(filetto["P_mm"])
+            atteso = numero(filetto["d_mm"]) - 0.45 * passo
+            giusto = t(f"preforo per maschio a rullare circa {atteso:.2f} mm", f"drill for a forming tap about {atteso:.2f} mm")
+            esiti.append(esito("OK" if abs(valore - atteso) <= 0.03 + 0.1 * passo else "ERRORE", frammento, citato, giusto, t("foratura-filettatura", "drilling-threading")))
+            continue
         minimo = numero(filetto["D1_mm"])
         massimo = minimo + tolleranza_nocciolo_6h(numero(filetto["P_mm"]))
-        citato = con_sigla(filetto["sigla"], citato)
         giusto = t(f"preforo {filetto['preforo_mm']} mm (6H: da {cifre(minimo)} a {cifre(massimo)})", f"tap drill {filetto['preforo_mm']} mm (6H: from {cifre(minimo)} to {cifre(massimo)})")
         bene = minimo - 0.03 <= valore <= massimo + 0.02
         esiti.append(esito("OK" if bene else "ERRORE", frammento, citato, giusto, t("filettature-metriche", "metric-threads")))
@@ -309,7 +316,7 @@ def controlla_inserti(frammento):
 # --------------------------------------------------------------------------
 
 CUSCINETTO = re.compile(r"(?<![\w./-])(61[89]/\d(?:\.\d)?|6\d{2,4}|16\d{3})(?:-?(?:2RS\w*|2Z|ZZ|RS\w*|Z|LLU|DDU|VV|C3))*(?![\w])")
-TRE_MISURE = re.compile(rf"(?<![\d.])({NUMERO})\s?(?:mm)?\s?x\s?({NUMERO})\s?(?:mm)?\s?x\s?({NUMERO})(?![\d.])")
+TRE_MISURE = re.compile(rf"(?<![\d.])({NUMERO})\s?(?:mm)?\s?x\s?({NUMERO})\s?(?:mm)?\s?x\s?({NUMERO})(?!\d|\.\d)")
 
 
 def controlla_cuscinetti(frammento):

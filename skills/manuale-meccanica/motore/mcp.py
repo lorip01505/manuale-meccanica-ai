@@ -22,8 +22,8 @@ VALIDITA_MS = 3600000
 
 # Comandi di sola consultazione che un client può chiedere con lo strumento «comando».
 CONSULTABILI = (
-    "tolleranza", "vite", "filetto", "cuscinetto", "linguetta", "anello", "spina", "cinghia", "oring", "inserto", "motore", "flangia",
-    "durezza", "profilo", "materiale", "norma", "calcola", "cad",
+    "tolleranza", "vite", "filetto", "cuscinetto", "linguetta", "anello", "spina", "cinghia", "catena", "paraolio", "oring", "inserto", "motore", "flangia",
+    "durezza", "profilo", "tabella", "materiale", "norma", "calcola", "cad",
 )
 
 
@@ -47,9 +47,9 @@ def strumenti():
     testo = {"type": "string"}
     esempi = t(
         "tolleranza 25 H7/g6 | vite M8 10.9 --mu 0.12 | filetto G1/2 | cuscinetto 6204 | linguetta 25 | anello albero 20 | spina 6 | cinghia GT2 20 | oring 20x2.5 | "
-        "inserto M3 | motore 17 | flangia 50 | durezza 45 HRC | profilo IPE200 | materiale S355 | norma ISO 2768 | calcola | calcola trave schema=mensola-punta F=100 L=300 sezione=tubo:30x2",
+        "catena 08B 17 | paraolio 25x40x7 | inserto M3 | motore 17 | flangia 50 | durezza 45 HRC | profilo IPE200 | tabella tubi DN50 | materiale S355 | norma ISO 2768 | calcola | calcola trave schema=mensola-punta F=100 L=300 sezione=tubo:30x2",
         "fit 25 H7/g6 | screw M8 10.9 --mu 0.12 | thread G1/2 | bearing 6204 | key 25 | circlip shaft 20 | pin 6 | belt GT2 20 | oring 20x2.5 | "
-        "insert M3 | motor 17 | flange 50 | hardness 45 HRC | section IPE200 | material S355 | standard ISO 2768 | calc | calc beam case=cantilever-end F=100 L=300 section=tube:30x2",
+        "chain 08B 17 | oil-seal 25x40x7 | insert M3 | motor 17 | flange 50 | hardness 45 HRC | section IPE200 | table pipes DN50 | material S355 | standard ISO 2768 | calc | calc beam case=cantilever-end F=100 L=300 section=tube:30x2",
     )
     definizioni = (
         (

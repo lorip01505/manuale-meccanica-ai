@@ -1,6 +1,6 @@
 # Manuale di meccanica
 
-> Mechanical engineering handbook for AI agents, in English and Italian: ISO 286 fits, general tolerances, threads, screws, tightening torque, holes, nuts, bearings, keys, circlips, pins, gears, timing belts, springs, O-rings, lead screws, heat-set inserts, press fits, steels, aluminium, plastics, hardness, beams, buckling, shafts, welds, steel sections, robot flanges, NEMA motors, machine safety, and the status of every ISO standard.
+> Mechanical engineering handbook for AI agents, in English and Italian: drawing and dimensioning, ISO 286 fits, tolerance stack-up, threads, screws, tightening torque, bearings, keys, splines, seals, gears, belts, chains, springs, linear guides, couplings, brakes, lifting, pipes, steels, cast irons, aluminium, plastics, composites, heat and surface treatments, testing, metrology, cutting data, sheet metal, casting, forging, moulding, 3D printing, welding, CNC, statics, kinematics, dynamics, motor sizing, beams, trusses, plates, fatigue, vibration, robot flanges, machine safety, and the status of every ISO standard.
 
 How to use it from a chat that can only read web pages: open the index, pick **one** sheet, and add its path to the base address below. Quote the standard, the sheet and the check level (A two sources, B one source, C typical value). If the index does not list a topic, say so and do not invent values.
 
@@ -8,8 +8,8 @@ Base address of the paths in the index: https://raw.githubusercontent.com/lorip0
 
 ## Index
 
-- [English index](https://raw.githubusercontent.com/lorip01505/manuale-meccanica-ai/main/skills/manuale-meccanica/INDEX.md): 42 sheets by topic and keyword, data tables, standards
-- [Indice italiano](https://raw.githubusercontent.com/lorip01505/manuale-meccanica-ai/main/skills/manuale-meccanica/INDICE.md): le stesse 42 schede in italiano
+- [English index](https://raw.githubusercontent.com/lorip01505/manuale-meccanica-ai/main/skills/manuale-meccanica/INDEX.md): 100 sheets by topic and keyword, data tables, standards
+- [Indice italiano](https://raw.githubusercontent.com/lorip01505/manuale-meccanica-ai/main/skills/manuale-meccanica/INDICE.md): le stesse 100 schede in italiano
 
 ## Rules and sources
 

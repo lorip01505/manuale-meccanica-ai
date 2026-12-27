@@ -72,3 +72,5 @@ Recommended fit H8/f7. Above 5 MPa (d1 over 50 mm) or 10 MPa (d1 under 50 mm) a 
 ## AS568 numbers
 
 The first digit tells the cross section: 0xx = 1.78 (from 004), 1xx = 2.62, 2xx = 3.53, 3xx = 5.33, 4xx = 6.99 mm. `python manuale.py oring 214` gives size and groove; the 349 numbers are in `dati/o-ring-as568.csv`.
+
+Which rubber: [rubber](../06-materials/rubber-wood-glass.md).

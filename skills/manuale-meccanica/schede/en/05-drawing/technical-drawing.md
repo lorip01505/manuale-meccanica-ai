@@ -54,3 +54,5 @@ Ratio between wide and narrow line 2:1; usual pairs 0.5/0.25 and 0.7/0.35 mm.
 | item references | ISO 6433 |
 | surface texture | [roughness sheet](surface-roughness.md) |
 | tolerances | [ISO 286](iso286-fits.md), [general](general-tolerances.md), [geometrical](geometrical-tolerances.md) |
+
+Dimensions: [dimensioning](dimensioning.md). Sections and conventions: [views and sections](views-sections.md). 3D views: [axonometry](axonometry-developments.md).

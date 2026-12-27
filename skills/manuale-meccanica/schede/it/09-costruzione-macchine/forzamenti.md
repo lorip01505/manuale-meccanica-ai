@@ -4,7 +4,7 @@ en: press-fits
 titolo: Accoppiamenti forzati: pressione, coppia, montaggio a caldo
 sezione: 09 Costruzione di macchine
 norme: [DIN 7190-1, ISO 286-1]
-parole: [forzamento, accoppiamento forzato, interferenza, pressatura, calettamento, calettamento a caldo, pressione di contatto, Lamé, mozzo, H7/s6, H7/p6, press fit, shrink fit, mozzo che slitta, senza linguetta, riscaldare il mozzo, coppia trasmessa]
+parole: [forzamento, accoppiamento forzato, interferenza, pressatura, calettamento, calettamento a caldo, pressione di contatto, Lamé, mozzo, H7/s6, H7/p6, press fit, shrink fit, mozzo che slitta, senza linguetta, riscaldare il mozzo, coppia trasmessa, bloccare per interferenza, ingranaggio calettato]
 dati: [iso286-gradi-it.csv, iso286-scostamenti-alberi.csv]
 verifica: A
 fonti: [F00, F65, F66]

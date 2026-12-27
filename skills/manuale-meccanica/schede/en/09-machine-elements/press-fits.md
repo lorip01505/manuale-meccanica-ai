@@ -4,7 +4,7 @@ it: forzamenti
 title: Press fits: pressure, torque, shrink fitting
 section: 09 Machine elements
 standards: [DIN 7190-1, ISO 286-1]
-keywords: [press fit, interference fit, shrink fit, force fit, contact pressure, Lamé, hub, transmitted torque, H7/s6, H7/p6, hub slipping, without a key, heat the hub, torque capacity]
+keywords: [press fit, interference fit, shrink fit, force fit, contact pressure, Lamé, hub, transmitted torque, H7/s6, H7/p6, hub slipping, without a key, heat the hub, torque capacity, hold by interference, gear shrunk on a shaft]
 data: [iso286-gradi-it.csv, iso286-scostamenti-alberi.csv]
 check: A
 sources: [F00, F65, F66]

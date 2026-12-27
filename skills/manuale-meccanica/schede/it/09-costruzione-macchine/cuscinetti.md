@@ -13,6 +13,8 @@ fonti: [F03, F14, F15, F19, F67, F68]
 
 > In breve: `python manuale.py cuscinetto 6204` oppure `d=20`. Anello che ruota rispetto al carico: montaggio **stretto**; anello fermo: libero. Il 6804 commerciale è il 61804.
 
+Obliqui, a rulli, conici, assiali, a rullini: [cuscinetti-rulli](cuscinetti-rulli.md). Boccole: [cuscinetti-radenti](cuscinetti-radenti.md).
+
 ## Serie 60, 62, 63
 
 <!-- tabella: cuscinetti-radiali-sfere.csv | sigla=sigla; d=d_mm; D=D_mm; B=B_mm; C kN=C_kN; C0 kN=C0_kN | serie=60,62,63,60x,62x & d_mm<=50 -->
@@ -167,3 +169,5 @@ Valori in mm: `python manuale.py tolleranza 20 k5`. In pratica d'officina k6 al 
 ## Suffissi comuni
 
 2Z o ZZ schermi metallici; 2RS, 2RSH tenute striscianti (velocità limite più bassa); C3 gioco maggiorato; senza suffisso, aperto.
+
+Bloccaggio sull'albero: [ghiere](ghiere.md), [anelli elastici](anelli-elastici.md).

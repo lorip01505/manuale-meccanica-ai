@@ -67,3 +67,5 @@ Esempio: GT2, z 20 e 60, interasse voluto 150 mm. Servono 190,5 denti: con 191 d
 - Prevedi una regolazione dell'interasse o un tenditore: le lunghezze sono a scatti di un dente.
 - Tenditore liscio all'esterno, dentato o liscio all'interno, sempre sul ramo scarico.
 - La forza ammessa per mm di larghezza dipende dalla cinghia: prendila dal catalogo.
+
+Confronto con le altre trasmissioni: [scelta della trasmissione](scelta-trasmissione.md).

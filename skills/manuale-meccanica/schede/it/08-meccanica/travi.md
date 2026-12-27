@@ -4,7 +4,7 @@ en: beams
 titolo: Travi inflesse: momenti massimi e frecce
 sezione: 08 Meccanica
 norme: []
-parole: [trave, freccia, flessione, momento flettente, mensola, appoggiata, incastro, carico distribuito, carico concentrato, beam, deflection, sbalzo, quanto si abbassa, quanto si piega, flettere]
+parole: [trave, trave continua, più appoggi, freccia, flessione, momento flettente, mensola, appoggiata, incastro, carico distribuito, carico concentrato, beam, deflection, sbalzo, quanto si abbassa, quanto si piega, flettere]
 dati: []
 verifica: A
 fonti: [F00]
@@ -30,6 +30,19 @@ Calcolo diretto: `python manuale.py calcola trave schema=mensola-punta F=1000 L=
 | doppio incastro, q uniforme | q·L² / 12 | incastri | q·L⁴ / (384·E·I) | mezzeria |
 | incastro–appoggio, P in mezzeria | 3·P·L / 16 | incastro | P·L³ / (107,3·E·I) | 0,553·L dall'incastro |
 | incastro–appoggio, q uniforme | q·L² / 8 | incastro | q·L⁴ / (184,6·E·I) | 0,578·L dall'incastro |
+| mensola, coppia C in punta | C | tutta | C·L² / (2·E·I) | estremità |
+| appoggiata, coppia C a un appoggio | C | appoggio | C·L² / (15,6·E·I) | 0,423·L da quell'appoggio |
+| appoggiata con sbalzo c, P in punta | P·c | appoggio | P·c²·(L + c) / (3·E·I) | punta |
+
+## Travi continue, campate uguali L e carico q ovunque
+
+| Campate | M sugli appoggi interni / (q·L²) | M in campata / (q·L²) | Reazioni / (q·L) |
+|---|---|---|---|
+| 2 | −0,125 | 0,070 | 0,375 – 1,25 – 0,375 |
+| 3 | −0,100 | 0,080 – 0,025 – 0,080 | 0,4 – 1,1 – 1,1 – 0,4 |
+| 4 | −0,107 – −0,071 – −0,107 | 0,077 – 0,036 – 0,036 – 0,077 | 0,393 – 1,143 – 0,929 – 1,143 – 0,393 |
+
+L'appoggio vicino all'estremità prende sempre più della sua campata. Freccia massima con 3 campate: 0,0069·q·L⁴/(E·I), circa metà della trave appoggiata. Un appoggio che cede cambia tutto: verifica anche il caso senza. Per altri schemi: equazione dei tre momenti, oppure una trave alla volta con i momenti agli estremi.
 
 ## Esempio
 
@@ -43,4 +56,4 @@ M = 500 000 N·mm; σ = 14,6 MPa; freccia = 1000·500³ / (3·210000·171·10⁴
 - Più carichi: somma gli effetti (materiale elastico, piccoli spostamenti).
 - Freccia ammissibile: dipende dalla funzione; riferimenti correnti L/300–L/500 per strutture, molto meno per macchine (verifica C).
 
-Vedi [sezioni](sezioni.md), [resistenza](resistenza.md), [profilati](../09-costruzione-macchine/profilati.md).
+Vedi [sezioni](sezioni.md), [resistenza](resistenza.md), [statica](statica.md), [vibrazioni](vibrazioni-equilibratura.md), [profilati](../09-costruzione-macchine/profilati.md).

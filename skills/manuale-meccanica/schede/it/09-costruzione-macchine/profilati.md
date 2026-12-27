@@ -76,4 +76,4 @@ Proprietà ricalcolate dalle dimensioni con i raccordi e confrontate con tabelle
 | HEB300 | 300 | 300 | 11 | 19 | 27 | 117 | 149.1 | 25166 | 1678 | 8563 | 570.9 |
 <!-- /tabella -->
 
-HEA e HEB fino a 600 nel CSV. UPN, angolari e tubolari non sono ancora nel manuale: per i tubolari usa [sezioni](../08-meccanica/sezioni.md).
+HEA e HEB fino a 600 nel CSV. UPN, UPE, angolari e tubolari: [profilati-u-l](profilati-u-l.md). Sezioni qualsiasi: [sezioni](../08-meccanica/sezioni.md).

@@ -4,10 +4,10 @@ it: macchine-e-robot
 title: Machine and robot safety: rules in force
 section: 02 Safety
 standards: [ISO 12100, ISO 13849-1, ISO 13850, ISO 13855, ISO 13857, ISO 14119, ISO 14120, ISO 10218-1, ISO 10218-2, ISO/TS 15066]
-keywords: [safety, CE marking, machinery directive, machinery regulation, 2023/1230, 2006/42/EC, risk assessment, cobot, emergency stop, guards, interlock]
+keywords: [IP rating, IP54, IP65, IP67, dust and water protection, safety, CE marking, machinery directive, machinery regulation, 2023/1230, 2006/42/EC, risk assessment, cobot, emergency stop, guards, interlock]
 data: []
 check: A
-sources: [F01, F34]
+sources: [F01, F34, F160]
 ---
 # Machine and robot safety
 
@@ -38,6 +38,23 @@ Always check the updated situation on EUR-Lex: this table ages quickly.
 | industrial robots: application and cell | ISO 10218-2, which now includes the collaborative content of ISO/TS 15066 |
 
 Current editions: [status of the cited standards](../00-standards/cited-standards-status.md).
+
+## IP protection ratings (IEC 60529, check A)
+
+| First digit: solids | Second digit: water |
+|---|---|
+| 0 none | 0 none |
+| 1 above 50 mm (hand) | 1 vertical drops |
+| 2 above 12.5 mm (finger) | 2 drops, tilted by 15° |
+| 3 above 2.5 mm | 3 rain |
+| 4 above 1 mm | 4 splashes |
+| 5 dust, partly | 5 jets |
+| 6 dust, fully | 6 strong jets |
+| – | 7 short immersion |
+| – | 8 continuous immersion |
+| – | 9 hot high-pressure jets |
+
+Cabinet in a workshop: IP54. Cutting area with coolant: IP67. An X instead of a digit means “not tested”. IP67 does not include jets: if both are needed write IP65/IP67.
 
 ## Order of work
 

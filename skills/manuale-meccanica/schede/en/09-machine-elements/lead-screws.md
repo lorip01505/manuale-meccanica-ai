@@ -4,7 +4,7 @@ it: viti-trapezie
 title: Trapezoidal lead screws (Tr)
 section: 09 Machine elements
 standards: [ISO 2901, ISO 2902, ISO 2903, ISO 2904]
-keywords: [lead screw, trapezoidal thread, Tr8x2, Tr16x4, T8, power screw, lead screw nut, efficiency, self-locking, back-driving, z axis]
+keywords: [lead screw, trapezoidal thread, Tr8x2, Tr16x4, T8, power screw, lead screw nut, efficiency, self-locking, back-driving, z axis, z axis drops]
 data: [filettature-trapezie.csv]
 check: A
 sources: [F01, F57, F58, F59]
@@ -79,3 +79,4 @@ Example: Tr16×4, F = 1000 N, μ 0.15: φ = 5.2°, η = 36 %, torque 1.75 N·m t
 - Long compressed screw: check [buckling](../08-mechanics/buckling.md) with diameter d3.
 - Thread pressure and speed: limits from the nut catalogue.
 - Friction of the collar or of the bearings adds to the torque.
+- Differential screw: two threads with pitches P1 and P2 of the same hand advance by P1 − P2 per turn. With M10 (1.5) and M8 (1.25) it is 0.25 mm: fine adjustment without special screws.

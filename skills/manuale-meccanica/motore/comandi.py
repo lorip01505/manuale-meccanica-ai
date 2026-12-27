@@ -21,13 +21,16 @@ COMANDI = {
     "linguetta": ("key", "linguetta per diametro d'albero", "key for a shaft diameter"),
     "anello": ("circlip", "anello elastico e gola: albero 20, foro 42", "circlip and groove: shaft 20, bore 42"),
     "spina": ("pin", "spine rettificate ed elastiche: 6", "dowel and spring pins: 6"),
-    "cinghia": ("belt", "profilo di cinghia dentata e puleggia: GT2, HTD5M 40", "timing belt profile and pulley: GT2, HTD5M 40"),
+    "cinghia": ("belt", "cinghia dentata o trapezoidale e puleggia: GT2, HTD5M 40, SPA 100", "timing or V-belt and pulley: GT2, HTD5M 40, SPA 100"),
+    "catena": ("chain", "catena a rulli e pignone: 08B, 08B 17", "roller chain and sprocket: 08B, 08B 17"),
+    "paraolio": ("oil-seal", "misure per un albero, oppure sede: 25, 25x40x7", "sizes for a shaft, or the housing: 25, 25x40x7"),
     "oring": ("oring", "O-ring e cava: 20x2.5, 2.62, 214", "O-ring and groove: 20x2.5, 2.62, 214"),
     "inserto": ("insert", "inserto a caldo: M3", "heat-set insert: M3"),
     "motore": ("motor", "attacco di un motore passo-passo NEMA: 17", "mounting of a NEMA stepper motor: 17"),
     "flangia": ("flange", "flangia robot ISO 9409-1: 50, 50-4-M6", "ISO 9409-1 robot flange: 50, 50-4-M6"),
     "durezza": ("hardness", "conversione: 45 HRC, 200 HB, Rm 800", "conversion: 45 HRC, 200 HB, Rm 800"),
-    "profilo": ("section", "IPE, HEA, HEB", "IPE, HEA, HEB"),
+    "profilo": ("section", "IPE, HEA, HEB, UPN, UPE, L50x5", "IPE, HEA, HEB, UPN, UPE, L50x5"),
+    "tabella": ("table", "una riga di qualsiasi tabella dati: catene 08B", "one row of any data table: chains 08B"),
     "materiale": ("material", "proprietà di un materiale", "properties of a material"),
     "norma": ("standard", "stato di una norma ISO ed equivalenze UNI/DIN", "status of an ISO standard and UNI/DIN equivalents"),
     "calcola": ("calc", "calcoli: travi, durata, alberi, molle…", "calculations: beams, life, shafts, springs…"),
@@ -60,7 +63,7 @@ def crea_analizzatore():
     analizzatori["cerca"].add_argument("parole", nargs="+")
     analizzatori["leggi"].add_argument("id")
     analizzatori["leggi"].add_argument("paragrafo", nargs="*")
-    for nome in ("tolleranza", "filetto", "cuscinetto", "cinghia", "oring", "inserto", "motore", "flangia", "durezza", "profilo", "materiale", "norma"):
+    for nome in ("tolleranza", "filetto", "cuscinetto", "cinghia", "catena", "paraolio", "oring", "inserto", "motore", "flangia", "durezza", "profilo", "materiale", "norma"):
         analizzatori[nome].add_argument("richiesta", nargs="+")
     analizzatori["cad"].add_argument("elementi", nargs="*", help="elemento e misura, più d'uno separati da virgola — feature and size, several separated by commas")
     formato = analizzatori["cad"].add_mutually_exclusive_group()
@@ -75,6 +78,7 @@ def crea_analizzatore():
     analizzatori["spina"].add_argument("diametro", type=float)
     analizzatori["anello"].add_argument("tipo", help="albero/shaft, foro/bore")
     analizzatori["anello"].add_argument("diametro", type=float)
+    analizzatori["tabella"].add_argument("richiesta", nargs="*", help="nome e chiave — name and key")
     analizzatori["calcola"].add_argument("parametri", nargs="*", help="nome e parametro=valore — name and parameter=value")
     analizzatori["verifica"].add_argument("testi", nargs="+", help="file, '-' per l'ingresso standard, oppure il testo tra virgolette — files, '-' for stdin, or quoted text")
     analizzatori["verifica"].add_argument("--rigoroso", "--strict", action="store_true", help="codice d'uscita 1 anche con soli avvisi — exit code 1 on warnings too")
@@ -180,7 +184,10 @@ def esegui(argomenti_riga):
     if nome == "vite":
         from .viti import vite
         return vite(argomenti.sigla, argomenti.classe, argomenti.mu), 0
-    if nome in ("filetto", "cuscinetto", "cinghia", "oring", "inserto", "motore", "flangia", "durezza", "profilo", "materiale"):
+    if nome == "tabella":
+        from .tabelle import tabella
+        return tabella(argomenti.richiesta), 0
+    if nome in ("filetto", "cuscinetto", "cinghia", "catena", "paraolio", "oring", "inserto", "motore", "flangia", "durezza", "profilo", "materiale"):
         from . import organi
         return getattr(organi, nome)(" ".join(argomenti.richiesta)), 0
     if nome in ("linguetta", "spina"):

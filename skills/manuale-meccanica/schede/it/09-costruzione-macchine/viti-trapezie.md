@@ -4,7 +4,7 @@ en: lead-screws
 titolo: Viti trapezie (Tr) per movimento
 sezione: 09 Costruzione di macchine
 norme: [ISO 2901, ISO 2902, ISO 2903, ISO 2904]
-parole: [vite trapezia, filettatura trapezia, Tr8x2, Tr16x4, T8, vite di manovra, vite senza fine lineare, chiocciola, rendimento vite, irreversibile, autobloccante, asse z, lead screw, trapezoidal thread]
+parole: [vite trapezia, filettatura trapezia, Tr8x2, Tr16x4, T8, vite di manovra, vite senza fine lineare, chiocciola, rendimento vite, irreversibile, autobloccante, asse z, lead screw, trapezoidal thread, asse z che scende]
 dati: [filettature-trapezie.csv]
 verifica: A
 fonti: [F01, F57, F58, F59]
@@ -79,3 +79,4 @@ Esempio: Tr16×4, F = 1000 N, μ 0,15: φ = 5,2°, η = 36 %, coppia 1,75 N·m i
 - Vite lunga e compressa: controlla il [carico di punta](../08-meccanica/instabilita.md) con il diametro d3.
 - Pressione sui filetti e velocità: limiti dal catalogo della chiocciola.
 - L'attrito del collare o dei cuscinetti si aggiunge alla coppia.
+- Vite differenziale: due filetti con passi P1 e P2 nello stesso verso avanzano di P1 − P2 per giro. Con M10 (1,5) e M8 (1,25) sono 0,25 mm: regolazioni fini senza viti speciali.

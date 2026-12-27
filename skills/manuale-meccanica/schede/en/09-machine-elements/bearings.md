@@ -13,6 +13,8 @@ sources: [F03, F14, F15, F19, F67, F68]
 
 > In short: `python manuale.py bearing 6204` or `d=20`. The ring that rotates relative to the load: **tight** fit; the stationary ring: loose. The commercial 6804 is 61804.
 
+Angular contact, roller, tapered, thrust and needle: [roller-thrust-bearings](roller-thrust-bearings.md). Bushings: [plain-bearings](plain-bearings.md).
+
 ## Series 60, 62, 63
 
 <!-- tabella: cuscinetti-radiali-sfere.csv | designation=sigla; d=d_mm; D=D_mm; B=B_mm; C kN=C_kN; C0 kN=C0_kN | serie=60,62,63,60x,62x & d_mm<=50 -->
@@ -167,3 +169,5 @@ Values in mm: `python manuale.py fit 20 k5`. In workshop practice k6 instead of 
 ## Common suffixes
 
 2Z or ZZ metal shields; 2RS, 2RSH contact seals (lower speed limit); C3 larger clearance; no suffix, open.
+
+Clamping on the shaft: [lock nuts](lock-nuts.md), [circlips](circlips.md).

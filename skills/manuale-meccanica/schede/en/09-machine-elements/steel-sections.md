@@ -76,4 +76,4 @@ Properties recalculated from the dimensions with root fillets and compared with 
 | HEB300 | 300 | 300 | 11 | 19 | 27 | 117 | 149.1 | 25166 | 1678 | 8563 | 570.9 |
 <!-- /tabella -->
 
-HEA and HEB up to 600 in the CSV. UPN, angles and hollow sections are not in the handbook yet: for hollow sections use [section properties](../08-mechanics/section-properties.md).
+HEA and HEB up to 600 in the CSV. UPN, UPE, angles and hollow sections: [channels-angles](channels-angles.md). Any section: [section properties](../08-mechanics/section-properties.md).

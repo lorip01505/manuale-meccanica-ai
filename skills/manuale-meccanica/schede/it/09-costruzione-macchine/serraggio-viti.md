@@ -4,7 +4,7 @@ en: bolt-tightening
 titolo: Serraggio delle viti: coppia e precarico
 sezione: 09 Costruzione di macchine
 norme: [VDI 2230, ISO 898-1, ISO 16047]
-parole: [coppia di serraggio, precarico, serrare, chiave dinamometrica, attrito, svitamento, frenafiletti, grower, coppia M8, tightening torque, preload, stringere una vite, quanto stringere, avvitare]
+parole: [coppia di serraggio, precarico, serrare, chiave dinamometrica, attrito, svitamento, frenafiletti, grower, coppia M8, tightening torque, preload, stringere una vite, quanto stringere, avvitare, si allenta con le vibrazioni]
 dati: [coppie-serraggio.csv]
 verifica: A
 fonti: [F11, F15, F45]

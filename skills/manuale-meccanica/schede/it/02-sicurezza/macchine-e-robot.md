@@ -4,10 +4,10 @@ en: machines-and-robots
 titolo: Sicurezza di macchine e robot: regole in vigore
 sezione: 02 Antinfortunistica
 norme: [ISO 12100, ISO 13849-1, ISO 13850, ISO 13855, ISO 13857, ISO 14119, ISO 14120, ISO 10218-1, ISO 10218-2, ISO/TS 15066]
-parole: [sicurezza, marcatura CE, direttiva macchine, regolamento macchine, 2023/1230, 2006/42/CE, valutazione dei rischi, cobot, arresto di emergenza, ripari, machinery regulation]
+parole: [grado IP, IP54, IP65, IP67, protezione da polvere e acqua, sicurezza, marcatura CE, direttiva macchine, regolamento macchine, 2023/1230, 2006/42/CE, valutazione dei rischi, cobot, arresto di emergenza, ripari, machinery regulation]
 dati: []
 verifica: A
-fonti: [F01, F34]
+fonti: [F01, F34, F160]
 ---
 # Sicurezza di macchine e robot
 
@@ -38,6 +38,23 @@ Verifica sempre la situazione aggiornata su EUR-Lex: questa tabella invecchia in
 | robot industriali: applicazione e cella | ISO 10218-2, che ora ingloba i contenuti collaborativi di ISO/TS 15066 |
 
 Edizioni vigenti: [stato delle norme citate](../00-norme/stato-norme-citate.md).
+
+## Gradi di protezione IP (IEC 60529, verifica A)
+
+| Prima cifra: solidi | Seconda cifra: acqua |
+|---|---|
+| 0 nessuna | 0 nessuna |
+| 1 oltre 50 mm (mano) | 1 gocce verticali |
+| 2 oltre 12,5 mm (dito) | 2 gocce, inclinato di 15° |
+| 3 oltre 2,5 mm | 3 pioggia |
+| 4 oltre 1 mm | 4 spruzzi |
+| 5 polvere, in parte | 5 getti |
+| 6 polvere, del tutto | 6 getti forti |
+| – | 7 immersione breve |
+| – | 8 immersione continua |
+| – | 9 getti caldi ad alta pressione |
+
+Quadro in officina: IP54. Zona di taglio con refrigerante: IP67. Una X al posto di una cifra vuol dire «non provato». IP67 non comprende i getti: se servono entrambi scrivi IP65/IP67.
 
 ## Ordine di lavoro
 

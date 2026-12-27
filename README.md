@@ -3,7 +3,7 @@
 <h1 align="center">Manuale di meccanica</h1>
 
 <p align="center"><b>The mechanical engineering handbook your AI uses while it designs and answers, instead of going from memory.</b><br>
-Fits, threads, torque, bearings, materials, beams, and the status of every ISO standard. English and Italian.</p>
+100 sheets on drawing, materials, manufacturing, mechanics and machine elements, 46 calculators, and the status of every ISO standard. English and Italian.</p>
 
 <p align="center">
 <a href="https://github.com/lorip01505/manuale-meccanica-ai/actions/workflows/tests.yml"><img src="https://github.com/lorip01505/manuale-meccanica-ai/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
@@ -29,6 +29,8 @@ This installs the handbook for all your projects, in the agents found on your co
 >
 > Which clearance hole and tightening torque for an M8 10.9 screw?
 >
+> Choose motor and gearbox for a robot joint that lifts 2 kg at 300 mm.
+>
 > Check this drawing note against the handbook.
 
 You do not have to name it: the agent opens it by itself when the task is a part, a drawing or a standardised value.
@@ -37,7 +39,7 @@ Python 3.9 or later is recommended and nothing else needs installing. Without Py
 
 ## What it does
 
-**It gives the sizes while the AI designs.** Screw and tapped holes, bearing seats and shoulders, keyways, circlip and O-ring grooves, inserts, motor and robot mounts, gears, pulleys, fits: all the numbers for a sketch in one call, instead of a web search for each.
+**It gives the sizes while the AI designs.** Screw and tapped holes, bearing seats and shoulders, keyways, circlip and O-ring grooves, undercuts, inserts, oil seals, linear guides, motor and robot mounts, gears, sprockets, pulleys, fits: 29 features, all the numbers for a sketch in one call, instead of a web search for each.
 
 ```console
 $ python manuale.py cad screw-hole M5 socket
@@ -72,6 +74,19 @@ CLEARANCE fit: clearance from 7 to 41 µm
 Source: ISO 286-1:2010, ISO 286-2:2010 — sheet iso286-fits — check A
 ```
 
+**It calculates.** Motors, shafts, gears, belts, chains, bearings, springs, beams, trusses, fatigue, vibration, tolerance stacks, sheet metal, cutting: 46 calculations with the formulas and limits in a sheet.
+
+```console
+$ python manuale.py calc motor mass=2 arm=300 n=30 i=50 tacc=0.2 Jm=0.05
+horizontal arm: static torque 5.884 N·m, J 0.18 kg·m² (point mass)
+motor at 1500 rpm; steady torque 0.1308 N·m
+acceleration 15.71 rad/s² at the load: peak torque 0.1975 N·m, braking 0.064 N·m
+peak power 31.03 W
+reflected load inertia / motor inertia = 14.4 (stepper: keep below 10)
+Stepper: read the torque on the pull-out curve at that speed, with a margin of 1.5–2. Servo: 20 % margin on peak and RMS torque.
+Formulas and limits: sheet dynamics
+```
+
 **It checks answers and scripts.** `check` finds the statements it can judge in a text and compares them with the tables, including variables such as `CBORE_D = 8.5  # counterbore M5` in a CAD script. The agent runs it on its own draft before you read it; you can run it on any file.
 
 <!-- check: off -->
@@ -92,7 +107,7 @@ $ python manuale.py standard ISO 2768-1
 ISO 2768-1:1989 — WITHDRAWN → replaced by ISO 2768:2026
     General tolerances — Part 1: Tolerances for linear and angular dimensions without individual tolerance indications
     https://www.iso.org/standard/7748.html
-Sheets about it: general-tolerances
+Sheets about it: general-tolerances, sheet-metal
 ISO Open Data register of 2026-12-27 — check A
 ```
 <!-- check: on -->
@@ -116,17 +131,20 @@ One run per case, 27 December 2026. The questions were picked to be hard (less c
 
 | Area | Sheets |
 |---|---|
-| Drawing | [ISO 286 fits](skills/manuale-meccanica/schede/en/05-drawing/iso286-fits.md) · [general tolerances](skills/manuale-meccanica/schede/en/05-drawing/general-tolerances.md) · [geometrical tolerances](skills/manuale-meccanica/schede/en/05-drawing/geometrical-tolerances.md) · [roughness](skills/manuale-meccanica/schede/en/05-drawing/surface-roughness.md) · [technical drawing](skills/manuale-meccanica/schede/en/05-drawing/technical-drawing.md) |
-| Fasteners | [metric threads](skills/manuale-meccanica/schede/en/09-machine-elements/metric-threads.md) · [screws](skills/manuale-meccanica/schede/en/09-machine-elements/screw-dimensions.md) · [holes for screws](skills/manuale-meccanica/schede/en/09-machine-elements/holes-for-screws.md) · [nuts and washers](skills/manuale-meccanica/schede/en/09-machine-elements/nuts-washers.md) · [property classes](skills/manuale-meccanica/schede/en/09-machine-elements/property-classes.md) · [tightening](skills/manuale-meccanica/schede/en/09-machine-elements/bolt-tightening.md) · [heat-set inserts](skills/manuale-meccanica/schede/en/09-machine-elements/heat-set-inserts.md) · [pipe threads](skills/manuale-meccanica/schede/en/09-machine-elements/pipe-threads.md) |
-| Machine elements | [bearings](skills/manuale-meccanica/schede/en/09-machine-elements/bearings.md) · [shafts](skills/manuale-meccanica/schede/en/09-machine-elements/shafts.md) · [keys](skills/manuale-meccanica/schede/en/09-machine-elements/parallel-keys.md) · [circlips](skills/manuale-meccanica/schede/en/09-machine-elements/circlips.md) · [pins](skills/manuale-meccanica/schede/en/09-machine-elements/pins.md) · [gears](skills/manuale-meccanica/schede/en/09-machine-elements/gears.md) · [timing belts](skills/manuale-meccanica/schede/en/09-machine-elements/timing-belts.md) · [springs](skills/manuale-meccanica/schede/en/09-machine-elements/compression-springs.md) · [lead screws](skills/manuale-meccanica/schede/en/09-machine-elements/lead-screws.md) · [O-rings](skills/manuale-meccanica/schede/en/09-machine-elements/o-rings.md) · [press fits](skills/manuale-meccanica/schede/en/09-machine-elements/press-fits.md) |
-| Materials | [steels](skills/manuale-meccanica/schede/en/06-materials/steels.md) · [aluminium](skills/manuale-meccanica/schede/en/06-materials/aluminium.md) · [cast iron and brass](skills/manuale-meccanica/schede/en/06-materials/other-metals.md) · [plastics and 3D printing](skills/manuale-meccanica/schede/en/06-materials/polymers-3d-printing.md) · [hardness](skills/manuale-meccanica/schede/en/06-materials/hardness.md) · [physical properties](skills/manuale-meccanica/schede/en/06-materials/physical-properties.md) |
-| Structures | [beams](skills/manuale-meccanica/schede/en/08-mechanics/beams.md) · [sections](skills/manuale-meccanica/schede/en/08-mechanics/section-properties.md) · [buckling](skills/manuale-meccanica/schede/en/08-mechanics/buckling.md) · [strength](skills/manuale-meccanica/schede/en/08-mechanics/strength.md) · [IPE, HEA, HEB](skills/manuale-meccanica/schede/en/09-machine-elements/steel-sections.md) · [welds](skills/manuale-meccanica/schede/en/07-technology/welding.md) |
+| Drawing and design | [ISO 286 fits](skills/manuale-meccanica/schede/en/05-drawing/iso286-fits.md) · [general tolerances](skills/manuale-meccanica/schede/en/05-drawing/general-tolerances.md) · [geometrical tolerances](skills/manuale-meccanica/schede/en/05-drawing/geometrical-tolerances.md) · [tolerance stack-up](skills/manuale-meccanica/schede/en/05-drawing/tolerance-stack.md) · [roughness](skills/manuale-meccanica/schede/en/05-drawing/surface-roughness.md) · [dimensioning](skills/manuale-meccanica/schede/en/05-drawing/dimensioning.md) · [views and sections](skills/manuale-meccanica/schede/en/05-drawing/views-sections.md) · [sheets, scales, lines](skills/manuale-meccanica/schede/en/05-drawing/technical-drawing.md) · [undercuts, centre holes, tapers, T-slots](skills/manuale-meccanica/schede/en/05-drawing/machined-details.md) · [design methods](skills/manuale-meccanica/schede/en/05-drawing/design-methods.md) · [axonometry and flat patterns](skills/manuale-meccanica/schede/en/05-drawing/axonometry-developments.md) · [CAD files and FEA](skills/manuale-meccanica/schede/en/05-drawing/cad-fea.md) |
+| Materials | [steels](skills/manuale-meccanica/schede/en/06-materials/steels.md) · [tool, spring and bearing steels](skills/manuale-meccanica/schede/en/06-materials/special-steels.md) · [aluminium](skills/manuale-meccanica/schede/en/06-materials/aluminium.md) · [cast iron, bronze, titanium, zinc](skills/manuale-meccanica/schede/en/06-materials/other-metals.md) · [plastics](skills/manuale-meccanica/schede/en/06-materials/polymers-3d-printing.md) · [sintered metals and composites](skills/manuale-meccanica/schede/en/06-materials/sintered-composites.md) · [iron-carbon diagram](skills/manuale-meccanica/schede/en/06-materials/iron-carbon.md) · [heat treatment](skills/manuale-meccanica/schede/en/06-materials/heat-treatment.md) · [coatings](skills/manuale-meccanica/schede/en/06-materials/surface-treatments.md) · [corrosion and wear](skills/manuale-meccanica/schede/en/06-materials/corrosion-wear.md) · [hardness](skills/manuale-meccanica/schede/en/06-materials/hardness.md) · [mechanical testing](skills/manuale-meccanica/schede/en/06-materials/mechanical-testing.md) · [metrology](skills/manuale-meccanica/schede/en/06-materials/metrology.md) · [physical properties](skills/manuale-meccanica/schede/en/06-materials/physical-properties.md) · [rubber, wood, glass](skills/manuale-meccanica/schede/en/06-materials/rubber-wood-glass.md) |
+| Manufacturing | [cutting speeds and power](skills/manuale-meccanica/schede/en/07-technology/cutting-parameters.md) · [cutting tools](skills/manuale-meccanica/schede/en/07-technology/cutting-tools.md) · [drilling and tapping](skills/manuale-meccanica/schede/en/07-technology/drilling-threading.md) · [grinding and finishing](skills/manuale-meccanica/schede/en/07-technology/grinding-finishing.md) · [laser, EDM, waterjet](skills/manuale-meccanica/schede/en/07-technology/non-conventional-machining.md) · [CNC programming](skills/manuale-meccanica/schede/en/07-technology/cnc-programming.md) · [machine tools](skills/manuale-meccanica/schede/en/07-technology/machine-tools.md) · [sheet metal](skills/manuale-meccanica/schede/en/07-technology/sheet-metal.md) · [forging, rolling, extrusion](skills/manuale-meccanica/schede/en/07-technology/metal-forming.md) · [casting](skills/manuale-meccanica/schede/en/07-technology/casting.md) · [injection moulding](skills/manuale-meccanica/schede/en/07-technology/injection-moulding.md) · [3D printing](skills/manuale-meccanica/schede/en/07-technology/additive-manufacturing.md) · [welding](skills/manuale-meccanica/schede/en/07-technology/welding.md) · [which process to choose](skills/manuale-meccanica/schede/en/07-technology/choosing-a-process.md) |
+| Mechanics | [statics](skills/manuale-meccanica/schede/en/08-mechanics/statics.md) · [kinematics](skills/manuale-meccanica/schede/en/08-mechanics/kinematics.md) · [dynamics and motor sizing](skills/manuale-meccanica/schede/en/08-mechanics/dynamics.md) · [friction and efficiency](skills/manuale-meccanica/schede/en/08-mechanics/friction-efficiency.md) · [strength](skills/manuale-meccanica/schede/en/08-mechanics/strength.md) · [sections](skills/manuale-meccanica/schede/en/08-mechanics/section-properties.md) · [beams](skills/manuale-meccanica/schede/en/08-mechanics/beams.md) · [trusses](skills/manuale-meccanica/schede/en/08-mechanics/trusses.md) · [buckling](skills/manuale-meccanica/schede/en/08-mechanics/buckling.md) · [fatigue and notches](skills/manuale-meccanica/schede/en/08-mechanics/fatigue-notches.md) · [Hertz contact](skills/manuale-meccanica/schede/en/08-mechanics/hertz-contact.md) · [plates and shells](skills/manuale-meccanica/schede/en/08-mechanics/plates-shells.md) · [vibration and balancing](skills/manuale-meccanica/schede/en/08-mechanics/vibration-balancing.md) |
+| Fasteners | [metric threads](skills/manuale-meccanica/schede/en/09-machine-elements/metric-threads.md) · [pipe threads](skills/manuale-meccanica/schede/en/09-machine-elements/pipe-threads.md) · [screws](skills/manuale-meccanica/schede/en/09-machine-elements/screw-dimensions.md) · [holes for screws](skills/manuale-meccanica/schede/en/09-machine-elements/holes-for-screws.md) · [nuts and washers](skills/manuale-meccanica/schede/en/09-machine-elements/nuts-washers.md) · [property classes](skills/manuale-meccanica/schede/en/09-machine-elements/property-classes.md) · [tightening](skills/manuale-meccanica/schede/en/09-machine-elements/bolt-tightening.md) · [heat-set inserts](skills/manuale-meccanica/schede/en/09-machine-elements/heat-set-inserts.md) · [rivets and adhesives](skills/manuale-meccanica/schede/en/09-machine-elements/pins-rivets-adhesives.md) · [pins](skills/manuale-meccanica/schede/en/09-machine-elements/pins.md) |
+| Shafts, bearings, seals | [shafts](skills/manuale-meccanica/schede/en/09-machine-elements/shafts.md) · [keys](skills/manuale-meccanica/schede/en/09-machine-elements/parallel-keys.md) · [splines](skills/manuale-meccanica/schede/en/09-machine-elements/splines.md) · [press fits](skills/manuale-meccanica/schede/en/09-machine-elements/press-fits.md) · [circlips](skills/manuale-meccanica/schede/en/09-machine-elements/circlips.md) · [ball bearings](skills/manuale-meccanica/schede/en/09-machine-elements/bearings.md) · [roller and thrust bearings](skills/manuale-meccanica/schede/en/09-machine-elements/roller-thrust-bearings.md) · [bushings](skills/manuale-meccanica/schede/en/09-machine-elements/plain-bearings.md) · [linear guides and ball screws](skills/manuale-meccanica/schede/en/09-machine-elements/linear-motion.md) · [couplings](skills/manuale-meccanica/schede/en/09-machine-elements/couplings.md) · [brakes and clutches](skills/manuale-meccanica/schede/en/09-machine-elements/brakes-clutches.md) · [oil seals](skills/manuale-meccanica/schede/en/09-machine-elements/shaft-seals.md) · [O-rings](skills/manuale-meccanica/schede/en/09-machine-elements/o-rings.md) · [lock nuts](skills/manuale-meccanica/schede/en/09-machine-elements/lock-nuts.md) |
+| Drives | [gears](skills/manuale-meccanica/schede/en/09-machine-elements/gears.md) · [gear strength](skills/manuale-meccanica/schede/en/09-machine-elements/gear-strength.md) · [helical, bevel, worm, harmonic](skills/manuale-meccanica/schede/en/09-machine-elements/helical-bevel-worm-gears.md) · [timing belts](skills/manuale-meccanica/schede/en/09-machine-elements/timing-belts.md) · [V-belts](skills/manuale-meccanica/schede/en/09-machine-elements/v-belts.md) · [chains](skills/manuale-meccanica/schede/en/09-machine-elements/roller-chains.md) · [lead screws](skills/manuale-meccanica/schede/en/09-machine-elements/lead-screws.md) · [cams and ratchets](skills/manuale-meccanica/schede/en/09-machine-elements/cams-ratchets.md) · [crank and flywheel](skills/manuale-meccanica/schede/en/09-machine-elements/crank-flywheel.md) · [which drive to choose](skills/manuale-meccanica/schede/en/09-machine-elements/choosing-a-drive.md) |
+| Springs, vessels, structures | [compression springs](skills/manuale-meccanica/schede/en/09-machine-elements/compression-springs.md) · [other springs](skills/manuale-meccanica/schede/en/09-machine-elements/other-springs.md) · [pipes and vessels](skills/manuale-meccanica/schede/en/09-machine-elements/pipes-vessels.md) · [lifting](skills/manuale-meccanica/schede/en/09-machine-elements/lifting.md) · [IPE, HEA, HEB](skills/manuale-meccanica/schede/en/09-machine-elements/steel-sections.md) · [channels and angles](skills/manuale-meccanica/schede/en/09-machine-elements/channels-angles.md) |
 | Robots and safety | [robot flanges and NEMA motors](skills/manuale-meccanica/schede/en/15-robotics/robot-interfaces.md) · [machine safety](skills/manuale-meccanica/schede/en/02-safety/machines-and-robots.md) |
 | Standards | [what changed since 2016](skills/manuale-meccanica/schede/en/00-standards/changes-since-2016.md) · [UNI–DIN–ISO equivalents](skills/manuale-meccanica/schede/en/00-standards/uni-din-iso-equivalents.md) · [how to cite a standard](skills/manuale-meccanica/schede/en/00-standards/using-standards.md) |
 
-Plus 14 calculators (`python manuale.py calc` lists them) and the tables as plain CSV in [`dati/`](skills/manuale-meccanica/dati). Everything is listed in the [index](skills/manuale-meccanica/INDEX.md), together with what is missing.
+Plus 46 calculators (`python manuale.py calc` lists them) and 66 tables as plain CSV in [`dati/`](skills/manuale-meccanica/dati). Everything is listed in the [index](skills/manuale-meccanica/INDEX.md), together with what is missing.
 
-**What it is not**: a replacement for a complete printed handbook. It covers part of drawing, materials, structures, machine elements and robot interfaces. Thermodynamics, fluid machinery, electrical engineering, control, chemistry and mathematics are not here, nor are the explanations of a textbook.
+**What it is not**: a textbook, nor the whole of a printed handbook. It covers drawing and design, materials, manufacturing, mechanics and machine elements with short sheets: the values, formulas, limits and choices you need while designing, not the theory behind them. Mathematics, thermodynamics, fluid machinery, hydraulics and pneumatics, electrical engineering, control and production management are not here.
 
 ## Can you trust the numbers?
 
@@ -134,7 +152,8 @@ Every sheet and table carries a check level: **A** two independent sources agree
 
 Checked by the tests at every change:
 
-- beam formulas against a finite element model, section properties against numerical integration, a press fit against a published example;
+- beams and their natural frequencies against finite element models, trusses against the equilibrium of every node, plates against series solutions, sections and inertias against numerical integration, a press fit against a published example;
+- notch factors against a second published source, disc springs against the forces printed in their standard, tolerance stacks against every combination of limits;
 - hole-basis and shaft-basis fits against each other, stress areas and thread diameters against their formulas;
 - every ready-to-draw size against the same tables in both languages, and against the geometry it must satisfy, such as the squeeze of an O-ring;
 - the checker on about 1,700 sentences per language generated from the tables, some right and some deliberately wrong, plus neutral text that must raise no alarm;

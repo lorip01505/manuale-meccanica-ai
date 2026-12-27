@@ -1,0 +1,7 @@
+guarnizione,mu_secco,mu_olio,p_max_MPa,T_max_C
+organica stampata,0.33-0.6,0.06-0.12,0.7-1,260-400
+metallo sinterizzato,0.29-0.33,0.06-0.08,2.1-3.4,300-550
+cermet,0.32,,1,400-800
+carta in olio,,0.09-0.15,2.8,150
+ghisa su acciaio,0.15-0.2,0.05,0.8-1.7,300
+acciaio su acciaio temprati,0.15-0.2,0.05-0.06,0.7-2.1,300

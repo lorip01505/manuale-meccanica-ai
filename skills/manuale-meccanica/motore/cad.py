@@ -9,40 +9,15 @@ import json
 import math
 import re
 
-from .base import ErroreManuale, leggi_dati, normalizza, numero, riga_intervallo, riga_uguale, t
+from .base import ErroreManuale, leggi_dati, numero, riga_intervallo, riga_uguale, t
+from .cad_lavorazioni import cava_t, cono_morse, foro_centro, ghiera, gola_scarico, zigrinatura
+from .cad_organi import (
+    boccola, boccola_lineare, foro_golfare, guida_lineare, paraolio, pignone, puleggia_v, scanalato, sede_molla_tazza,
+)
 from .organi import DIAMETRI_ISO8734, trova_cinghia, trova_cuscinetto
-from .tolleranze import accoppiamento, scostamenti
+from .quote import Quote, segno, variabile
+from .tolleranze import accoppiamento
 from .viti import tolleranza_nocciolo_6h, trova_filetto
-
-
-class Quote:
-    """Raccolta ordinata di quote per un solo elemento."""
-
-    def __init__(self, titolo, norme, scheda, livello):
-        self.titolo, self.norme, self.scheda, self.livello = titolo, norme, scheda, livello
-        self.righe, self.note = [], []
-
-    def quota(self, nome_it, nome_en, valore, classe="", limiti=None, ammesso=None):
-        """classe: 'H7' calcola i limiti ISO 286; limiti: scostamenti (superiore, inferiore); ammesso: (minimo, massimo)."""
-        valore = round(valore, 4)
-        if classe:
-            superiore, inferiore = scostamenti(valore, classe)
-            limiti = (superiore / 1000, inferiore / 1000)
-        self.righe.append({"nome": t(nome_it, nome_en), "chiave": variabile(nome_en), "mm": valore, "classe": classe, "limiti": limiti, "ammesso": ammesso})
-
-    def nota(self, italiano, inglese):
-        self.note.append(t(italiano, inglese))
-
-
-def variabile(nome):
-    """'spallamento sede foro max' → 'spallamento_sede_foro_max', senza accenti."""
-    return re.sub(r"\W+", "_", normalizza(nome))
-
-
-def segno(valore):
-    if abs(valore) < 5e-7:
-        return "0"
-    return f"{valore:+.3f}" if abs(valore * 1000 - round(valore * 1000)) < 1e-6 else f"{valore:+.4f}"
 
 
 # --------------------------------------------------------------------------
@@ -50,6 +25,7 @@ def segno(valore):
 # --------------------------------------------------------------------------
 
 CLASSI_ALBERO = ((10, "js5"), (17, "j5"), (100, "k5"))  # anello interno rotante, carico normale (scheda cuscinetti)
+CLASSI_ALBERO_RULLI = ((40, "k5"), (100, "m5"), (140, "m6"))
 
 
 def sede_cuscinetto(argomenti):
@@ -63,9 +39,19 @@ def sede_cuscinetto(argomenti):
                   "ISO 15, ISO 286-2, DIN 471, DIN 472", t("cuscinetti", "bearings"), "A")
     quote.quota("sede diametro", "housing diameter", esterno, "H7")
     quote.quota("cuscinetto larghezza", "bearing width", larghezza)
-    classe = next((voce for limite, voce in CLASSI_ALBERO if d <= limite), None)
+    tipo = riga.get("tipo", "")
+    if tipo.startswith("assiale"):
+        return sede_assiale(quote, tipo, d)
+    if "HK" in tipo:
+        return sede_astuccio(quote, d)
+    classi = CLASSI_ALBERO_RULLI if "rull" in tipo else CLASSI_ALBERO
+    classe = next((voce for limite, voce in classi if d <= limite), None)
     if classe:
         quote.quota("albero diametro", "shaft diameter", d, classe)
+    if tipo in ("rulli conici", "rulli cilindrici") or tipo.startswith("rullini"):
+        quote.nota("spallamenti: prendi da e Da dal catalogo, per i rulli dipendono dalla geometria interna",
+                   "shoulders: take da and Da from the catalogue, for rollers they depend on the internal geometry")
+        return quote
     smusso = numero(riga.get("rs_min_mm") or "")
     appoggio = riga_uguale("spallamenti-cuscinetti.csv", "rs_min_mm", f"{smusso:g}") if smusso else None
     if appoggio:
@@ -90,6 +76,26 @@ def sede_cuscinetto(argomenti):
                "order along the axis: shoulder, bearing, groove, edge; the whole groove is beyond the bearing, never under it")
     quote.nota("classi per anello interno rotante e carico normale; se ruota l'anello esterno usa sede N7 e albero g6",
                "classes for a rotating inner ring and normal load; if the outer ring rotates use housing N7 and shaft g6")
+    return quote
+
+
+def sede_assiale(quote, tipo, d):
+    """Cuscinetto assiale: ralla dell'albero e ralla della sede."""
+    quote.righe = [riga for riga in quote.righe if riga["chiave"] != "housing_diameter"]
+    quote.quota("albero diametro", "shaft diameter", d, "h8" if "rullini" in tipo else "j6")
+    quote.nota("centra una sola ralla: quella dell'albero sul diametro d, quella della sede con gioco di almeno 0,5 mm; porta solo carico assiale",
+               "centre one washer only: the shaft washer on diameter d, the housing washer with at least 0.5 mm clearance; it carries axial load only")
+    return quote
+
+
+def sede_astuccio(quote, d):
+    """Astuccio a rullini HK: i rullini girano sull'albero."""
+    quote.righe = [riga for riga in quote.righe if riga["chiave"] != "housing_diameter"]
+    esterno = numero(quote.titolo.split("×")[1])
+    quote.quota("sede diametro", "housing diameter", esterno, "N7")
+    quote.quota("albero diametro", "shaft diameter", d, "h6")
+    quote.nota("i rullini girano sull'albero: temprato almeno 58 HRC, Ra 0,2 µm; se non puoi, aggiungi l'anello interno IR",
+               "the needles run on the shaft: hardened to 58 HRC at least, Ra 0.2 µm; otherwise add an IR inner ring")
     return quote
 
 
@@ -430,11 +436,26 @@ ELEMENTI = {
     "ruota-dentata": ("gear", ruota_dentata, "diametri di una ruota a denti dritti", "diameters of a spur gear", "m=2 z=20", "m=2 z=20"),
     "filetto-gas": ("pipe-thread", filetto_gas, "preforo e filetto per un raccordo", "tap drill and thread for a fitting", "G1/4", "G1/4"),
     "accoppiamento": ("fit", coppia_iso286, "limiti di foro e albero", "limits of hole and shaft", "20 H7/g6", "20 H7/g6"),
+    "pignone": ("sprocket", pignone, "pignone per catena a rulli ISO 606", "sprocket for an ISO 606 roller chain", "08B 17", "08B 17"),
+    "puleggia-v": ("v-pulley", puleggia_v, "gole di una puleggia per cinghie trapezoidali", "grooves of a V-belt pulley", "SPA 100 2", "SPA 100 2"),
+    "paraolio": ("oil-seal", paraolio, "sede e albero per un paraolio", "housing and shaft for a rotary seal", "25x40x7", "25x40x7"),
+    "scanalato": ("spline", scanalato, "albero e mozzo scanalati ISO 14", "ISO 14 splined shaft and hub", "6x23x26", "6x23x26"),
+    "boccola": ("bushing", boccola, "sede e albero per una boccola ISO 3547", "housing and shaft for an ISO 3547 bushing", "20", "20"),
+    "boccola-lineare": ("linear-bearing", boccola_lineare, "sede di una boccola a sfere LM…UU", "housing for an LM…UU ball bushing", "LM8UU", "LM8UU"),
+    "guida-lineare": ("linear-rail", guida_lineare, "fori e quote di rotaia e pattino", "holes and sizes of rail and block", "MGN12H", "MGN12H"),
+    "sede-molla-tazza": ("disc-spring-seat", sede_molla_tazza, "guida per molle a tazza", "guide for disc springs", "50x25.4", "50x25.4"),
+    "golfare": ("eyebolt", foro_golfare, "foro filettato e faccia per un golfare DIN 580", "tapped hole and face for a DIN 580 eyebolt", "M10", "M10"),
+    "gola-scarico": ("undercut", gola_scarico, "gola DIN 509 allo spallamento; anche 40 fatica o 40 E", "DIN 509 undercut at a shoulder; also 40 fatigue or 40 E", "40", "40"),
+    "foro-centro": ("centre-hole", foro_centro, "foro da centro filettato M8 o per albero 25, oppure A2.5", "centre hole: threaded M8 or for a 25 shaft, or A2.5", "M8", "M8"),
+    "zigrinatura": ("knurl", zigrinatura, "diametro da tornire prima di zigrinare", "blank diameter before knurling", "30 RGE 1", "30 RGE 1"),
+    "ghiera": ("lock-nut", ghiera, "filetto e cava dell'albero per una ghiera KM", "shaft thread and keyway for a KM lock nut", "KM4", "KM4"),
+    "cava-t": ("t-slot", cava_t, "cava a T ISO 299 per una vite", "ISO 299 T-slot for a bolt", "M8", "M8"),
+    "cono-morse": ("morse-taper", cono_morse, "diametri e angolo di un cono Morse", "diameters and angle of a Morse taper", "3", "3"),
 }
 
 
 # Quante parole dopo il nome, quando non sono due: quelle in più sono un errore, non vanno ignorate in silenzio.
-VALORI_MASSIMI = {"bearing-seat": 1, "pin-hole": 1, "robot-flange": 1, "pulley": 3, "fit": 4}
+VALORI_MASSIMI = {"bearing-seat": 1, "pin-hole": 1, "robot-flange": 1, "pulley": 3, "fit": 4, "v-pulley": 3, "oil-seal": 1, "spline": 1, "linear-bearing": 1, "linear-rail": 1, "eyebolt": 1, "undercut": 3, "knurl": 3, "t-slot": 1, "morse-taper": 1, "lock-nut": 1}
 
 
 # --------------------------------------------------------------------------
@@ -550,6 +571,13 @@ ALTRI_NOMI = {
     "insert": ("heat-set-insert", "heat-insert"), "inserto": ("inserto-a-caldo", "sede-inserto"), "motor-mount": ("motor", "nema"), "attacco-motore": ("motore",),
     "robot-flange": ("flange", "tool-flange"), "flangia-robot": ("flangia",), "gear": ("spur-gear",), "ruota-dentata": ("ingranaggio", "ruota"),
     "pulley": ("belt-pulley", "timing-pulley"), "fit": ("tolerance",), "accoppiamento": ("tolleranza",), "pipe-thread": ("bsp",),
+    "sprocket": ("chain", "chain-wheel"), "pignone": ("catena", "corona"), "v-pulley": ("v-belt", "sheave"), "puleggia-v": ("puleggia-trapezoidale",),
+    "oil-seal": ("shaft-seal", "lip-seal", "rotary-seal"), "paraolio": ("sede-paraolio", "anello-di-tenuta"), "spline": ("splined-shaft",), "scanalato": ("albero-scanalato",),
+    "bushing": ("plain-bearing", "bush", "sleeve"), "boccola": ("bronzina", "boccola-radente"), "linear-bearing": ("lm-bearing", "ball-bushing"), "boccola-lineare": ("cuscinetto-lineare",),
+    "linear-rail": ("linear-guide", "rail"), "guida-lineare": ("rotaia", "pattino"), "disc-spring-seat": ("disc-spring", "belleville"), "sede-molla-tazza": ("molla-tazza",),
+    "eyebolt": ("lifting-eye",), "golfare": ("golfari",), "undercut": ("relief-groove", "grinding-relief"), "gola-scarico": ("scarico", "gola-di-scarico"),
+    "centre-hole": ("center-hole", "centre-drill"), "foro-centro": ("foro-da-centro", "centrino"), "knurl": ("knurling",), "zigrinatura": ("godronatura",),
+    "t-slot": ("tslot",), "cava-t": ("cava-a-t",), "morse-taper": ("morse",), "cono-morse": ("cono",), "lock-nut": ("locknut", "bearing-nut"), "ghiera": ("ghiere",),
 }
 NOMI = {altro: nome for nome, altri in ALTRI_NOMI.items() for altro in altri}
 

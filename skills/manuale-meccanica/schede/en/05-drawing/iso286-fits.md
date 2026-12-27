@@ -4,7 +4,7 @@ it: tolleranze-iso286
 title: ISO 286 size tolerances and fits
 section: 05 Drawing and design
 standards: [ISO 286-1, ISO 286-2]
-keywords: [tolerance, fit, fits and tolerances, hole basis, shaft basis, H7, g6, h6, k6, p6, clearance, interference, transition fit, IT grade, deviation, shaft k6, hole H7, how much clearance]
+keywords: [tolerance, fit, fits and tolerances, hole basis, shaft basis, H7, g6, h6, k6, p6, clearance, interference, transition fit, IT grade, deviation, shaft k6, hole H7, how much clearance, H7/g6, H7/h6, which fit to choose]
 data: [iso286-gradi-it.csv, iso286-scostamenti-alberi.csv, iso286-j.csv]
 check: A
 sources: [F15, F17, F18, F35]

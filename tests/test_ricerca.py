@@ -19,9 +19,10 @@ class Ricerca(unittest.TestCase):
         prime = tre = 0
         for domanda in domande:
             trovate = [scheda["id"] for _, scheda, _ in cerca_schede(domanda["domanda"], 3)]
-            prime += trovate[:1] == [domanda["scheda"]]
-            tre += domanda["scheda"] in trovate
-        self.assertGreaterEqual(prime / len(domande), 0.85, f"{prime} su {len(domande)} al primo posto")
+            giuste = [domanda["scheda"]] if isinstance(domanda["scheda"], str) else domanda["scheda"]  # a volte rispondono due schede
+            prime += trovate[0] in giuste
+            tre += any(giusta in trovate for giusta in giuste)
+        self.assertGreaterEqual(prime / len(domande), 0.93, f"{prime} su {len(domande)} al primo posto")
         self.assertGreaterEqual(tre / len(domande), 0.98, f"{tre} su {len(domande)} nei primi tre")
 
     def test_fuori_tema_dichiarato(self):
@@ -41,10 +42,14 @@ class Ricerca(unittest.TestCase):
             "sede per cuscinetto 6204": "cad sede-cuscinetto 6204", "6204 housing tolerance": "cad sede-cuscinetto 6204", "foro cieco M6 profondità": "cad foro-filettato M6",
             "cinghia GT2": "cinghia GT2", "puleggia GT2 da 20 denti": "cinghia GT2 20", "GT2 pulley 20 teeth": "cinghia GT2 20", "20T HTD5M pulley": "cinghia HTD5M 20", "inserto M3 plastica": "inserto M3", "fori motore NEMA 17": "motore 17",
             "spina elastica Ø6 taglio": "spina 6", "flangia ISO 9409-1-50-4-M6": "flangia 50-4-M6", "snervamento S355": "materiale S355",
+            "pignone 08B 17 denti": "catena 08B 17", "cinghia SPB 1250": "cinghia SPB", "paraolio albero 25": "paraolio 25", "sede cuscinetto NU 205": "cad sede-cuscinetto NU205", "cuscinetto 30205": "cuscinetto 30205",
+            "angolare L 50x5": "profilo L50x5", "guida MGN12H": "cad guida-lineare MGN12H", "tubo DN50": "tabella tubi DN50", "flangia DN 80": "tabella flange-tubi DN80", "golfare M10": "cad golfare M10",
+            "gola di scarico albero 40": "cad gola-scarico 40", "foro da centro M8": "cad foro-centro M8", "cava a T M8": "cad cava-t M8", "cono morse 3": "cad cono-morse 3", "rivetto 4,8": "tabella rivetti 4.8",
         }
         for domanda, atteso in attesi.items():
             self.assertEqual(suggerisci_comando(domanda), atteso)
-        self.assertIsNone(suggerisci_comando("come si calcola una mensola"))
+        for domanda in ("come si calcola una mensola", "interruttore 16A", "a 5 cm 3 fori"):
+            self.assertIsNone(suggerisci_comando(domanda), domanda)
 
     def test_risposta_nella_lingua_del_comando(self):
         _, italiano = comando("cerca", "coppia di serraggio M8 10.9")

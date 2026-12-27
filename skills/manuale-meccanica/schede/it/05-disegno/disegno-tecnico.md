@@ -54,3 +54,5 @@ Rapporto tra linea grossa e fine 2:1; coppie usuali 0,5/0,25 e 0,7/0,35 mm.
 | numeri di posizione | ISO 6433 |
 | rugosità | [scheda rugosità](rugosita.md) |
 | tolleranze | [ISO 286](tolleranze-iso286.md), [generali](tolleranze-generali.md), [geometriche](tolleranze-geometriche.md) |
+
+Quote: [quotatura](quotatura.md). Sezioni e convenzioni: [viste e sezioni](viste-sezioni.md). Viste 3D: [assonometrie](assonometrie-sviluppi.md).

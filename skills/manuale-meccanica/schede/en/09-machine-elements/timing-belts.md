@@ -67,3 +67,5 @@ Example: GT2, z 20 and 60, wanted centre distance 150 mm. It takes 190.5 teeth: 
 - Provide an adjustment of the centre distance or a tensioner: lengths go in steps of one tooth.
 - Tensioner: smooth on the outside, toothed or smooth on the inside, always on the slack side.
 - The permitted force per mm of width depends on the belt: take it from the catalogue.
+
+Comparison with the other drives: [choosing a drive](choosing-a-drive.md).

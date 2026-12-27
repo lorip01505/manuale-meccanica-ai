@@ -72,3 +72,5 @@ Accoppiamento consigliato H8/f7. Oltre 5 MPa (d1 sopra 50 mm) o 10 MPa (d1 sotto
 ## Sigle AS568
 
 La prima cifra dice la corda: 0xx = 1,78 (da 004), 1xx = 2,62, 2xx = 3,53, 3xx = 5,33, 4xx = 6,99 mm. `python manuale.py oring 214` dà misura e cava; le 349 sigle sono in `dati/o-ring-as568.csv`.
+
+Quale gomma: [gomme](../06-materiali/gomme-legno-vetro.md).

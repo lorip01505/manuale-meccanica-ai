@@ -4,7 +4,7 @@ it: serraggio-viti
 title: Bolt tightening: torque and preload
 section: 09 Machine elements
 standards: [VDI 2230, ISO 898-1, ISO 16047]
-keywords: [tightening torque, torque, preload, bolt torque, torque wrench, friction coefficient, loosening, threadlocker, spring washer, torque for M8, tighten a screw]
+keywords: [tightening torque, torque, preload, bolt torque, torque wrench, friction coefficient, loosening, threadlocker, spring washer, torque for M8, tighten a screw, comes loose with vibration, lock washer]
 data: [coppie-serraggio.csv]
 check: A
 sources: [F11, F15, F45]

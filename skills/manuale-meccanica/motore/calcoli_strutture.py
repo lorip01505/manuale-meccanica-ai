@@ -6,6 +6,7 @@ Unità in ingresso: N, mm, MPa. Ogni calcolo riceve i parametri già letti e res
 import math
 
 from .base import ErroreManuale, cifre, leggi_dati, normalizza, numero, riga_uguale, t
+from .organi import trova_u_l
 
 
 def torsione_rettangolo(lato_a, lato_b):
@@ -24,6 +25,13 @@ def proprieta_sezione(testo):
     """Proprietà in mm da 'tondo:20', 'tubo:30x2', 'rettangolo:20x40', 'scatolare:40x20x2', 'IPE200'."""
     pulito = normalizza(testo).replace(" ", "").replace(",", ".").replace("×", "x")
     profilo = riga_uguale("profilati-ipe-hea-heb.csv", "sigla", pulito)
+    canale = None if profilo else trova_u_l(pulito)
+    if canale:
+        return {
+            "nome": canale["sigla"], "h": numero(canale["h_mm"]), "A": numero(canale["A_cm2"]) * 100,
+            "Iy": numero(canale["Iy_cm4"]) * 1e4, "Wy": numero(canale["Wy_cm3"]) * 1e3,
+            "Iz": numero(canale["A_cm2"]) * numero(canale["i_min_cm"]) ** 2 * 1e4, "Wz": numero(canale["Wz_cm3"]) * 1e3, "It": None, "Wt": None,
+        }
     if profilo:
         return {
             "nome": profilo["sigla"], "h": numero(profilo["h_mm"]), "A": numero(profilo["A_cm2"]) * 100,
@@ -202,6 +210,13 @@ VINCOLI = {
 }
 
 
+def tensione_critica(snellezza, modulo_e, snervamento):
+    """(σ critica in MPa, metodo): Eulero per aste snelle, Johnson per quelle tozze."""
+    if snellezza > math.sqrt(2 * math.pi ** 2 * modulo_e / snervamento):
+        return math.pi ** 2 * modulo_e / snellezza ** 2, t("Eulero", "Euler")
+    return snervamento - (snervamento * snellezza / (2 * math.pi)) ** 2 / modulo_e, "Johnson"
+
+
 def calcola_colonna(p):
     sezione = proprieta_sezione(p["sezione"])
     modulo_e = modulo_elastico(p)
@@ -217,10 +232,7 @@ def calcola_colonna(p):
     raggio = math.sqrt(inerzia / sezione["A"])
     snellezza = beta * p["L"] / raggio
     limite = math.sqrt(2 * math.pi ** 2 * modulo_e / snervamento)
-    if snellezza > limite:
-        critica, metodo = math.pi ** 2 * modulo_e / snellezza ** 2, t("Eulero", "Euler")
-    else:
-        critica, metodo = snervamento - (snervamento * snellezza / (2 * math.pi)) ** 2 / modulo_e, "Johnson"
+    critica, metodo = tensione_critica(snellezza, modulo_e, snervamento)
     carico = critica * sezione["A"]
     righe = [
         t(f"{sezione['nome']}: β {beta:g}, snellezza {cifre(snellezza)} (limite {cifre(limite, 3)}) → {metodo}", f"{sezione['nome']}: β {beta:g}, slenderness {cifre(snellezza)} (limit {cifre(limite, 3)}) → {metodo}"),

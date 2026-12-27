@@ -20,7 +20,7 @@ COPPIE_NOTE = (
 )
 PAROLE_ITALIANE = re.compile(r"[a-zàèéìòù]{4,}")
 NOMI_PROPRI = ("fine", "M3 Voron", "PLA Basic", "PETG Basic")  # uguali nelle due lingue
-COLONNE_DI_SERVIZIO = ("fonti", "sinonimi", "materiale_en", "contenuto", "contenuto_en", "file", "norma", "verifica")
+COLONNE_DI_SERVIZIO = ("nome", "nome_en", "fonti", "sinonimi", "materiale_en", "contenuto", "contenuto_en", "file", "norma", "verifica")
 
 
 def numeri_del_testo(testo):
@@ -131,7 +131,7 @@ def prova_schede():
         nome = f"{scheda['lingua']}/{scheda['id']}"
         for dato in scheda["dati"]:
             controlla((DATI / dato).exists(), f"{nome}: manca dati/{dato}")
-        for fonte in re.findall(r"\bF\d{2}\b", testo):
+        for fonte in re.findall(r"\bF\d{2,3}\b", testo.partition("\n---\n")[0]):
             controlla(fonte in fonti, f"{nome}: fonte {fonte} non elencata in FONTI.md")
         for collegamento in re.findall(r"\]\(([^)#]+\.md)\)", testo):
             controlla(((RADICE / scheda["file"]).parent / collegamento).resolve().exists(), f"{nome}: collegamento rotto {collegamento}")

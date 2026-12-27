@@ -1,20 +1,5 @@
 it,en,modello
-cinghie trapezoidali e poly-V,V-belts and poly-V belts,cingh\w+ trapezoidal|cingh\w+ poly|\bv[- ]?belts?\b|vee belts?|poly-?v\b
-catene a rulli,roller chains,caten\w+ (?:a rulli|di trasmissione)|trasmission\w+ a catena|per catena|roller chains?|chain drives?|sprockets?
-resistenza dei denti degli ingranaggi (ISO 6336),gear tooth strength (ISO 6336),resistenza (?:del|dei|delle|degli) (?:dent\w|ingranagg|ruot)|pitting|\blewis\b|gear (?:strength|rating)|tooth (?:bending|strength)|iso 6336
-"ruote coniche, viti senza fine e riduttori armonici","bevel gears, worm gears and harmonic drives",ruot\w+ conic|ingranagg\w+ conic|coppia conica|vit[ei] senza fine(?! linear)|riduttor\w+ armonic|bevel gears?|worm (?:gears?|drives?)|harmonic (?:drive|gear)|\bcicloidal|cycloidal
-"cuscinetti a rulli, obliqui, conici e assiali","roller, angular contact, tapered and thrust bearings",cuscinett\w+ (?:a rull|obliqu|conic|assial|reggispinta)|rull\w+ conic|contatto obliquo|roller bearings?|needle bearings?|angular contact|thrust bearings?
-"tabelle di UPN, UPE e angolari",tables of channels and angles,\bup[ne]\b|\bangolar[ei]\b|profil\w+ a l\b|equal angles?|steel angles?|\bchannels? sections?
-parametri di taglio delle macchine utensili,cutting speeds and feeds,velocita di taglio|parametri di taglio|avanzament\w+ (?:per|al) dente|cutting (?:speeds?|parameters)|speeds? and feeds?|feed (?:rate|per tooth)|chip load
-piegatura e imbutitura della lamiera,sheet metal bending and drawing,piegatura|raggio di piega|pressopieg|bend (?:allowance|radius|deduction)|sheet metal bend|imbutitura|deep drawing
-"molle di trazione, di torsione, a tazza e a gas","extension, torsion, disc and gas springs",moll\w+ (?:di|a) (?:trazione|torsione|tazza|gas)|(?:extension|tension|torsion|disc|gas|belleville) springs?
-"giunti, freni e frizioni","couplings, brakes and clutches",giunt\w+ (?:elastic|rigid|cardanic|oldham)|fren\w+ (?:a disco|a tamburo)|frizion\w+ (?:a disc|centrifug)|shaft couplings?|clutch\w*|disc brakes?
-guide lineari e viti a ricircolo di sfere,linear guides and ball screws,guid\w+ linear|ricircolo|linear (?:guides?|rails?)|ball ?screws?
 cilindri idraulici e pneumatici,hydraulic and pneumatic cylinders,cilindr\w+ (?:idraulic|pneumatic|oleodinamic)|oleodinamic|(?:hydraulic|pneumatic) (?:cylinders?|pumps?|motors?|actuators?)
-"macchine a fluido, termodinamica e scambio termico","fluid machinery, thermodynamics and heat transfer",pomp\w+ (?:centrifug|volumetric)|turbin\w+|scambiator|termodinamic|rankine|perdite di carico|centrifugal pumps?|heat exchangers?|thermodynamic|pressure drop
+"macchine a fluido, motori termici, termodinamica e scambio termico","fluid machinery, heat engines, thermodynamics and heat transfer",pomp\w+ (?:centrifug|volumetric)|turbin\w+ (?:a gas|a vapore|idraulic|eolic|pelton|francis|kaplan)|scambiator|termodinamic|rankine|perdite di carico|motor\w+ (?:diesel|a combustione|a scoppio|a benzina)|centrifugal pumps?|(?:gas|steam|water|wind) turbines?|heat exchangers?|thermodynamic|pressure drop|combustion engines?|diesel engines?
 "elettrotecnica, elettronica e PLC","electrical engineering, electronics and PLC",\bplc\b|elettrotecnic|cav[oi] elettric|resistenza elettrica|electrical resistance|cable siz|trasformator|transformers?
-equilibratura e vibrazioni,balancing and vibration,equilibratur|vibrazion\w+ (?:forzat|meccanic|di macchin)|analisi modale|rotor balancing|vibration (?:limits?|severity|analysis)|modal analysis
-recipienti e tubi in pressione,pressure vessels and pressure piping,recipient\w+ (?:in|a) pressione|pressure vessels?|tub[oi] in pressione|pipe wall thickness
-"funi, golfari e accessori di sollevamento","ropes, eyebolts and lifting gear",\bfun[ei]\b|golfar|imbracatur|wire ropes?|eyebolts?|lifting (?:gear|eyes?|slings?)
-rivetti e incollaggi,rivets and adhesive joints,rivett|ribattin|incollagg|\brivets?\b|riveted|adhesive|bonded joints?
-trattamenti termici e superficiali,heat and surface treatments,tempra a induzione|cementazione|nitrurazione|zincatura|anodizzazione|cromatura|case.harden|nitriding|galvani[sz]|anodi[sz]ing|electroplat
+gestione della produzione e organizzazione industriale,production management and industrial organisation,lotto economico|gestione (?:delle scorte|del magazzino|della produzione)|bilancio aziendale|economic order quantity|inventory management|production planning

@@ -165,12 +165,13 @@ def frammenti(testo):
 
 def controlla_testo(testo):
     """Tutti gli esiti, nell'ordine del testo e senza ripetizioni."""
+    from .verifica_catalogo import REGOLE_CATALOGO
     from .verifica_organi import REGOLE_ORGANI
     from .verifica_regole import REGOLE_NORME
     visti = set()
     esiti = []
     for frammento in frammenti(testo):
-        for regola in REGOLE_NORME + REGOLE_ORGANI:
+        for regola in REGOLE_NORME + REGOLE_ORGANI + REGOLE_CATALOGO:
             for esito in regola(frammento):
                 chiave = (esito.livello, re.sub(r"\s+", " ", esito.testo).lower(), esito.messaggio)
                 if chiave not in visti:

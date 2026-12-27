@@ -6,6 +6,7 @@ delle due lingue si sommano, quindi si può cercare in una lingua e leggere nell
 
 import math
 import re
+from collections import Counter
 from functools import lru_cache
 
 from .base import ErroreManuale, leggi_csv, lingua, normalizza, t
@@ -15,7 +16,10 @@ PAROLE_VUOTE = set(
     "a ad al alla alle agli ai che chi come con cosa cui da dal dalla dei del della delle di e ed gli i il in la le lo "
     "ma mi nel nella non o per piu qual quale quali quanto quanta quanti se serve si su sul sulla tra un una uno va "
     "devo usare uso fare fatto deve essere ha ho mm "
-    "the of for and an is are do does what which how much many should need use to on at it my with be can".split()
+    "posso puo puoi faccio fa fai fanno metto mette mettere mettono viene vengono sono sia era quando dove perche mio mia miei mie questo questa questi quello quella "
+    "molto poco troppo troppa anche ancora gia solo cosi dallo nello sugli negli fino sempre mai voglio vuole vorrei prendo scelgo andare qualcosa "
+    "the of for and an is are do does what which how much many should need use to on at it my with be can "
+    "i me we you your this that these those will would could when where why who a in or as by from has have get make very too also just".split()
 )
 
 
@@ -23,28 +27,32 @@ PAROLE_VUOTE = set(
 # Parole e punteggi
 # --------------------------------------------------------------------------
 
-def radici(testo):
-    """Parole normalizzate: senza plurale inglese, desinenza dei verbi e vocale finale."""
+@lru_cache(maxsize=None)
+def radici_parola(parola):
+    """Le forme con cui si cerca una parola: senza plurale inglese, desinenza dei verbi e vocale finale."""
+    parola = parola.strip(".-/")
+    if not parola or parola in PAROLE_VUOTE:
+        return ()
     risultato = []
-    for parola in re.findall(r"[a-z0-9][a-z0-9./-]*", normalizza(testo)):
-        parola = parola.strip(".-/")
-        if not parola or parola in PAROLE_VUOTE:
-            continue
-        famiglia = re.match(r"[a-z]{2,4}(?=\d)", parola)  # tr12x3 → tr, ipe200 → ipe
-        if famiglia:
-            risultato.append(famiglia.group())
-        if re.fullmatch(r"\d{4}-[a-z]\w*", parola):  # 6082-T6 → 6082
-            risultato.append(parola[:4])
-        if re.fullmatch(r"[a-z]+(?:-[a-z]+)+", parola):  # i-beam → beam
-            risultato += [pezzo for pezzo in parola.split("-") if len(pezzo) > 2 and pezzo not in PAROLE_VUOTE]
-        if parola.isalpha() and len(parola) > 3 and parola.endswith("s") and not parola.endswith("ss"):
-            parola = parola[:-1]
-        if parola.isalpha() and len(parola) > 4:
-            parola = re.sub(r"(chi|che|ghi|ghe)$", lambda trovato: trovato.group(1)[0], parola)
-            parola = re.sub(r"(?<=\w{4})(?:are|ere|ire|ing)$", "", parola)  # filettare, tightening
-            parola = parola.rstrip("aeiou")
-        risultato.append(parola)
-    return risultato
+    famiglia = re.match(r"[a-z]{2,4}(?=\d)", parola)  # tr12x3 → tr, ipe200 → ipe
+    if famiglia:
+        risultato.append(famiglia.group())
+    if re.fullmatch(r"\d{4}-[a-z]\w*", parola):  # 6082-T6 → 6082
+        risultato.append(parola[:4])
+    if re.fullmatch(r"[a-z]+(?:-[a-z]+)+", parola):  # i-beam → beam
+        risultato += [pezzo for pezzo in parola.split("-") if len(pezzo) > 2 and pezzo not in PAROLE_VUOTE]
+    if parola.isalpha() and len(parola) > 3 and parola.endswith("s") and not parola.endswith("ss"):
+        parola = parola[:-1]
+    if parola.isalpha() and len(parola) > 4:
+        parola = re.sub(r"(chi|che|ghi|ghe)$", lambda trovato: trovato.group(1)[0], parola)
+        parola = re.sub(r"(?<=\w{4})(?:are|ere|ire|ing)$", "", parola)  # filettare, tightening
+        parola = parola.rstrip("aeiou")
+    return (*risultato, parola)
+
+
+def radici(testo):
+    """Parole normalizzate di un testo, nell'ordine in cui compaiono."""
+    return [forma for parola in re.findall(r"[a-z0-9][a-z0-9./-]*", normalizza(testo)) for forma in radici_parola(parola)]
 
 
 def somiglianza(parola, presenti):
@@ -56,9 +64,14 @@ def somiglianza(parola, presenti):
     return 0.0
 
 
+# Peso di ogni campo dell'intestazione. Il campo più forte conta per intero, gli altri a metà.
+PESI = {"titolo": 5, "parole": 5, "norme": 4, "id": 4, "titoli": 2}
+RESTO, PESO_TESTO, PESO_ESPRESSIONE, COPERTURA = 0.5, 3, 4, 0.6
+
+
 @lru_cache(maxsize=None)
 def argomenti():
-    """[{'schede': (it, en), 'titolo': set, 'parole': set, 'norme': set, 'id': set, 'paragrafi': [set, …]}]"""
+    """Le schede gemelle come un solo argomento: insiemi di parole per ogni campo, e il conteggio delle parole del testo."""
     elenco = []
     viste = set()
     for scheda in carica_indice():
@@ -68,16 +81,20 @@ def argomenti():
         coppia = [scheda] + ([gemella] if gemella else [])
         viste.update(voce["id"] for voce in coppia)
         quanti = max(len(voce["paragrafi"]) for voce in coppia)
+        paragrafi = [
+            set(radici(" ".join(voce["paragrafi"][indice]["titolo"] for voce in coppia if indice < len(voce["paragrafi"]))))
+            for indice in range(quanti)
+        ]
         elenco.append({
             "schede": coppia,
             "titolo": set(radici(" ".join(voce["titolo"] for voce in coppia))),
             "parole": set(radici(" ".join(" ".join(voce["parole"]) for voce in coppia))),
             "norme": set(radici(" ".join(coppia[0]["norme"]))),
             "id": set(radici(" ".join(voce["id"].replace("-", " ") for voce in coppia))),
-            "paragrafi": [
-                set(radici(" ".join(voce["paragrafi"][indice]["titolo"] for voce in coppia if indice < len(voce["paragrafi"]))))
-                for indice in range(quanti)
-            ],
+            "titoli": set().union(*paragrafi),
+            "paragrafi": paragrafi,
+            "espressioni": [insieme for insieme in (frozenset(radici(parola)) for voce in coppia for parola in voce["parole"]) if len(insieme) > 1],
+            "testo": Counter(radici(" ".join(testo_scheda(voce).partition("\n---\n")[2] for voce in coppia))),
         })
     return elenco
 
@@ -86,36 +103,77 @@ def punteggio(cercate, presenti, peso, rarita):
     return sum(peso * rarita.get(parola, 1.0) * somiglianza(parola, presenti) for parola in cercate)
 
 
+@lru_cache(maxsize=None)
+def parole_dei_testi():
+    """{parola: in quanti argomenti compare}, su tutti i testi."""
+    presenze = Counter()
+    for voce in argomenti():
+        presenze.update(voce["testo"].keys())
+    return presenze
+
+
+def forme_nel_testo(parola):
+    """{forma presente nei testi: peso}: la parola esatta, oppure quelle con lo stesso inizio."""
+    presenti = parole_dei_testi()
+    if parola in presenti:
+        return {parola: 1.0}
+    if len(parola) <= 4:
+        return {}
+    return {voce: 0.6 for voce in presenti if voce.startswith(parola) or (len(voce) > 4 and parola.startswith(voce))}
+
+
 def calcola_rarita(cercate):
-    """Peso logaritmico: 1 per una parola presente ovunque, di più se compare in pochi argomenti."""
+    """Peso logaritmico nei campi: 1 per una parola presente ovunque, di più se compare in pochi argomenti."""
     voci = argomenti()
     rarita = {}
     for parola in cercate:
-        presenze = sum(1 for voce in voci if somiglianza(parola, voce["titolo"] | voce["parole"] | voce["norme"] | voce["id"]))
+        presenze = sum(1 for voce in voci if any(somiglianza(parola, voce[campo]) for campo in PESI))
         rarita[parola] = 1 + math.log(len(voci) / max(presenze, 1))
     return rarita
+
+
+def punti_argomento(voce, cercate, rarita, forme, lunghezza_media):
+    """Campi dell'intestazione + testo (BM25) + espressioni intere, ridotti se manca una parte della domanda."""
+    totale = trovate = 0.0
+    lunghezza = sum(voce["testo"].values())
+    for parola in cercate:
+        campi = sorted((peso * somiglianza(parola, voce[campo]) for campo, peso in PESI.items()), reverse=True)
+        punti = campi[0] + RESTO * sum(campi[1:])
+        presenze, rarita_testo = forme[parola]  # vuote per i numeri corti: 300 o 2.5 stanno in troppe tabelle
+        volte = sum(peso * voce["testo"].get(forma, 0) for forma, peso in presenze.items())
+        saturo = 2.2 * volte / (volte + 1.2 * (0.25 + 0.75 * lunghezza / lunghezza_media))
+        totale += rarita[parola] * punti + PESO_TESTO * rarita_testo * saturo
+        trovate += rarita[parola] if punti or volte else 0
+    if not totale:
+        return 0.0
+    insieme = set(cercate)
+    totale += next((PESO_ESPRESSIONE * len(espressione) for espressione in voce["espressioni"] if espressione <= insieme), 0)
+    return totale * (1 - COPERTURA + COPERTURA * trovate / sum(rarita[parola] for parola in cercate))
 
 
 def cerca_schede(testo, limite=5):
     """[(punti, scheda nella lingua dei messaggi, paragrafo o None)] dal più pertinente."""
     cercate = radici(testo)
+    if not cercate:
+        return []
+    voci = argomenti()
     rarita = calcola_rarita(cercate)
+    lunghezza_media = sum(sum(voce["testo"].values()) for voce in voci) / len(voci)
+    forme = {}
+    for parola in cercate:
+        presenze = {} if re.fullmatch(r"\d{1,3}(?:[.,]\d+)?", parola) else forme_nel_testo(parola)
+        quanti = sum(1 for voce in voci if any(forma in voce["testo"] for forma in presenze))
+        forme[parola] = presenze, math.log(1 + (len(voci) - quanti + 0.5) / (quanti + 0.5))
     risultati = []
-    for voce in argomenti():
-        punti = (
-            punteggio(cercate, voce["titolo"], 5, rarita) + punteggio(cercate, voce["parole"], 4, rarita)
-            + punteggio(cercate, voce["norme"], 4, rarita) + punteggio(cercate, voce["id"], 3, rarita)
-        )
+    for voce in voci:
+        punti = punti_argomento(voce, cercate, rarita, forme, lunghezza_media)
+        if not punti:
+            continue
         parziali = [punteggio(cercate, paragrafo, 3, rarita) for paragrafo in voce["paragrafi"]]
         migliore = max(range(len(parziali)), key=parziali.__getitem__)
-        if punti == 0 and parziali[migliore] == 0:
-            contenuto = set(radici(" ".join(testo_scheda(scheda) for scheda in voce["schede"])))
-            punti = punteggio(cercate, contenuto, 0.5, rarita)
-        totale = punti + parziali[migliore]
-        if totale > 0:
-            scheda = nella_lingua(voce["schede"][0])
-            paragrafo = scheda["paragrafi"][migliore] if parziali[migliore] and migliore < len(scheda["paragrafi"]) else None
-            risultati.append((totale, scheda, paragrafo))
+        scheda = nella_lingua(voce["schede"][0])
+        paragrafo = scheda["paragrafi"][migliore] if parziali[migliore] and migliore < len(scheda["paragrafi"]) else None
+        risultati.append((punti, scheda, paragrafo))
     risultati.sort(key=lambda voce: -voce[0])
     return risultati[:limite]
 
@@ -153,6 +211,11 @@ def argomento_assente(testo):
 # --------------------------------------------------------------------------
 
 PROFILI = r"GT2|HTD\s?\d+M?|T2[.,]5|A?T\d+|MXL|XL"
+CUSCINETTI = (  # sfere, obliqui, orientabili, a rulli, conici, assiali, astucci a rullini
+    r"6\d{2,4}|16\d{3}|61[89]/\d+|7[23]\d{2}(?:\s?BE?)?|[12][23]\d{2}|2[123]\d{3}|3[0-3]\d{3}|51[1-4]\d{2}|(?:NU|NJ|NUP)\s?\d{3,4}|HK\s?\d{4}"
+)
+SEDI = r"\b(?:sed[ei]|alloggiament\w+|spallament\w+|seats?|housings?|shoulders?)\b"
+TRE_MISURE = r"\d+(?:[.,]\d+)?\s?[x×]\s?\d+(?:[.,]\d+)?\s?[x×]\s?\d+(?:[.,]\d+)?"
 MODELLI_COMANDI = (
     # (modello, comando italiano, comando inglese)
     (r"(?i)\b9409(?:-1)?-(\d+(?:\.\d)?-\d-M\d+)\b", "flangia {0}", "flange {0}"),
@@ -160,11 +223,31 @@ MODELLI_COMANDI = (
     (r"\b((?:JS|[C-HJKMNPR-Z])\d{1,2}\s*/\s*(?:js|[c-hjkmnpr-z])\d{1,2})\s*(?:per|su|a|at|for|on|di|of|da)?\s*Ø?\s*(\d+(?:[.,]\d+)?)\b", "tolleranza {1} {0}", "fit {1} {0}"),
     # 20x2.5 e 40x20 sono misure, non la classe x: la lettera x vale solo se staccata dal numero.
     (r"(?:^|[\sØ])(\d+(?:[.,]\d+)?)(?!x)\s*(?:mm\s*)?((?:JS|js|[C-HJKNPR-Z]|[c-hjkmnpr-z])\d{1,2})\b(?![.,/]\d)", "tolleranza {0} {1}", "fit {0} {1}"),
-    (r"(?i)\b(?:sed[ei]|alloggiament\w+|spallament\w+|seats?|housings?|shoulders?)\b\D*(6\d{2,4}|16\d{3}|61[89]/\d+)\b", "cad sede-cuscinetto {0}", "cad bearing-seat {0}"),
-    (r"(?i)\b(6\d{2,4}|16\d{3}|61[89]/\d+)\b\D*\b(?:sed[ei]|alloggiament\w+|spallament\w+|seats?|housings?|shoulders?)\b", "cad sede-cuscinetto {0}", "cad bearing-seat {0}"),
+    (rf"(?i){SEDI}\D*?\b({CUSCINETTI})\b", "cad sede-cuscinetto {0}", "cad bearing-seat {0}"),
+    (rf"(?i)\b({CUSCINETTI})\b\D*{SEDI}", "cad sede-cuscinetto {0}", "cad bearing-seat {0}"),
+    (rf"(?i)\b(?:cuscinett\w*|bearings?)\D*?\b({CUSCINETTI})\b", "cuscinetto {0}", "bearing {0}"),
+    (r"\b((?:NU|NJ|NUP)\s?\d{3,4}|HK\s?\d{4}|7[23]\d{2}\s?B)\b", "cuscinetto {0}", "bearing {0}"),
+    (r"(?i)\b(?:gol[ae] di scarico|undercuts?)\D*(\d+)\b(?!\s?[x×])", "cad gola-scarico {0}", "cad undercut {0}"),
+    (r"(?i)\b(?:for[oi] da centro|cent(?:re|er)[ -]?(?:holes?|drills?))\D*?\b(M\d+|\d+)\b", "cad foro-centro {0}", "cad centre-hole {0}"),
+    (r"(?i)\b(?:zigrinat\w+|godronat\w+|knurl\w*)\D*(\d+(?:[.,]\d+)?)", "cad zigrinatura {0}", "cad knurl {0}"),
+    (r"(?i)\b(?:cav[ae] a t|t-?slots?)\b\D*?(M\d+|\d+)\b", "cad cava-t {0}", "cad t-slot {0}"),
+    (r"(?:\b(?i:con[oi] morse|morse tapers?|morse)\s?|\bMT)(\d)\b", "cad cono-morse {0}", "cad morse-taper {0}"),
+    (r"(?i)\b(?:golfar\w+|eye ?bolts?)\D*(M\d+)\b", "cad golfare {0}", "cad eyebolt {0}"),
+    (rf"(?i)\b(?:scanalat\w+|splin\w+)\D*({TRE_MISURE})", "cad scanalato {0}", "cad spline {0}"),
+    (rf"(?i)\b(?:paraoli\w*|oil seals?|shaft seals?|lip seals?|rotary seals?)\D*({TRE_MISURE}|\d{{1,3}}\b)", "paraolio {0}", "oil-seal {0}"),
+    (r"(?i)\b(MGN\s?\d{1,2}[CH]?|HGR\s?\d{2})\b", "cad guida-lineare {0}", "cad linear-rail {0}"),
+    (r"(?i)\b(LME?\s?\d{1,2}\s?UU)\b", "cad boccola-lineare {0}", "cad linear-bearing {0}"),
+    (r"(?i)\b(SFU\s?\d{4})\b", "tabella viti-ricircolo {0}", "table ball-screws {0}"),
+    (r"(?i)\bflang\w*\D*\b(DN\s?\d{1,3})\b", "tabella flange-tubi {0}", "table pipe-flanges {0}"),
+    (r"(?i)\b(DN\s?\d{1,3})\b", "tabella tubi {0}", "table pipes {0}"),
+    (r"(?i)\b(?:rivett\w+|rivets?)\D*(\d(?:[.,]\d)?)\b", "tabella rivetti {0}", "table rivets {0}"),
+    (r"(?i)\b(?:caten[ae]\w*|chains?|pignon\w+|sprockets?)\D*?\b(\d{2}[AB])(?:-[123])?\b(?:\D{0,20}?\b(\d{1,3})\s?(?:denti|teeth|tooth)\b)?", "catena {0} {1}", "chain {0} {1}"),
+    (r"\b(0[4568]B)(?:-[123])?\b", "catena {0}", "chain {0}"),
+    (r"\b(SP[ZABC])\b(?:\D{0,12}?\b(\d{2,3})\b)?", "cinghia {0} {1}", "belt {0} {1}"),
     (r"(?i)\b(?:for[oi] ciec\w+|blind (?:tapped )?holes?)\D*(M\d+(?:[.,]\d+)?(?:[x×]\d+(?:[.,]\d+)?)?)", "cad foro-filettato {0}", "cad tapped-hole {0}"),
     (r"(?i)\b(?:cuscinett\w*|bearings?)\D*(\d{3,5}|61[89]/\d+)\b", "cuscinetto {0}", "bearing {0}"),
-    (r"\b(IPE|HEA|HEB)\s*(\d{2,3})\b", "profilo {0}{1}", "section {0}{1}"),
+    (r"\b(IPE|HEA|HEB|UPN|UPE)\s*(\d{2,3})\b", "profilo {0}{1}", "section {0}{1}"),
+    (r"\b(L)\s?(\d{2,3}\s?[x×]\s?\d{1,3}(?:\s?[x×]\s?\d{1,2})?)\b", "profilo {0}{1}", "section {0}{1}"),
     (r"\b(UNI|DIN|ISO|EN)(?:\s+EN)?(?:\s+ISO)?(?:/T[SR])?\s*(\d[\d-]*(?::\d{4})?)", "norma {0} {1}", "standard {0} {1}"),
     (r"(?i)\b(?:insert[oi]?|heat-?set)\D*(M\d+(?:[.,]\d)?)", "inserto {0}", "insert {0}"),
     (r"(?i)\bo-?rings?\D{0,12}(\d+(?:[.,]\d+)?\s*[x×]\s*\d+(?:[.,]\d+)?|\d{3})\b", "oring {0}", "oring {0}"),

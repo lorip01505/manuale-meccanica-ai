@@ -141,3 +141,70 @@ smussi e raggi esterni (mm),chamfers and external radii (mm)
 "M2 / M2,5",M2 / M2.5
 "M2,5",M2.5
 "HDT 0,45 MPa",HDT 0.45 MPa
+obliquo a sfere 40°,angular contact ball 40°
+obliquo a due corone,double row angular contact ball
+orientabile a sfere,self-aligning ball
+rulli cilindrici,cylindrical roller
+rulli conici,tapered roller
+orientabile a rulli,spherical roller
+assiale a sfere,thrust ball
+rullini astuccio HK,drawn cup needle roller HK
+rullini con anelli NA49,needle roller with rings NA49
+assiale a rullini AXK,needle thrust AXK
+leggera,light
+media,medium
+classica,classical
+stretta,wedge
+acciaio su acciaio,steel on steel
+acciaio su ghisa,steel on cast iron
+acciaio su bronzo,steel on bronze
+acciaio su alluminio,steel on aluminium
+acciaio su ottone,steel on brass
+ghisa su ghisa,cast iron on cast iron
+acciaio su metallo bianco,steel on white metal
+acciaio su PTFE,steel on PTFE
+acciaio su PA o POM,steel on PA or POM
+ferodo su ghisa,brake lining on cast iron
+gomma su asfalto asciutto,rubber on dry asphalt
+gomma su asfalto bagnato,rubber on wet asphalt
+cuoio su ghisa,leather on cast iron
+legno su legno,wood on wood
+acciaio su ghiaccio,steel on ice
+organica stampata,moulded organic
+metallo sinterizzato,sintered metal
+carta in olio,paper in oil
+ghisa su acciaio,cast iron on steel
+acciaio su acciaio temprati,hardened steel on steel
+cermet,cermet
+"nucleo temprato, saggio 30 mm","hardened core, 30 mm test bar"
+superficie 58-62 HRC dopo cementazione,surface 58-62 HRC after case hardening
+bronzo allo stagno,tin bronze
+bronzo al piombo,leaded bronze
+bronzo all'alluminio,aluminium bronze
+colata centrifuga,centrifugal casting
+barra,bar
+valori tipici: chiedi lo stato R680 o R740,typical values: ask for temper R680 or R740
+"valori tipici, secondo l'incrudimento","typical values, depending on temper"
+rame,copper
+ricotto,annealed
+pressofuso,die cast
+lamiera,sheet
+valori tipici,typical values
+Titanio Grade 2,Titanium Grade 2
+Titanio Grade 5 (Ti6Al4V),Titanium Grade 5 (Ti6Al4V)
+Magnesio AZ91D,Magnesium AZ91D
+Magnesio AZ31B,Magnesium AZ31B
+"acciaio a basso carbonio (S235, C15)","low carbon steel (S235, C15)"
+"acciaio legato o bonificato fino a 330 HB (C45, 42CrMo4)","alloy or quenched and tempered steel up to 330 HB (C45, 42CrMo4)"
+"inox austenitico (304, 316)","austenitic stainless (304, 316)"
+alluminio da lavorazione (6082),wrought aluminium (6082)
+POM e tecnopolimeri,POM and engineering plastics
+titanio Ti6Al4V,titanium Ti6Al4V
+leghe di nichel (Inconel 718),nickel alloys (Inconel 718)
+acciaio temprato 45-55 HRC,hardened steel 45-55 HRC
+acciaio temprato 50 HRC,hardened steel 50 HRC
+Zama ZP3,Zinc alloy ZP3
+Zama ZP5,Zinc alloy ZP5
+normale,normal
+alternato,alternating
+Inconel 718,Inconel 718

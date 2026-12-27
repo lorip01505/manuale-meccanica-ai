@@ -4,7 +4,7 @@ import re
 
 from .base import ErroreManuale, leggi_csv, numero, riga_intervallo, t
 
-ALBERI_SUPERIORE = ("c", "d", "e", "f", "g", "h")
+ALBERI_SUPERIORE = ("a", "b", "c", "d", "e", "f", "g", "h")
 ALBERI_INFERIORE = ("k", "m", "n", "p", "r", "s", "t", "u", "v", "x", "y", "z", "za", "zb", "zc")
 FONTE = "ISO 286-1:2010, ISO 286-2:2010"
 
