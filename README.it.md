@@ -15,7 +15,7 @@ Tolleranze, filetti, coppie, cuscinetti, materiali, travi e lo stato di tutte le
 
 <p align="center"><a href="README.md">Read in English</a></p>
 
-https://github.com/user-attachments/assets/cdaf1904-0587-4020-b312-bbb24921ab24
+https://github.com/user-attachments/assets/a4e5176e-e900-4507-ac87-733bbe379f89
 
 ## Installazione
 
@@ -160,7 +160,7 @@ Per aggiornarlo: `npx skills update -g`. In Codex si chiama per nome con `$manua
 
 ## Usarlo dai tuoi programmi
 
-Un plug-in CAD, uno script o un server MCP possono chiedere le quote al manuale. Non c'è niente da installare né da importare: [un esempio funzionante in Python](esempi/da_un_programma.py), 15 righe da copiare.
+Un plug-in CAD, uno script o un server MCP possono chiedere le quote al manuale. Non c'è niente da installare né da importare: [un esempio funzionante in Python](esempi/da_un_programma.py), pronto da copiare.
 
 | Il tuo programma | Come |
 |---|---|

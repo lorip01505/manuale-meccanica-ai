@@ -15,7 +15,7 @@ Fits, threads, torque, bearings, materials, beams, and the status of every ISO s
 
 <p align="center"><a href="README.it.md">Leggi in italiano</a></p>
 
-https://github.com/user-attachments/assets/2e136956-09b2-4a50-b9d8-1ca776f17dd7
+https://github.com/user-attachments/assets/31881a30-2ecc-4de1-9a1b-d464eb5eb58c
 
 ## Install
 
@@ -160,7 +160,7 @@ Update with `npx skills update -g`. In Codex you can call it by name with `$manu
 
 ## Use it from your own software
 
-Any CAD plug-in, script or MCP server can ask the handbook for sizes. There is nothing to install and nothing to import: [a working example in Python](esempi/da_un_programma.py), 15 lines to copy.
+Any CAD plug-in, script or MCP server can ask the handbook for sizes. There is nothing to install and nothing to import: [a working example in Python](esempi/da_un_programma.py), ready to copy.
 
 | Your software | How |
 |---|---|
