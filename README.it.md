@@ -15,7 +15,7 @@
 
 <p align="center"><a href="README.md">Read in English</a></p>
 
-https://github.com/user-attachments/assets/dfafd140-bea8-4f28-bc2a-6d4db3010beb
+https://github.com/user-attachments/assets/fd5e9509-a7b9-4c0c-9809-8b31116fa1b2
 
 ## Installazione
 

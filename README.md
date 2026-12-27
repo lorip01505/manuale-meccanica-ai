@@ -15,7 +15,7 @@
 
 <p align="center"><a href="README.it.md">Leggi in italiano</a></p>
 
-https://github.com/user-attachments/assets/d05195d8-72f5-4fe5-8db3-bd7bd69f6586
+https://github.com/user-attachments/assets/5c365510-822c-4c79-8ce1-fbafa12766b1
 
 ## Install
 
