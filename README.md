@@ -6,7 +6,7 @@
 108 sheets on drawing, materials, manufacturing, mechanics and machine elements, 57 calculators, and the status of every ISO standard. English and Italian.</p>
 
 <p align="center">
-<a href="https://github.com/lorip01505/manuale-meccanica-ai/actions/workflows/tests.yml"><img src="https://github.com/lorip01505/manuale-meccanica-ai/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
+<a href="https://github.com/lorip01505/mechanical-handbook-ai/actions/workflows/tests.yml"><img src="https://github.com/lorip01505/mechanical-handbook-ai/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
 <img src="https://img.shields.io/badge/python-3.9%2B-2f78b7" alt="Python 3.9 or later">
 <img src="https://img.shields.io/badge/dependencies-none-2a8f62" alt="no dependencies">
 <img src="https://img.shields.io/badge/code-MIT-12304d" alt="code MIT">
@@ -20,7 +20,7 @@ https://github.com/user-attachments/assets/5c365510-822c-4c79-8ce1-fbafa12766b1
 ## Install
 
 ```
-npx skills add lorip01505/manuale-meccanica-ai -g
+npx skills add lorip01505/mechanical-handbook-ai -g
 ```
 
 This installs the handbook for all your projects, in the agents found on your computer: Codex, Antigravity, Claude Code, Cursor and many others. To choose them yourself add for example `-a codex -a antigravity`. Restart the agent, then just ask:
@@ -169,11 +169,11 @@ Compared once with outside data: 4,478 ISO 286 classes against an independent pr
 
 | You have | Do this |
 |---|---|
-| GitHub CLI | `gh skill install lorip01505/manuale-meccanica-ai manuale-meccanica --agent codex --scope user` (or `antigravity`, `claude-code`…) |
-| Antigravity, as a plugin | `agy plugin install https://github.com/lorip01505/manuale-meccanica-ai` |
+| GitHub CLI | `gh skill install lorip01505/mechanical-handbook-ai manuale-meccanica --agent codex --scope user` (or `antigravity`, `claude-code`…) |
+| Antigravity, as a plugin | `agy plugin install https://github.com/lorip01505/mechanical-handbook-ai` |
 | A clone of this repository | `python skills/manuale-meccanica/manuale.py install --link` connects it to Codex and Antigravity; add `--dry-run` to see what it would do |
 | An app that only speaks MCP | command `python`, arguments `<path>/skills/manuale-meccanica/manuale.py`, `mcp`, `--lang`, `en` |
-| A chat that can only read web pages | give it [`llms.txt`](https://raw.githubusercontent.com/lorip01505/manuale-meccanica-ai/main/llms.txt) |
+| A chat that can only read web pages | give it [`llms.txt`](https://raw.githubusercontent.com/lorip01505/mechanical-handbook-ai/main/llms.txt) |
 | No AI at all | it is also a normal command line program: `python manuale.py --help` |
 
 Update with `npx skills update -g`. In Codex you can call it by name with `$manuale-meccanica`, in Antigravity and Claude Code with `/manuale-meccanica`.
@@ -202,7 +202,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: lorip01505/manuale-meccanica-ai@v2
+      - uses: lorip01505/mechanical-handbook-ai@v2
         with:
           files: docs/**/*.md README.md
 ```

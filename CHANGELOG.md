@@ -27,4 +27,4 @@ First public release. Version 1 was a private draft in Italian.
 - Skill for Codex, Antigravity, Claude Code and other agents; Antigravity plugin; MCP server; GitHub Action.
 - Private data stay outside the repository: your own catalogues, sheets, and page numbers of your paper handbook.
 
-[2.0.0]: https://github.com/lorip01505/manuale-meccanica-ai/releases/tag/v2.0.0
+[2.0.0]: https://github.com/lorip01505/mechanical-handbook-ai/releases/tag/v2.0.0

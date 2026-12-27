@@ -6,7 +6,7 @@ version: 2.0.0
 date-released: 2026-12-27
 authors:
   - alias: lorip01505
-repository-code: https://github.com/lorip01505/manuale-meccanica-ai
+repository-code: https://github.com/lorip01505/mechanical-handbook-ai
 license: CC-BY-4.0
 keywords:
   - mechanical engineering

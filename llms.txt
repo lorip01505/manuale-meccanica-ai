@@ -4,18 +4,18 @@
 
 How to use it from a chat that can only read web pages: open the index, pick **one** sheet, and add its path to the base address below. Quote the standard, the sheet and the check level (A two sources, B one source, C typical value). If the index does not list a topic, say so and do not invent values.
 
-Base address of the paths in the index: https://raw.githubusercontent.com/lorip01505/manuale-meccanica-ai/main/skills/manuale-meccanica/
+Base address of the paths in the index: https://raw.githubusercontent.com/lorip01505/mechanical-handbook-ai/main/skills/manuale-meccanica/
 
 ## Index
 
-- [English index](https://raw.githubusercontent.com/lorip01505/manuale-meccanica-ai/main/skills/manuale-meccanica/INDEX.md): 108 sheets by topic and keyword, data tables, standards
-- [Indice italiano](https://raw.githubusercontent.com/lorip01505/manuale-meccanica-ai/main/skills/manuale-meccanica/INDICE.md): le stesse 108 schede in italiano
+- [English index](https://raw.githubusercontent.com/lorip01505/mechanical-handbook-ai/main/skills/manuale-meccanica/INDEX.md): 108 sheets by topic and keyword, data tables, standards
+- [Indice italiano](https://raw.githubusercontent.com/lorip01505/mechanical-handbook-ai/main/skills/manuale-meccanica/INDICE.md): le stesse 108 schede in italiano
 
 ## Rules and sources
 
-- [Skill instructions](https://raw.githubusercontent.com/lorip01505/manuale-meccanica-ai/main/skills/manuale-meccanica/SKILL.md): rules and commands for agents that can run Python
-- [Sources](https://raw.githubusercontent.com/lorip01505/manuale-meccanica-ai/main/skills/manuale-meccanica/FONTI.md): where every value comes from
+- [Skill instructions](https://raw.githubusercontent.com/lorip01505/mechanical-handbook-ai/main/skills/manuale-meccanica/SKILL.md): rules and commands for agents that can run Python
+- [Sources](https://raw.githubusercontent.com/lorip01505/mechanical-handbook-ai/main/skills/manuale-meccanica/FONTI.md): where every value comes from
 
 ## Optional
 
-- [Repository](https://github.com/lorip01505/manuale-meccanica-ai): installation, tests, licence
+- [Repository](https://github.com/lorip01505/mechanical-handbook-ai): installation, tests, licence

@@ -5,8 +5,8 @@
 const LINGUA = (location.hash.replace("#", "") || "en").slice(0, 2);
 const T = window.TESTI[LINGUA];
 document.documentElement.lang = LINGUA;
-const COMANDO_INSTALLA = "npx skills add lorip01505/manuale-meccanica-ai -g";
-const INDIRIZZO = "github.com/lorip01505/manuale-meccanica-ai";
+const COMANDO_INSTALLA = "npx skills add lorip01505/mechanical-handbook-ai -g";
+const INDIRIZZO = "github.com/lorip01505/mechanical-handbook-ai";
 // Risultati di esame/results-2026-12-27.json: giuste a memoria e con il manuale.
 const PUNTEGGI = [["Claude Sonnet 5.5, low", 8, 30], ["Gemini 4 Hydrogen, low", 21, 30], ["Gemini 4 Carbon, medium", 24, 30], ["Antigravity default", 25, 30]];
 

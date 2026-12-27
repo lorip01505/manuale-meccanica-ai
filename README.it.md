@@ -6,7 +6,7 @@
 108 schede su disegno, materiali, lavorazioni, meccanica e organi di macchine, 57 calcoli e lo stato di tutte le norme ISO. In italiano e in inglese.</p>
 
 <p align="center">
-<a href="https://github.com/lorip01505/manuale-meccanica-ai/actions/workflows/tests.yml"><img src="https://github.com/lorip01505/manuale-meccanica-ai/actions/workflows/tests.yml/badge.svg" alt="prove automatiche"></a>
+<a href="https://github.com/lorip01505/mechanical-handbook-ai/actions/workflows/tests.yml"><img src="https://github.com/lorip01505/mechanical-handbook-ai/actions/workflows/tests.yml/badge.svg" alt="prove automatiche"></a>
 <img src="https://img.shields.io/badge/python-3.9%2B-2f78b7" alt="Python 3.9 o successivo">
 <img src="https://img.shields.io/badge/dipendenze-nessuna-2a8f62" alt="nessuna dipendenza">
 <img src="https://img.shields.io/badge/codice-MIT-12304d" alt="codice MIT">
@@ -20,7 +20,7 @@ https://github.com/user-attachments/assets/fd5e9509-a7b9-4c0c-9809-8b31116fa1b2
 ## Installazione
 
 ```
-npx skills add lorip01505/manuale-meccanica-ai -g
+npx skills add lorip01505/mechanical-handbook-ai -g
 ```
 
 Installa il manuale per tutti i tuoi progetti, negli agenti che trova sul computer: Codex, Antigravity, Claude Code, Cursor e molti altri. Per sceglierli tu aggiungi per esempio `-a codex -a antigravity`. Riavvia l'agente e chiedi:
@@ -169,11 +169,11 @@ Confrontato una volta con dati esterni: 4478 classi ISO 286 contro un programma 
 
 | Hai | Fai così |
 |---|---|
-| GitHub CLI | `gh skill install lorip01505/manuale-meccanica-ai manuale-meccanica --agent codex --scope user` (oppure `antigravity`, `claude-code`…) |
-| Antigravity, come plugin | `agy plugin install https://github.com/lorip01505/manuale-meccanica-ai` |
+| GitHub CLI | `gh skill install lorip01505/mechanical-handbook-ai manuale-meccanica --agent codex --scope user` (oppure `antigravity`, `claude-code`…) |
+| Antigravity, come plugin | `agy plugin install https://github.com/lorip01505/mechanical-handbook-ai` |
 | Una copia di questo repository | `python skills/manuale-meccanica/manuale.py installa --collega` lo collega a Codex e Antigravity; con `--prova` mostra che cosa farebbe |
 | Un'app che parla solo MCP | comando `python`, argomenti `<percorso>/skills/manuale-meccanica/manuale.py`, `mcp`, `--lingua`, `it` |
-| Una chat che legge solo pagine web | dalle [`llms.txt`](https://raw.githubusercontent.com/lorip01505/manuale-meccanica-ai/main/llms.txt) |
+| Una chat che legge solo pagine web | dalle [`llms.txt`](https://raw.githubusercontent.com/lorip01505/mechanical-handbook-ai/main/llms.txt) |
 | Nessuna AI | è anche un normale programma da terminale: `python manuale.py --help` |
 
 Per aggiornarlo: `npx skills update -g`. In Codex si chiama per nome con `$manuale-meccanica`, in Antigravity e Claude Code con `/manuale-meccanica`.
@@ -202,7 +202,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: lorip01505/manuale-meccanica-ai@v2
+      - uses: lorip01505/mechanical-handbook-ai@v2
         with:
           files: docs/**/*.md README.md
           language: it

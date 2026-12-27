@@ -1,5 +1,5 @@
 Manuale di meccanica — Copyright (c) 2026 lorip01505 and contributors
-https://github.com/lorip01505/manuale-meccanica-ai
+https://github.com/lorip01505/mechanical-handbook-ai
 
 PROGRAM CODE (manuale.py, motore/): MIT License
 
@@ -23,5 +23,5 @@ SOFTWARE.
 
 SHEETS AND DATA (schede/, dati/, INDEX.md, INDICE.md, indice.json, FONTI.md, SKILL.md):
 Creative Commons Attribution 4.0 International, https://creativecommons.org/licenses/by/4.0/
-Attribution: "Manuale di meccanica, https://github.com/lorip01505/manuale-meccanica-ai".
+Attribution: "Manuale di meccanica, https://github.com/lorip01505/mechanical-handbook-ai".
 Third-party data keep their own terms: see THIRD_PARTY_NOTICES.md.
