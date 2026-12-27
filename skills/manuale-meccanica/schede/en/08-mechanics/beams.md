@@ -4,10 +4,10 @@ it: travi
 title: Beams in bending: maximum moments and deflections
 section: 08 Mechanics
 standards: []
-keywords: [beam, continuous beam, several supports, deflection, bending, bending moment, cantilever, simply supported, fixed ends, distributed load, point load, propped cantilever, sag, how much it bends]
+keywords: [beam, continuous beam, several supports, deflection, bending, bending moment, cantilever, simply supported, fixed ends, distributed load, point load, propped cantilever, sag, how much it bends, Castigliano, strain energy, L bracket, deflection of a frame, L-shaped arm]
 data: []
 check: A
-sources: [F00]
+sources: [F00, F190]
 ---
 # Beams in bending
 
@@ -43,6 +43,19 @@ Direct calculation: `python manuale.py calc beam case=cantilever-end F=1000 L=50
 | 4 | −0.107 – −0.071 – −0.107 | 0.077 – 0.036 – 0.036 – 0.077 | 0.393 – 1.143 – 0.929 – 1.143 – 0.393 |
 
 The support next to the end always takes more than its own span. Maximum deflection with 3 spans: 0.0069·q·L⁴/(E·I), about half of the simply supported beam. A support that settles changes everything: check the case without it too. For other cases: three-moment equation, or one beam at a time with the end moments.
+
+## Strain energy and Castigliano
+
+For L frames and robot arms, where ready formulas are not enough: the deflection under a force is the derivative of the energy, f = ∂U/∂F.
+
+- Energy: N²·L/(2·E·A) in tension, ∫M²/(2·E·I) in bending, T²·L/(2·G·J) in torsion.
+
+| L-shaped bracket: column H long, arm a long, force F at the tip | Deflection under the force |
+|---|---|
+| force in the plane of the L | F·a³/(3·E·I) + F·a²·H/(E·I) |
+| force perpendicular to the plane | F·(a³ + H³)/(3·E·I) + F·a²·H/(G·J) |
+
+The second term often weighs more than the first: stiffening only the arm helps little.
 
 ## Example
 

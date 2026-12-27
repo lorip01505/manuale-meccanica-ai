@@ -68,5 +68,14 @@ fori-centro-filettati-din332.csv,fori-centro-filettati,threaded-centre-holes,for
 coni-morse.csv,coni-morse,morse-tapers,"coni Morse 0–6: conicità, diametri, lunghezza","Morse tapers 0–6: taper, diameters, length",ISO 296,B,F147
 cave-t-iso299.csv,cave-t,t-slots,cave a T 5–54 e viti adatte,T-slots 5–54 and matching bolts,ISO 299,A,F148
 ghiere-km.csv,ghiere,lock-nuts,"ghiere KM0–KM20 e rosette MB: filetto, ingombri, cava","lock nuts KM0–KM20 and MB washers: thread, sizes, keyway","ISO 2982-2, DIN 981, DIN 5406",A,F151
+filettature-pollici.csv,filetti-pollici,inch-threads,"UNC e UNF: diametro, passo, preforo con limiti 2B, foro passante","UNC and UNF: diameter, pitch, tap drill with 2B limits, clearance hole",ASME B1.1,A,F161 F162
+snodi-iso12240-4.csv,snodi,rod-ends,"testine a snodo serie K: foro, filetto, sfera, testa, lunghezze, inclinazione","rod ends series K: bore, thread, ball, head, lengths, tilt",ISO 12240-4,B,F163
+perni-folli.csv,perni-folli,cam-followers,"perni folli KR: rullo, gambo, filetto, dado, appoggio, coppia","cam followers KR: roller, stud, thread, nut, contact face, torque",,B,F164
+organi-manovra.csv,pomelli,knobs,"sfere, pomelli a stella, viti zigrinate, volantini: diametro, attacco, altezza, mozzo","ball knobs, star knobs, knurled screws, handwheels: diameter, mounting, height, hub","DIN 319, DIN 6336, DIN 464, DIN 950",B,F165
+campionamento-aql.csv,campionamento,sampling,"campione e difettosi ammessi per lotto e AQL, livello II","sample size and accepted defectives by lot and AQL, level II",ISO 2859-1,A,F166
+carte-controllo.csv,carte-controllo,control-charts,"costanti A2, D3, D4, d2, A3, B3, B4, c4 per gruppi da 2 a 10","constants A2, D3, D4, d2, A3, B3, B4, c4 for groups of 2 to 10",ISO 7870-2,A,F167
+nastri-trasportatori.csv,nastri,conveyor-belts,sezione del materiale e masse in moto per larghezza del nastro,material section and moving masses by belt width,ISO 5048,B,F169
+confronto-materiali.csv,confronto-materiali,material-comparison,"E, densità, resistenza, costo al kg rispetto a S235","E, density, strength, cost per kg relative to S235",,C,F168
 traduzioni.csv,,,traduzione inglese dei testi nelle tabelle,English translation of the texts in the tables,,,
+traduzioni-colonne.csv,traduzioni-colonne,column-translations,"nomi delle colonne in inglese, per il comando table","English names of the columns, for the table command",,A,F00
 argomenti-assenti.csv,,,argomenti vicini che il manuale non tratta,related topics the handbook does not cover,,,

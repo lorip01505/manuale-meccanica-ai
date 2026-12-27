@@ -4,10 +4,10 @@ en: sheet-metal
 titolo: Lamiera: piega, tranciatura, imbutitura
 sezione: 07 Tecnologia meccanica
 norme: [DIN 6935, ISO 7438, EN 10131, EN 10051, ISO 2768-1]
-parole: [lamiera, piegatura, piega, raggio di piega, sviluppo, fattore K, lembo minimo, pressopiegatura, tranciatura, punzonatura, imbutitura, forza di piega, sheet metal, bend, piegare, pressa piegatrice, forza per piegare, crepa sulla piega, foro vicino alla piega]
+parole: [lamiera, piegatura, piega, raggio di piega, sviluppo, fattore K, lembo minimo, pressopiegatura, tranciatura, punzonatura, imbutitura, forza di piega, sheet metal, bend, piegare, pressa piegatrice, forza per piegare, crepa sulla piega, foro vicino alla piega, ritorno elastico, calandratura, calandra, curvare una lamiera, tornitura in lastra, piegare un cilindro]
 dati: []
 verifica: B/C
-fonti: [F113, F114, F00]
+fonti: [F113, F114, F00, F187]
 ---
 # Lamiera
 
@@ -45,7 +45,9 @@ SolidWorks usa lo stesso K. Il valore vero dipende da cava, coltello e lotto: ch
 - Forza: F = (1 + 4·s/V)·Rm·s²·L / V. Il raggio interno lo fa la cava: circa 0,16·V per acciaio, 0,22·V per inox, 0,14·V per alluminio 5754.
 - Ritorno elastico: 1–2° acciaio dolce, 2–4° inox, 2–5° alluminio duro: si piega di più.
 
-| Raggio interno minimo (verifica C) |  |
+## Raggio di piega minimo (verifica C)
+
+| Materiale della lamiera | raggio interno minimo |
 |---|---|
 | acciaio dolce DC01, S235 | 0,5–1·s |
 | S355 | 1,5–2·s |
@@ -53,7 +55,7 @@ SolidWorks usa lo stesso K. Il valore vero dipende da cava, coltello e lotto: ch
 | alluminio 5754 H22 | 1–1,5·s |
 | alluminio 6082 T6 | 2–4·s: si crepa, piega allo stato T4 |
 
-Piega di traverso alla direzione di laminazione.
+Piega di traverso alla direzione di laminazione: nel verso della laminazione il raggio va aumentato di circa la metà.
 
 ## Regole di disegno
 
@@ -82,3 +84,11 @@ Calcolo diretto: `python manuale.py calcola imbutitura d=50 h=40 s=1`.
 - Grinze: più premilamiera. Strappo sul fondo: meno premilamiera, raggi più grandi, più lubrificante.
 
 Coni, cilindri e gomiti: [sviluppi](../05-disegno/assonometrie-sviluppi.md). Altri processi: [scelta del processo](scelta-processo.md).
+
+## Ritorno elastico e calandratura
+
+- Raggio prima e dopo: Ri/Rf = 4·x³ − 3·x + 1, con x = Ri·Re/(E·s).
+- S235 spessore 2, piegato a raggio 50: x = 0,028, torna a 54,6. Con raggi piccoli non si vede, con raggi grandi comanda lui.
+- Calandra a tre rulli: i due bordi restano piatti per circa metà della distanza tra i rulli inferiori. Piega prima i bordi o tagliali dopo.
+- Cilindro: sviluppo = π·(diametro interno + s).
+- Tornitura in lastra: pezzi rotondi in piccola serie, da un disco grande fino a circa 1,7 volte il pezzo.

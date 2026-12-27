@@ -4,10 +4,10 @@ it: lavorazioni-non-convenzionali
 title: Laser, EDM, waterjet, ultrasonic machining
 section: 07 Manufacturing
 standards: [ISO 9013, ISO 14137]
-keywords: [laser cutting, EDM, wire EDM, sinker EDM, waterjet, plasma cutting, ultrasonic machining, electron beam, photochemical etching, kerf, taglio laser, elettroerosione, cut with a laser, drill hardened steel]
+keywords: [laser cutting, EDM, wire EDM, sinker EDM, waterjet, plasma cutting, ultrasonic machining, electron beam, photochemical etching, kerf, taglio laser, elettroerosione, cut with a laser, drill hardened steel, electron beam welding, EBW]
 data: []
 check: C
-sources: [F111, F00]
+sources: [F111, F00, F180]
 ---
 # Non-conventional machining
 
@@ -52,3 +52,10 @@ sources: [F111, F00]
 | oxyfuel | 1–5 |
 
 A thermally cut edge in steel with more than 0.3 % carbon hardens: drill before cutting, or grind it.
+
+## Electron beam
+
+- Accelerated electrons (usually 60–200 kV) heat a tiny spot: 10³–10⁵ W/mm². It needs a vacuum.
+- Welding: narrow and deep bead, up to 50 times its width in high vacuum; steel above 150 mm in one pass, very little distortion.
+- Limits: vacuum chamber as large as the part, machined edges without gap, X-ray shielding, demagnetised parts.
+- When it pays: finished gears to join, turbines, titanium, large thicknesses. Otherwise laser costs less.

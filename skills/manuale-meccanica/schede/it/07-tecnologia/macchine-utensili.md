@@ -4,10 +4,10 @@ en: machine-tools
 titolo: Macchine utensili, precisione, cicli di lavoro, tempi e costi
 sezione: 07 Tecnologia meccanica
 norme: [ISO 230-1, ISO 230-2, ISO 286-1, ISO 21920-1]
-parole: [tornio, fresatrice, centro di lavoro, alesatrice, dentatrice, creatore, brocciatrice, stozzatrice, limatrice, ciclo di lavorazione, cartellino, tempo ciclo, costo pezzo, lotto economico, alta velocità, machine tool, attacco mandrino, ISO 40, BT40, HSK, potenza del tornio, fissaggio del pezzo, tenere fermo il pezzo, morsa, autocentrante, tenere una barra tonda sulla fresa]
+parole: [tornio, fresatrice, centro di lavoro, alesatrice, dentatrice, creatore, brocciatrice, stozzatrice, limatrice, ciclo di lavorazione, cartellino, tempo ciclo, costo pezzo, lotto economico, alta velocità, machine tool, attacco mandrino, ISO 40, BT40, HSK, potenza del tornio, fissaggio del pezzo, tenere fermo il pezzo, morsa, autocentrante, tenere una barra tonda sulla fresa, testa a dividere, divisore, apparecchio divisore, sega a nastro, segatura, tagliare una barra, troncare, denti della sega, velocità della sega, sicurezza in officina, potenza tipica]
 dati: []
 verifica: C
-fonti: [F41, F00]
+fonti: [F41, F00, F173, F174]
 ---
 # Macchine utensili e cicli di lavoro
 
@@ -54,6 +54,37 @@ Un cartellino di lavorazione elenca per ogni fase: macchina, attrezzatura, utens
 - Passate radiali piccole (5–15 % del diametro), profonde, con Vc 3–5 volte quella normale: il calore esce col truciolo.
 - Percorsi senza spigoli e utensile corto bilanciato (ISO 21940-11, G 2,5 oltre 15 000 giri/min).
 - Serve una macchina rigida con controllo veloce: su una macchina leggera vale il principio (poco radiale), non la velocità.
+
+## Testa a dividere
+
+Calcolo diretto: `python manuale.py calcola divisore divisioni=17`
+
+- Rapporto usuale 40:1: giri di manovella = 40/z, oppure angolo/9.
+- Dischi Brown & Sharpe, cerchi da 15 a 20; 21, 23, 27, 29, 31, 33; 37, 39, 41, 43, 47, 49 fori.
+- 17 denti: 2 giri e 6 fori sul cerchio da 17. 28 denti: 1 giro e 9 fori sul cerchio da 21.
+- Se nessun cerchio va bene (per esempio 127) serve la divisione differenziale o un quarto asse CNC.
+
+## Tagliare barre e tubi: segatura
+
+Sempre almeno **tre denti** nel pezzo, altrimenti si rompono. Lama a nastro, denti per pollice (verifica C):
+
+| Pieno Ø 25 | Pieno Ø 50 | Pieno Ø 100 | Pieno Ø 200 | Tubo, parete 2–3 | parete 5 | parete 10 |
+|---|---|---|---|---|---|---|
+| 10/14 | 6/10 | 3/4 | 2/3 | 10/14 | 6/10 | 4/6 |
+
+Velocità con lama bimetallica e refrigerante, m/min, pezzo di circa 100 mm:
+
+| S235 | C45, 42CrMo4 | 1.4301 | 1.4404 | acciaio per utensili | ghisa | alluminio | ottone | titanio |
+|---|---|---|---|---|---|---|---|---|
+| 75–80 | 70 | 35 | 25 | 25–45 | 30–70 | oltre 85 | 60–90 | 20–25 |
+
+- A secco togli il 30–50 %; pezzo da 6 mm +15 %, da 200 mm −12 %. Trucioli blu = troppo veloce; polvere = avanzamento basso.
+- Lamiera e profili sottili: cesoia o taglio laser, vedi [lamiera](lamiera.md).
+
+## Sicurezza al banco
+
+- Occhiali sempre; niente guanti, maniche larghe o capelli sciolti vicino a un mandrino che gira.
+- Togli la chiave dal mandrino prima di avviare. Misura e pulisci solo a macchina ferma; i trucioli con il gancio, mai con le mani.
 
 ## Attrezzature
 

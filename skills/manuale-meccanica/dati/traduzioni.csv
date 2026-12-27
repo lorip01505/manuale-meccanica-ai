@@ -208,3 +208,40 @@ Zama ZP5,Zinc alloy ZP5
 normale,normal
 alternato,alternating
 Inconel 718,Inconel 718
+foro H7 10 o 12,bore H7 10 or 12
+foro H7 12 o 14,bore H7 12 or 14
+foro H7 14 o 16,bore H7 14 or 16
+foro H7 18 o 20,bore H7 18 or 20
+foro H7 22 o 26,bore H7 22 or 26
+sfera,ball knob
+pomello a stella,star knob
+vite zigrinata,knurled screw
+volantino,handwheel
+metallo,metal
+plastica,plastic
+composito,composite
+Qualità,Quality
+Sollevamento,Lifting
+Ergonomia,Ergonomics
+acciaio S235JR,steel S235JR
+acciaio S355J2,steel S355J2
+acciaio C45E,steel C45E
+acciaio 42CrMo4,steel 42CrMo4
+inox 1.4301,stainless 1.4301
+inox 1.4404,stainless 1.4404
+ghisa EN-GJL-250,cast iron EN-GJL-250
+ghisa EN-GJS-500-7,cast iron EN-GJS-500-7
+alluminio EN AW-6082,aluminium EN AW-6082
+alluminio EN AW-7075,aluminium EN AW-7075
+magnesio AZ31B,magnesium AZ31B
+ottone CuZn39Pb3,brass CuZn39Pb3
+bronzo CuSn12-C,bronze CuSn12-C
+carbonio quasi isotropo,quasi-isotropic carbon
+PLA stampato,printed PLA
+ABS stampato,printed ABS
+fino a 16 mm,up to 16 mm
+"Rm, fragile","Rm, brittle"
+centrifugato,centrifugally cast
+laminato,laminate
+estruso,extruded
+"FDM, piano XY","FDM, XY plane"

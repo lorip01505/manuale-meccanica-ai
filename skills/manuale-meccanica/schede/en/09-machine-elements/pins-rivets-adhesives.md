@@ -4,7 +4,7 @@ it: perni-rivetti-incollaggi
 title: Clevis pins, rivets and adhesive joints
 section: 09 Machine elements
 standards: [ISO 2340, ISO 2341, ISO 15977, ISO 15979, ISO 14588, ISO 10123, ISO 4587]
-keywords: [clevis pin, pin joint, fork, rivet, blind rivet, pop rivet, adhesive, glue, bonded joint, threadlocker, retaining compound, loctite, rivetto, glue two parts, glue tubes, riveting]
+keywords: [clevis pin, pin joint, fork, rivet, blind rivet, pop rivet, adhesive, glue, bonded joint, threadlocker, retaining compound, loctite, rivetto, glue two parts, glue tubes, riveting, double shear, pin in shear]
 data: [rivetti-iso15977.csv]
 check: A/C
 sources: [F95, F99, F00]

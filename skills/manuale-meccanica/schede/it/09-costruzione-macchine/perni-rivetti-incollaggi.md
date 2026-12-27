@@ -4,7 +4,7 @@ en: pins-rivets-adhesives
 titolo: Perni, rivetti e incollaggi
 sezione: 09 Costruzione di macchine
 norme: [ISO 2340, ISO 2341, ISO 15977, ISO 15979, ISO 14588, ISO 10123, ISO 4587]
-parole: [perno, perni, forcella, rivetto, rivetti, rivetto cieco, ribattino, incollaggio, colla, adesivo strutturale, frenafiletti, loctite, bloccante, rivet, adhesive, incollare due pezzi, incollare tubi, rivettare]
+parole: [perno, perni, forcella, rivetto, rivetti, rivetto cieco, ribattino, incollaggio, colla, adesivo strutturale, frenafiletti, loctite, bloccante, rivet, adhesive, incollare due pezzi, incollare tubi, rivettare, doppia sezione, perno a taglio]
 dati: [rivetti-iso15977.csv]
 verifica: A/C
 fonti: [F95, F99, F00]

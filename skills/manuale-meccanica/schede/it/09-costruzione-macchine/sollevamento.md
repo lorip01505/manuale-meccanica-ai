@@ -4,10 +4,10 @@ en: lifting
 titolo: Funi, catene, golfari e sollevamento
 sezione: 09 Costruzione di macchine
 norme: [DIN 580, EN 12385-4, EN 13414-1, EN 818-4, ISO 16625, EN 13155]
-parole: [fune, funi, golfare, golfari, sollevamento, imbracatura, braca, tirante, catena grado 80, WLL, portata, coefficiente di utilizzazione, tamburo, puleggia per fune, gancio, wire rope, eyebolt, angolo delle braghe, gru, sollevare, braca a due bracci, grillo, lunghezza della braca]
+parole: [fune, funi, golfare, golfari, sollevamento, imbracatura, braca, tirante, catena grado 80, WLL, portata, coefficiente di utilizzazione, tamburo, puleggia per fune, gancio, wire rope, eyebolt, angolo delle braghe, gru, sollevare, braca a due bracci, grillo, lunghezza della braca, argano, paranco, gruppo del meccanismo, potenza di un argano, carrucola]
 dati: [golfari-din580.csv]
 verifica: A/C
-fonti: [F86, F100, F101, F00]
+fonti: [F86, F100, F101, F00, F191]
 ---
 # Funi, golfari e sollevamento
 
@@ -44,7 +44,7 @@ Rottura minima F = K·d²·R / 1000 (kN), classi 6×19 e 6×36: K = 0,330 con an
 | anima tessile, grado 1770, kN | 21,0 | 37,4 | 58,4 | 84,1 | 150 | 234 |
 | anima metallica, grado 1770, kN | 22,7 | 40,3 | 63,0 | 90,7 | 161 | 252 |
 
-- Tamburo e pulegge: diametro almeno 18–25 volte la fune secondo il gruppo del meccanismo (ISO 16625); gola con raggio 0,53–0,55·d (verifica C).
+- Tamburo e pulegge: diametro da 11 a 28 volte la fune secondo il gruppo del meccanismo, vedi la tabella dell'argano; gola con raggio 0,53–0,55·d (verifica C).
 - Sul tamburo restano sempre almeno 2 spire morte.
 - Scarta la fune con un trefolo rotto, schiacciamenti, cappi, corrosione, oppure diametro calato del 7–10 %.
 
@@ -62,6 +62,20 @@ Fattore da moltiplicare per il WLL di un braccio. Oltre 60° è vietato. Con 4 b
 |---|---|---|---|---|---|---|
 | 1 braccio, t | 1,12 | 2,0 | 3,15 | 5,3 | 8,0 | 12,5 |
 | 2 bracci 0–45°, t | 1,6 | 2,8 | 4,25 | 7,5 | 11,2 | 17,0 |
+
+## Argano: fune, tamburo, motore
+
+Gruppo del meccanismo da M1 (uso raro) a M8 (continuo e pesante), una fune su uno strato:
+
+| Gruppo | M1 | M2 | M3 | M4 | M5 | M6 | M7 | M8 |
+|---|---|---|---|---|---|---|---|---|
+| rottura / tiro, almeno | 3,15 | 3,35 | 3,55 | 4 | 4,5 | 5,6 | 7,1 | 9 |
+| tamburo Ø / fune Ø, almeno | 11,2 | 12,5 | 14 | 16 | 18 | 20 | 22,4 | 25 |
+| puleggia Ø / fune Ø, almeno | 12,5 | 14 | 16 | 18 | 20 | 22,4 | 25 | 28 |
+
+- Valori di ISO 16625:2013, da usare per la prima scelta: l'edizione **2025** chiede anche la verifica a fatica della fune. Per i tiranti e gli accessori vale invece il coefficiente 5 qui sotto.
+- Potenza = peso · velocità / rendimento: 1000 kg a 0,1 m/s con η 0,8 → 1,2 kW. Sempre con freno a mancanza di corrente.
+- Paranco con n tratti: tiro F = Q/(n·η), ma la fune corre n volte di più. La fune non deve arrivare al tamburo con più di 4° di deviazione.
 
 ## Coefficienti di utilizzazione
 

@@ -48,6 +48,7 @@ Read this index, then open **one** sheet. Check level: A two sources or a verifi
 | CAD and FEA: model, exchange files, checks (CAD, 3D model, STEP, STL, DXF, exchange format, export) | `schede/en/05-drawing/cad-fea.md` | B/C |
 | Design methods: requirements, choice, FMEA, DFMA, preferred numbers, costs, schedule (design method, design process, requirements, requirements list, morphological chart, decision matrix, FMEA) | `schede/en/05-drawing/design-methods.md` | B/C |
 | Dimensioning: rules, symbols, systems of dimensions (dimensioning, dimensions, dimension line, dimension symbols, auxiliary dimension, functional dimension, chain dimensioning) | `schede/en/05-drawing/dimensioning.md` | B/C |
+| Ergonomics: body sizes, forces, working heights, minimum gaps (ergonomics, anthropometry, body sizes, percentile, P5, P95, working height) | `schede/en/05-drawing/ergonomics.md` | A/B |
 | General tolerances (ISO 2768:2026, formerly ISO 2768-1 and 2768-2) (general tolerances, untoleranced dimensions, 2768-m, 2768-mK, class m, class f, chamfers) | `schede/en/05-drawing/general-tolerances.md` | A |
 | Geometrical tolerances (GPS): symbols and datums (geometrical tolerances, flatness, perpendicularity, position, coaxiality, parallelism, cylindricity) | `schede/en/05-drawing/geometrical-tolerances.md` | B |
 | ISO 286 size tolerances and fits (tolerance, fit, fits and tolerances, hole basis, shaft basis, H7, g6) | `schede/en/05-drawing/iso286-fits.md` | A |
@@ -55,9 +56,11 @@ Read this index, then open **one** sheet. Check level: A two sources or a verifi
 | Surface roughness: Ra, Rz, N grades and processes (surface roughness, surface finish, surface texture, Ra, Rz, N6, N7) | `schede/en/05-drawing/surface-roughness.md` | A |
 | Technical drawing: sheet sizes, scales, lines, projections (drawing, sheet size, A3, A4, scale, lines, line types) | `schede/en/05-drawing/technical-drawing.md` | B |
 | Tolerance stack-up: smallest and largest gap of an assembly (tolerance stack, stack-up, tolerance chain, assembly gap, closing dimension, worst case, root sum square) | `schede/en/05-drawing/tolerance-stack.md` | A |
+| Useful geometry: arcs, polygons, bolt circles, tangents, areas and volumes (arc, chord, sagitta, arc height, radius from chord and height, regular polygon, hexagon) | `schede/en/05-drawing/useful-geometry.md` | A |
 | Views, sections and conventional representations (views, section, cut, hatching, first angle, auxiliary view, detail view) | `schede/en/05-drawing/views-sections.md` | B |
 | **06 Materials** | | |
 | Aluminium alloys for extrusions and bars (aluminium, aluminum, 6060, 6063, 6082, 6061, 7075) | `schede/en/06-materials/aluminium.md` | A/B |
+| Choosing a material: lightness indices, cost, material for each part (which material, material selection, material for a shaft, material for a bracket, light material, steel or aluminium, specific stiffness) | `schede/en/06-materials/choosing-a-material.md` | C |
 | Corrosion, galvanic couples, wear, lubricants (corrosion, galvanic corrosion, galvanic series, rust, pitting, crevice corrosion, stress corrosion) | `schede/en/06-materials/corrosion-wear.md` | B/C |
 | Steel hardness: HV, HB, HRC and tensile strength (hardness, HRC, HB, HBW, HV, HRB, Rockwell) | `schede/en/06-materials/hardness.md` | A |
 | Heat treatment: hardening, tempering, case hardening, nitriding (heat treatment, hardening, quenching, tempering, annealing, normalising, stress relief) | `schede/en/06-materials/heat-treatment.md` | B/C |
@@ -85,6 +88,7 @@ Read this index, then open **one** sheet. Check level: A two sources or a verifi
 | Machine tools, accuracy, process planning, time and cost (machine tool, lathe, milling machine, machining centre, boring mill, gear hobbing, broaching) | `schede/en/07-technology/machine-tools.md` | C |
 | Forging, rolling, extrusion, drawing (forging, drop forging, rolling, extrusion, wire drawing, metal forming, recrystallisation) | `schede/en/07-technology/metal-forming.md` | C |
 | Laser, EDM, waterjet, ultrasonic machining (laser cutting, EDM, wire EDM, sinker EDM, waterjet, plasma cutting, ultrasonic machining) | `schede/en/07-technology/non-conventional-machining.md` | C |
+| Quality control: Cpk, control charts, AQL sampling, certificates (quality, quality control, Cpk, Cp, process capability, control chart, X-bar R chart) | `schede/en/07-technology/quality-control.md` | A/B |
 | Sheet metal: bending, punching, deep drawing (sheet metal, bending, bend radius, flat pattern, K factor, bend allowance, bend deduction) | `schede/en/07-technology/sheet-metal.md` | B/C |
 | Welding: fillet welds, quality levels, standards (weld, welding, fillet weld, throat, leg length, MIG, TIG) | `schede/en/07-technology/welding.md` | A/C |
 | **08 Mechanics** | | |
@@ -110,6 +114,7 @@ Read this index, then open **one** sheet. Check level: A two sources or a verifi
 | Which drive to choose: gears, belts, chains, screws, reducers (which drive, drive selection, compare drives, belt or chain, belt or gears, robot reducer, backlash) | `schede/en/09-machine-elements/choosing-a-drive.md` | B/C |
 | Circlips for shafts and bores, and their grooves (circlip, retaining ring, snap ring, Seeger ring, circlip groove, groove diameter, DIN 471) | `schede/en/09-machine-elements/circlips.md` | A |
 | Helical compression springs (spring, compression spring, spring rate, spring constant, stiffness, wire, coils) | `schede/en/09-machine-elements/compression-springs.md` | A |
+| Conveyors: belts, screws, roller tracks (belt conveyor, conveyor, conveyor capacity, conveyor power, screw conveyor, auger, roller conveyor) | `schede/en/09-machine-elements/conveyors.md` | B/C |
 | Shaft couplings: types, misalignment, selection (coupling, couplings, flexible coupling, jaw coupling, rigid coupling, universal joint, Oldham) | `schede/en/09-machine-elements/couplings.md` | B/C |
 | Slider-crank and flywheel (crank, connecting rod, slider-crank, crankshaft, piston, stroke, flywheel) | `schede/en/09-machine-elements/crank-flywheel.md` | A/C |
 | Gear tooth strength (gear strength, tooth strength, Lewis, root bending, pitting, contact stress, gear rating) | `schede/en/09-machine-elements/gear-strength.md` | A/C |
@@ -117,6 +122,7 @@ Read this index, then open **one** sheet. Check level: A two sources or a verifi
 | Heat-set threaded inserts for plastics and 3D printing (heat-set insert, threaded insert, brass insert, ruthex, CNC Kitchen, thread in plastic, thread in PETG) | `schede/en/09-machine-elements/heat-set-inserts.md` | A |
 | Helical and bevel gears, worm drives, harmonic and cycloidal reducers (helical gear, bevel gear, worm gear, worm drive, harmonic drive, strain wave, cycloidal) | `schede/en/09-machine-elements/helical-bevel-worm-gears.md` | A/C |
 | Clearance holes, counterbores and countersinks for screws (clearance hole, through hole, hole for screw, counterbore, countersink, spotface, bolt hole size) | `schede/en/09-machine-elements/holes-for-screws.md` | A |
+| Inch threads UNC and UNF: pitch, tap drill, clearance hole, screw grades (UNC, UNF, inch screw, American thread, 1/4-20, quarter inch, 3/8-16) | `schede/en/09-machine-elements/inch-threads.md` | A |
 | Trapezoidal lead screws (Tr) (lead screw, trapezoidal thread, Tr8x2, Tr16x4, T8, power screw, lead screw nut) | `schede/en/09-machine-elements/lead-screws.md` | A |
 | Ropes, chains, eyebolts and lifting (wire rope, rope, eyebolt, lifting, sling, chain sling, grade 80) | `schede/en/09-machine-elements/lifting.md` | A/C |
 | Linear guides, ball bushings, ball screws (linear guide, linear rail, carriage, block, MGN12, HGR20, LM8UU) | `schede/en/09-machine-elements/linear-motion.md` | A/B/C |
@@ -124,6 +130,7 @@ Read this index, then open **one** sheet. Check level: A two sources or a verifi
 | ISO metric threads: pitch, tap drill, stress area, engagement (thread, metric thread, pitch, coarse pitch, fine pitch, tap drill, tapping) | `schede/en/09-machine-elements/metric-threads.md` | A |
 | Nuts and washers (nut, hex nut, lock nut, nyloc, thin nut, jam nut, washer) | `schede/en/09-machine-elements/nuts-washers.md` | A |
 | O-rings: grooves, squeeze, sizes (o-ring, seal, o-ring groove, gland, groove depth, squeeze, cross section) | `schede/en/09-machine-elements/o-rings.md` | A |
+| Operating elements: knobs, ball knobs, knurled screws, handwheels (knob, star knob, star grip, ball knob, handle, handwheel, knurled screw) | `schede/en/09-machine-elements/operating-elements.md` | B |
 | Extension, torsion, disc and gas springs (leaf spring, torsion bar, flexure, extension spring, tension spring, torsion spring, disc spring) | `schede/en/09-machine-elements/other-springs.md` | A/C |
 | Parallel keys and keyways (parallel key, key, keyway, shaft key, key dimensions, hub keyway, shaft keyway) | `schede/en/09-machine-elements/parallel-keys.md` | A |
 | Clevis pins, rivets and adhesive joints (clevis pin, pin joint, fork, rivet, blind rivet, pop rivet, adhesive) | `schede/en/09-machine-elements/pins-rivets-adhesives.md` | A/C |
@@ -133,6 +140,7 @@ Read this index, then open **one** sheet. Check level: A two sources or a verifi
 | Bushings and plain bearings (bushing, plain bearing, sleeve bearing, journal bearing, pv, sintered bronze, PTFE) | `schede/en/09-machine-elements/plain-bearings.md` | A/C |
 | Press fits: pressure, torque, shrink fitting (press fit, interference fit, shrink fit, force fit, contact pressure, Lamé, hub) | `schede/en/09-machine-elements/press-fits.md` | A |
 | Property classes of screws, shear and tension check (property class, strength class, 8.8, 10.9, 12.9, A2-70, A4-80) | `schede/en/09-machine-elements/property-classes.md` | A |
+| Rod ends and cam followers: sizes, mounting, adjustment (rod end, heim joint, ball joint, spherical bearing, adjustable rod, tie rod, cam follower) | `schede/en/09-machine-elements/rod-ends-cam-followers.md` | B |
 | ISO 606 roller chains: sizes, sprockets, selection (roller chain, chain drive, sprocket, chain wheel, chain pitch, 08B, 10B) | `schede/en/09-machine-elements/roller-chains.md` | A/C |
 | Angular contact, roller, tapered, thrust and needle bearings (roller bearing, tapered roller bearing, cylindrical roller bearing, angular contact bearing, thrust bearing, needle bearing, drawn cup) | `schede/en/09-machine-elements/roller-thrust-bearings.md` | A/C |
 | Screw dimensions: socket head, countersunk, button, hexagon, set screws (screw, bolt, socket head cap screw, cap screw, countersunk screw, button head, hexagon head) | `schede/en/09-machine-elements/screw-dimensions.md` | A |
@@ -153,6 +161,7 @@ Read this index, then open **one** sheet. Check level: A two sources or a verifi
 - cad-fea: ISO 10303-242, ISO 16792
 - design-methods: ISO 3, ISO 17, ISO 12100
 - dimensioning: ISO 129-1, ISO 14405-1, ISO 3098-1, ISO 128-2
+- ergonomics: ISO 14738, ISO 11228-1, ISO 13854, ISO 13857
 - general-tolerances: ISO 2768, ISO 2768-1, ISO 2768-2, ISO 22081, ISO 13715
 - geometrical-tolerances: ISO 1101, ISO 5459, ISO 8015, ISO 14405-1, ISO 2692, ISO 5458, ISO 1660
 - iso286-fits: ISO 286-1, ISO 286-2
@@ -172,7 +181,7 @@ Read this index, then open **one** sheet. Check level: A two sources or a verifi
 - rubber-wood-glass: ISO 1629, EN 338, ISO 48-4
 - sintered-composites: ISO 5755, ISO 2740, ISO 3325, ISO 14125
 - special-steels: ISO 683-3, EN 10084, EN 10083-3, ISO 683-17, ISO 4957, EN 10270-1, EN 10085
-- steels: EN 10025-2, ISO 683-1, ISO 683-2, EN 10083-2, EN 10083-3, EN 10088-3, EN 10027-1
+- steels: EN 10025-2, ISO 683-1, ISO 683-2, EN 10083-2, EN 10083-3, EN 10088-3, EN 10027-1, EN 10277, EN 10346
 - surface-treatments: ISO 1461, ISO 2081, ISO 4042, ISO 10683, ISO 10684, ISO 7599, ISO 10074, ISO 4527, ISO 6158, ISO 9717, ISO 12944-5, ISO 9223, ISO 9227
 - additive-manufacturing: ISO/ASTM 52900, ISO/ASTM 52910, ISO/ASTM 52911-1, ISO/ASTM 52921
 - casting: ISO 8062-3, ISO 8062-1, ISO 8062-4, EN 12680-1
@@ -185,6 +194,7 @@ Read this index, then open **one** sheet. Check level: A two sources or a verifi
 - machine-tools: ISO 230-1, ISO 230-2, ISO 286-1, ISO 21920-1
 - metal-forming: EN 10243-1, ISO 8062-1, EN 755-9, EN 10278
 - non-conventional-machining: ISO 9013, ISO 14137
+- quality-control: ISO 2859-1, ISO 7870-2, ISO 9001
 - sheet-metal: DIN 6935, ISO 7438, EN 10131, EN 10051, ISO 2768-1
 - welding: EN 1993-1-8, ISO 2553, ISO 5817, ISO 13920, ISO 9606-1, ISO 15614-1, ISO 3834-2, ISO 4063, ISO 9692-1, EN 1011-2
 - fatigue-notches: EN 1993-1-9, DIN 743-1
@@ -195,11 +205,13 @@ Read this index, then open **one** sheet. Check level: A two sources or a verifi
 - channels-angles: EN 10365, EN 10056-1, EN 10279, EN 10056-2, EN 10219-2, EN 10210-2
 - circlips: DIN 471, DIN 472, UNI 7435, UNI 7437
 - compression-springs: EN 13906-1, EN 10270-1, EN 10270-3
+- conveyors: ISO 5048, ISO 7119
 - couplings: DIN 740-2
 - gear-strength: ISO 6336-1, ISO 6336-2, ISO 6336-3, ISO 6336-5, ISO 1328-1
 - gears: ISO 54, ISO 53, ISO 21771-1, ISO 1328-1, ISO 6336-1, ISO 6336-2, ISO 6336-3
 - helical-bevel-worm-gears: ISO 21771-1, ISO 23509, ISO 10828, ISO 54
 - holes-for-screws: ISO 273, DIN 974-1, DIN 74
+- inch-threads: ASME B1.1, ASME B18.2.8, ISO 1222
 - lead-screws: ISO 2901, ISO 2902, ISO 2903, ISO 2904
 - lifting: DIN 580, EN 12385-4, EN 13414-1, EN 818-4, ISO 16625, EN 13155
 - linear-motion: ISO 12090-1, ISO 14728-1, ISO 10285, ISO 3408-1, ISO 3408-5
@@ -207,19 +219,21 @@ Read this index, then open **one** sheet. Check level: A two sources or a verifi
 - metric-threads: ISO 68-1, ISO 261, ISO 262, ISO 724, ISO 965-1, ISO 273
 - nuts-washers: ISO 4032, ISO 4035, ISO 7040, ISO 10511, ISO 898-2, ISO 7089, ISO 7090, ISO 7093-1, DIN 934, DIN 985, DIN 125, DIN 9021
 - o-rings: ISO 3601-1, ISO 3601-2, ISO 3601-3
+- operating-elements: DIN 319, DIN 6336, DIN 464, DIN 950
 - other-springs: EN 13906-2, EN 13906-3, EN 16983, EN 16984
 - parallel-keys: DIN 6885-1, UNI 6604
 - pins-rivets-adhesives: ISO 2340, ISO 2341, ISO 15977, ISO 15979, ISO 14588, ISO 10123, ISO 4587
 - pins: ISO 8734, ISO 2338, ISO 8752, DIN 6325, DIN 1481
 - pipe-threads: ISO 228-1, ISO 7-1
-- pipes-vessels: ISO 4200, EN 10255, EN 1092-1, EN 13480-3, EN 13445-3, ISO 6708
+- pipes-vessels: ISO 4200, EN 10255, EN 1092-1, EN 13480-3, EN 13445-3, ISO 6708, ISO 4126-7
 - plain-bearings: ISO 3547-1, ISO 2795, ISO 4379, ISO 7902-1
 - press-fits: DIN 7190-1, ISO 286-1
 - property-classes: ISO 898-1, ISO 898-2, ISO 3506-1, EN 1993-1-8
+- rod-ends-cam-followers: ISO 12240-4
 - roller-chains: ISO 606, ISO 10823, DIN 8187-1, DIN 8188-1
 - roller-thrust-bearings: ISO 15, ISO 355, ISO 104, ISO 281, ISO 76, ISO 3245
 - screw-dimensions: ISO 4762, ISO 10642, ISO 7380-1, ISO 4014, ISO 4017, ISO 4026, ISO 4027, ISO 4028, ISO 4029, DIN 912, DIN 7991, DIN 931, DIN 933
-- shaft-seals: ISO 6194-1, DIN 3760, DIN 3761-1
+- shaft-seals: ISO 6194-1, DIN 3760, DIN 3761-1, EN 12756
 - splines: ISO 14, ISO 4156-1, DIN 5480-1, ISO 3912
 - steel-sections: EN 10365, EN 10034
 - timing-belts: ISO 13050, ISO 17396, ISO 19347, ISO 5296, ISO 5294, ISO 5295
@@ -299,7 +313,16 @@ Read this index, then open **one** sheet. Check level: A two sources or a verifi
 | `dati/coni-morse.csv` | Morse tapers 0–6: taper, diameters, length | B |
 | `dati/cave-t-iso299.csv` | T-slots 5–54 and matching bolts | A |
 | `dati/ghiere-km.csv` | lock nuts KM0–KM20 and MB washers: thread, sizes, keyway | A |
+| `dati/filettature-pollici.csv` | UNC and UNF: diameter, pitch, tap drill with 2B limits, clearance hole | A |
+| `dati/snodi-iso12240-4.csv` | rod ends series K: bore, thread, ball, head, lengths, tilt | B |
+| `dati/perni-folli.csv` | cam followers KR: roller, stud, thread, nut, contact face, torque | B |
+| `dati/organi-manovra.csv` | ball knobs, star knobs, knurled screws, handwheels: diameter, mounting, height, hub | B |
+| `dati/campionamento-aql.csv` | sample size and accepted defectives by lot and AQL, level II | A |
+| `dati/carte-controllo.csv` | constants A2, D3, D4, d2, A3, B3, B4, c4 for groups of 2 to 10 | A |
+| `dati/nastri-trasportatori.csv` | material section and moving masses by belt width | B |
+| `dati/confronto-materiali.csv` | E, density, strength, cost per kg relative to S235 | C |
 | `dati/traduzioni.csv` | English translation of the texts in the tables |  |
+| `dati/traduzioni-colonne.csv` | English names of the columns, for the table command | A |
 | `dati/argomenti-assenti.csv` | related topics the handbook does not cover |  |
 
 ## Not in the handbook

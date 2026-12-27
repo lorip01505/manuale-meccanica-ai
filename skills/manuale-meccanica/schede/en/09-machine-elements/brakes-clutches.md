@@ -4,10 +4,10 @@ it: freni-innesti
 title: Friction brakes and clutches
 section: 09 Machine elements
 standards: []
-keywords: [brake, clutch, disc brake, band brake, drum brake, friction clutch, lining, braking torque, freewheel, freno, frizione, hold without power, parking brake, electromagnetic brake]
+keywords: [brake, clutch, disc brake, band brake, drum brake, friction clutch, lining, braking torque, freewheel, freno, frizione, hold without power, parking brake, electromagnetic brake, torque limiter, overload, shear pin, one-way clutch, backstop, safety coupling]
 data: [materiali-freni.csv]
 check: A/C
-sources: [F94, F00]
+sources: [F94, F00, F183]
 ---
 # Friction brakes and clutches
 
@@ -52,6 +52,18 @@ In design use the lowest μ of the range and keep the pressure at half the maxim
 - Clutch: the energy lost while slipping equals the energy given to the driven inertia.
 
 Example: J = 0.5 kg·m² at 1500 rpm, E = 0.5·157²/2 = 6162 J.
+
+## Overload protection
+
+| Device | How it works | Setting |
+|---|---|---|
+| friction limiter | slips and heats: stop the motor at once | 1.3 times the working torque with a steady load, 1.5 uneven, 1.8 with shocks |
+| ball limiter | snaps out cleanly and re-engages, good repeatability | as above |
+| shear pin | breaks and is replaced: cheap | T = k·n·r·(π·d²/4)·τ_R |
+
+- In the shear pin: n pins at radius r, k sheared sections per pin, τ_R about 0.6–0.8·Rm. One Ø4 pin of 500 MPa at radius 20, one section: about 88 N·m.
+- Put it on the fast shaft, where torque is small, but check that it protects the slow side too.
+- **Freewheel**: drives one way and overruns the other. Starters, backstops of uphill conveyors, bicycles.
 
 ## Safety
 

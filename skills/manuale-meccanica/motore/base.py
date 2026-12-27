@@ -48,6 +48,16 @@ def traduci(cella):
     return _traduzioni().get(cella, cella) if _stato["lingua"] == "en" else cella
 
 
+@lru_cache(maxsize=None)
+def _colonne():
+    return {riga["it"]: riga["en"] for riga in leggi_csv("traduzioni-colonne.csv")}
+
+
+def traduci_colonna(nome):
+    """Il nome di una colonna dei CSV, con gli spazi, nella lingua dei messaggi."""
+    return _colonne().get(nome, nome) if _stato["lingua"] == "en" else nome
+
+
 # --------------------------------------------------------------------------
 # Lettura dei dati
 # --------------------------------------------------------------------------
@@ -119,6 +129,7 @@ def svuota_memoria():
     leggi_csv.cache_clear()
     leggi_dati.cache_clear()
     _traduzioni.cache_clear()
+    _colonne.cache_clear()
 
 
 def scrivi_testo(percorso, testo):

@@ -4,10 +4,10 @@ en: beams
 titolo: Travi inflesse: momenti massimi e frecce
 sezione: 08 Meccanica
 norme: []
-parole: [trave, trave continua, più appoggi, freccia, flessione, momento flettente, mensola, appoggiata, incastro, carico distribuito, carico concentrato, beam, deflection, sbalzo, quanto si abbassa, quanto si piega, flettere]
+parole: [trave, trave continua, più appoggi, freccia, flessione, momento flettente, mensola, appoggiata, incastro, carico distribuito, carico concentrato, beam, deflection, sbalzo, quanto si abbassa, quanto si piega, flettere, Castigliano, energia di deformazione, mensola a L, freccia di un telaio, braccio a L]
 dati: []
 verifica: A
-fonti: [F00]
+fonti: [F00, F190]
 ---
 # Travi inflesse
 
@@ -43,6 +43,19 @@ Calcolo diretto: `python manuale.py calcola trave schema=mensola-punta F=1000 L=
 | 4 | −0,107 – −0,071 – −0,107 | 0,077 – 0,036 – 0,036 – 0,077 | 0,393 – 1,143 – 0,929 – 1,143 – 0,393 |
 
 L'appoggio vicino all'estremità prende sempre più della sua campata. Freccia massima con 3 campate: 0,0069·q·L⁴/(E·I), circa metà della trave appoggiata. Un appoggio che cede cambia tutto: verifica anche il caso senza. Per altri schemi: equazione dei tre momenti, oppure una trave alla volta con i momenti agli estremi.
+
+## Energia di deformazione e Castigliano
+
+Per telai a L e bracci di robot, dove le formule pronte non bastano: lo spostamento sotto una forza è la derivata dell'energia, f = ∂U/∂F.
+
+- Energia: N²·L/(2·E·A) per trazione, ∫M²/(2·E·I) per flessione, T²·L/(2·G·J) per torsione.
+
+| Mensola a L: colonna lunga H, braccio lungo a, forza F in punta | Freccia sotto la forza |
+|---|---|
+| forza nel piano della L | F·a³/(3·E·I) + F·a²·H/(E·I) |
+| forza perpendicolare al piano | F·(a³ + H³)/(3·E·I) + F·a²·H/(G·J) |
+
+Il secondo termine pesa spesso più del primo: irrigidire solo il braccio serve a poco.
 
 ## Esempio
 

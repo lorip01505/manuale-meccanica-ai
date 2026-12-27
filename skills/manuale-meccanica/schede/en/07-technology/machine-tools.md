@@ -4,10 +4,10 @@ it: macchine-utensili
 title: Machine tools, accuracy, process planning, time and cost
 section: 07 Manufacturing
 standards: [ISO 230-1, ISO 230-2, ISO 286-1, ISO 21920-1]
-keywords: [machine tool, lathe, milling machine, machining centre, boring mill, gear hobbing, broaching, slotting, shaper, process plan, routing, cycle time, part cost, batch size, high speed machining, tornio, spindle taper, ISO 40, BT40, HSK, lathe power, workholding, hold the part, vice, chuck, hold a round bar on the mill]
+keywords: [machine tool, lathe, milling machine, machining centre, boring mill, gear hobbing, broaching, slotting, shaper, process plan, routing, cycle time, part cost, batch size, economic order quantity, high speed machining, tornio, spindle taper, ISO 40, BT40, HSK, lathe power, workholding, hold the part, vice, chuck, hold a round bar on the mill, dividing head, indexing head, band saw, sawing, cutting a bar, cut to length, saw blade teeth, saw speed, workshop safety, typical power]
 data: []
 check: C
-sources: [F41, F00]
+sources: [F41, F00, F173, F174]
 ---
 # Machine tools and process planning
 
@@ -54,6 +54,37 @@ A routing sheet lists for each step: machine, fixture, tool, parameters, check, 
 - Small radial passes (5–15 % of the diameter), deep, with Vc 3–5 times the normal one: heat leaves with the chip.
 - Paths without sharp corners and a short balanced tool (ISO 21940-11, G 2.5 above 15 000 rpm).
 - It needs a stiff machine with a fast control: on a light machine the principle holds (little radial), not the speed.
+
+## Dividing head
+
+Direct calculation: `python manuale.py calc dividing-head divisions=17`
+
+- Usual ratio 40:1: crank turns = 40/z, or angle/9.
+- Brown & Sharpe plates, circles of 15 to 20; 21, 23, 27, 29, 31, 33; 37, 39, 41, 43, 47, 49 holes.
+- 17 teeth: 2 turns and 6 holes on the 17 circle. 28 teeth: 1 turn and 9 holes on the 21 circle.
+- If no circle fits (for example 127) use differential indexing or a CNC fourth axis.
+
+## Cutting bars and tubes: sawing
+
+Always at least **three teeth** in the part, otherwise they break. Band blade, teeth per inch (check C):
+
+| Solid Ø 25 | Solid Ø 50 | Solid Ø 100 | Solid Ø 200 | Tube, wall 2–3 | wall 5 | wall 10 |
+|---|---|---|---|---|---|---|
+| 10/14 | 6/10 | 3/4 | 2/3 | 10/14 | 6/10 | 4/6 |
+
+Speed with a bimetal blade and coolant, m/min, part of about 100 mm:
+
+| S235 | C45, 42CrMo4 | 1.4301 | 1.4404 | tool steel | cast iron | aluminium | brass | titanium |
+|---|---|---|---|---|---|---|---|---|
+| 75–80 | 70 | 35 | 25 | 25–45 | 30–70 | above 85 | 60–90 | 20–25 |
+
+- Dry cut: 30–50 % less; 6 mm part +15 %, 200 mm part −12 %. Blue chips = too fast; dust = feed too low.
+- Sheet and thin sections: shear or laser cutting, see [sheet metal](sheet-metal.md).
+
+## Safety at the machine
+
+- Glasses always; no gloves, loose sleeves or loose hair near a turning spindle.
+- Take the key out of the chuck before starting. Measure and clean only with the machine stopped; chips with a hook, never by hand.
 
 ## Workholding
 

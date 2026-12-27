@@ -4,7 +4,7 @@ it: sezioni
 title: Geometrical properties of cross sections
 section: 08 Mechanics
 standards: []
-keywords: [second moment of area, moment of inertia, section modulus, W, rectangular section, tube, round bar, torsion, radius of gyration, parallel axis theorem, hollow section]
+keywords: [second moment of area, moment of inertia, section modulus, W, rectangular section, tube, round bar, torsion, radius of gyration, parallel axis theorem, hollow section, square tube, stiffness of a tube]
 data: []
 check: A
 sources: [F00]

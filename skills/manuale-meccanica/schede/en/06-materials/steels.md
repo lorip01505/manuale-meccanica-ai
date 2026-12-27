@@ -3,11 +3,11 @@ id: steels
 it: acciai
 title: Structural, heat-treatable and stainless steels
 section: 06 Materials
-standards: [EN 10025-2, ISO 683-1, ISO 683-2, EN 10083-2, EN 10083-3, EN 10088-3, EN 10027-1]
-keywords: [steel, S235, S275, S355, C45, 42CrMo4, 4140, 1045, 39NiCrMo3, stainless, 304, 316, yield strength, tensile strength, quenched and tempered, cold drawn, mechanical properties of steel]
+standards: [EN 10025-2, ISO 683-1, ISO 683-2, EN 10083-2, EN 10083-3, EN 10088-3, EN 10027-1, EN 10277, EN 10346]
+keywords: [steel, S235, S275, S355, C45, 42CrMo4, 4140, 1045, 39NiCrMo3, stainless, 304, 316, yield strength, tensile strength, quenched and tempered, cold drawn, mechanical properties of steel, free-cutting steel, 11SMn30, free machining steel, galvanised sheet, zinc coated sheet, DX51D, S250GD, Z275]
 data: [materiali-metallici.csv]
 check: A/B
-sources: [F04, F05, F06, F07, F15]
+sources: [F04, F05, F06, F07, F15, F185]
 ---
 # Steels
 
@@ -76,6 +76,28 @@ sources: [F04, F05, F06, F07, F15]
 <!-- /tabella -->
 
 Cold drawn stainless bars are stronger: use the certificate.
+
+## Free-cutting steels (EN 10277)
+
+Cold drawn 11SMn30+C (11SMnPb30 the same, with lead):
+
+| Ø mm | 5–10 | 10–16 | 16–40 | 40–63 | 63–100 |
+|---|---|---|---|---|---|
+| Rp0.2 min MPa | 440 | 410 | 375 | 305 | 245 |
+| Rm MPa | 510–810 | 490–760 | 460–710 | 400–650 | 360–630 |
+
+Sulphur (0.27–0.33 %) breaks the chip: excellent for turned series parts. **Do not weld it** and do not use it with shocks or fatigue.
+
+## Hot-dip galvanised sheet (EN 10346)
+
+| Steel | Re MPa | Rm MPa | A80 % | Use |
+|---|---|---|---|---|
+| DX51D | – | 270–500 | 22 | bending, profiles, ducts |
+| DX53D | 140–260 | 270–380 | 30 | deep drawing |
+| S250GD | 250 | 330 | 19 | light structures |
+| S350GD | 350 | 420 | 16 | light structures, more load |
+
+Zinc per side: Z100 7 µm, Z140 10 µm, Z275 20 µm. When welded the zinc evaporates: remove the layer in that area and extract the fumes.
 
 ## Reading the designation (EN 10027-1)
 

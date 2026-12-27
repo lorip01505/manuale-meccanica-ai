@@ -4,10 +4,10 @@ it: metrologia
 title: Metrology: instruments, uncertainty, checking tolerances
 section: 06 Materials
 standards: [ISO 1, ISO 3650, ISO 13385-1, ISO 3611, ISO 463, ISO 14253-1, ISO 1938-1, ISO/IEC Guide 98-3]
-keywords: [metrology, caliper, micrometer, dial gauge, gauge blocks, go no-go gauge, plug gauge, uncertainty, repeatability, Cp, Cpk, process capability, 20 degrees, measuring, calibro, measure squareness]
+keywords: [metrology, caliper, micrometer, dial gauge, gauge blocks, go no-go gauge, plug gauge, uncertainty, repeatability, Cp, Cpk, process capability, 20 degrees, measuring, calibro, measure squareness, sine bar, angle measurement, three wires, pitch diameter measurement, measuring a thread]
 data: []
 check: A/C
-sources: [F125, F00]
+sources: [F125, F00, F175]
 ---
 # Metrology
 
@@ -47,6 +47,24 @@ To build a size start from the last digit: 28.365 = 1.005 + 1.36 + 6 + 20.
 - Hole: **go** plug at the lower limit, **no-go** at the upper. Shaft: go ring or snap gauge at the upper limit.
 - Taylor principle: the go side checks the whole form (as long as the fit), the no-go a single size.
 - Threads: threaded plug or ring; the no-go may enter 2–3 turns at most.
+
+## Angles: sine bar
+
+- Put gauge blocks of height H = L·sin α under one roller, with L the distance between the rollers (100 or 200 mm): L 100, α 15° → H = 25.882.
+- An error of 10 µm on H is worth about 21 arc seconds with L 100. Above 45° the error grows quickly: measure the complementary angle.
+
+## Threads: three-wire method
+
+Direct calculation: `python manuale.py calc three-wires screw=M10 measured=10.28`
+
+- Three calibrated wires in the grooves, micrometer over them: d2 = M − 3·w + 0.866·P (60° threads).
+- Best wire w = 0.577·P, allowed from 0.505 to 1.01·P. An error on the wire counts three times.
+
+| Pitch P | 0.5 | 0.8 | 1 | 1.25 | 1.5 | 1.75 | 2 | 2.5 | 3 |
+|---|---|---|---|---|---|---|---|---|---|
+| best wire, mm | 0.289 | 0.462 | 0.577 | 0.722 | 0.866 | 1.010 | 1.155 | 1.443 | 1.732 |
+
+For a 6g screw the pitch diameter is below nominal by at least 15 + 11·P µm.
 
 ## Uncertainty
 

@@ -68,7 +68,7 @@ Values for each stage (check C). In series they multiply: η = η₁·η₂·η�
 | pair of rolling bearings | 0.98–0.995 |
 | plain bearings | 0.94–0.99 |
 | cylindrical gears, one stage | 0.96–0.99 |
-| worm gear | 0.40–0.95 |
+| worm gear | 0.40–0.90 |
 | belts | 0.81–0.98 |
 | roller chain | 0.90–0.99 |
 | trapezoidal screw – ball screw | 0.30–0.60 – 0.90–0.95 |

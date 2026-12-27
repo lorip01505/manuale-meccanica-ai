@@ -4,7 +4,7 @@ en: polymers-3d-printing
 titolo: Tecnopolimeri e materiali per stampa 3D FDM
 sezione: 06 Tecnologia dei materiali
 norme: []
-parole: [plastica, polimero, POM, delrin, nylon, PA6, PA66, PEEK, PLA, PETG, ABS, ASA, stampa 3D, FDM, filamento, layer, anisotropia, HDT, Bambu, temperatura massima, resistenza tra i layer, strati]
+parole: [plastica, polimero, POM, delrin, nylon, PA6, PA66, PEEK, PLA, PETG, ABS, ASA, stampa 3D, FDM, filamento, layer, anisotropia, HDT, Bambu, temperatura massima, resistenza tra i layer, strati, PLA al sole, si deforma al sole]
 dati: [materiali-polimeri.csv]
 verifica: C
 fonti: [F30, F31]

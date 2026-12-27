@@ -13,14 +13,19 @@ from .calcoli_molle_funi import (
 )
 from .calcoli_disegno import calcola_catena_tolleranze
 from .calcoli_fatica import calcola_fatica, calcola_intaglio
+from .calcoli_materiali import calcola_materiale, calcola_tensioni
 from .calcoli_meccanica import (
     calcola_equilibratura, calcola_hertz, calcola_inerzia, calcola_motore, calcola_moto, calcola_piastra, calcola_vibrazione,
+)
+from .calcoli_officina import (
+    calcola_arco, calcola_campionamento, calcola_capacita, calcola_divisore, calcola_fori_cerchio, calcola_poligono, calcola_tre_fili,
 )
 from .calcoli_strutture import calcola_colonna, calcola_dilatazione, calcola_saldatura, calcola_sezione, calcola_trave
 from .calcoli_tecnologia import calcola_imbutitura, calcola_piega, calcola_stampaggio, calcola_sviluppo, calcola_taglio, calcola_tranciatura
 from .calcoli_trasmissioni import (
     calcola_catena, calcola_cinghia_v, calcola_dente, calcola_freno, calcola_manovella, calcola_ricircolo, calcola_vite_senza_fine, calcola_volano,
 )
+from .calcoli_trasportatori import calcola_coclea, calcola_nastro
 from .calcoli_travature import calcola_travatura
 
 
@@ -72,6 +77,17 @@ CALCOLI = {
     "vibrazione": ("vibration", calcola_vibrazione, "vibrazioni-equilibratura", "vibration-balancing", "frequenza propria e isolamento", "natural frequency and isolation", (), ("schema", "sezione", "L", "asse", "materiale", "E", "massa", "k", "freccia", "n", "zeta")),
     "equilibratura": ("balancing", calcola_equilibratura, "vibrazioni-equilibratura", "vibration-balancing", "squilibrio residuo ammesso (ISO 21940-11)", "permissible residual unbalance (ISO 21940-11)", ("massa", "n"), ("G", "r", "piani")),
     "catena-tolleranze": ("stack-up", calcola_catena_tolleranze, "catena-tolleranze", "tolerance-stack", "gioco minimo e massimo di una catena di quote", "smallest and largest gap of a dimension chain", ("quote",), ("minimo", "massimo")),
+    "arco": ("arc", calcola_arco, "geometria-utile", "useful-geometry", "raggio, corda, freccia, lunghezza e area di un arco", "radius, chord, height, length and area of an arc", (), ("raggio", "corda", "saetta", "angolo")),
+    "fori-cerchio": ("bolt-circle", calcola_fori_cerchio, "geometria-utile", "useful-geometry", "coordinate di fori equidistanti su un cerchio", "coordinates of equally spaced holes on a circle", ("D", "fori"), ("inizio", "foro")),
+    "poligono": ("polygon", calcola_poligono, "geometria-utile", "useful-geometry", "chiave, spigoli, lato e area di un poligono regolare", "flats, corners, side and area of a regular polygon", ("lati",), ("chiave", "spigoli", "lato")),
+    "divisore": ("dividing-head", calcola_divisore, "macchine-utensili", "machine-tools", "giri e fori della testa a dividere", "turns and holes of a dividing head", (), ("divisioni", "angolo", "rapporto")),
+    "tre-fili": ("three-wires", calcola_tre_fili, "metrologia", "metrology", "diametro medio di un filetto misurato con tre fili", "pitch diameter of a thread measured with three wires", ("vite",), ("filo", "misura")),
+    "campionamento": ("sampling", calcola_campionamento, "controllo-qualita", "quality-control", "pezzi da controllare in un lotto (ISO 2859-1)", "parts to inspect in a lot (ISO 2859-1)", ("lotto",), ("aql",)),
+    "capacita": ("capability", calcola_capacita, "controllo-qualita", "quality-control", "Cp, Cpk e pezzi fuori tolleranza", "Cp, Cpk and parts out of tolerance", ("media", "sigma"), ("minimo", "massimo")),
+    "tensioni": ("stress-state", calcola_tensioni, "resistenza", "strength", "tensioni principali, cerchio di Mohr, von Mises", "principal stresses, Mohr's circle, von Mises", (), ("sx", "sy", "txy", "Re")),
+    "materiale": ("material-choice", calcola_materiale, "scelta-materiale", "choosing-a-material", "materiali in classifica per il pezzo più leggero", "materials ranked for the lightest part", ("scopo",), ("famiglia",)),
+    "nastro": ("belt-conveyor", calcola_nastro, "trasportatori", "conveyors", "portata e potenza di un nastro trasportatore", "flow and power of a belt conveyor", ("B", "v"), ("rulli", "sovraccarico", "densita", "L", "H", "mu", "massa", "eta")),
+    "coclea": ("screw-conveyor", calcola_coclea, "trasportatori", "conveyors", "portata e potenza di una coclea (ISO 7119)", "flow and power of a screw conveyor (ISO 7119)", ("D", "n"), ("p", "riempimento", "densita", "L", "H", "lambda")),
 }
 
 
@@ -197,6 +213,37 @@ PARAMETRI = {
     "quote": (("dims",), "quote con segno e tolleranza: 50±0.1/-20±0.05/-29.8+0-0.1/-10h7", "signed dimensions with tolerance: 50±0.1/-20±0.05/-29.8+0-0.1/-10h7"),
     "minimo": (("min",), "gioco minimo richiesto, mm", "smallest gap required, mm"),
     "massimo": (("max",), "gioco massimo richiesto, mm", "largest gap required, mm"),
+    "raggio": (("radius",), "raggio, mm", "radius, mm"),
+    "corda": (("chord",), "corda dell'arco, mm", "chord of the arc, mm"),
+    "saetta": (("height", "sagitta", "freccia"), "freccia dell'arco, mm (va bene anche freccia=)", "height of the arc, mm (sagitta= also works)"),
+    "angolo": (("angle",), "angolo, gradi", "angle, degrees"),
+    "fori": (("holes",), "numero di fori", "number of holes"),
+    "inizio": (("start",), "angolo del primo foro dall'asse x, gradi (predefinito 0)", "angle of the first hole from the x axis, degrees (default 0)"),
+    "foro": (("hole",), "diametro di ogni foro, mm: controlla il materiale che resta", "diameter of each hole, mm: checks the material left"),
+    "lati": (("sides",), "numero di lati", "number of sides"),
+    "chiave": (("flats",), "distanza tra due lati opposti (cerchio inscritto), mm", "distance across flats (inscribed circle), mm"),
+    "spigoli": (("corners",), "distanza tra due spigoli opposti (cerchio circoscritto), mm", "distance across corners (circumscribed circle), mm"),
+    "lato": (("side",), "lunghezza di un lato, mm", "length of one side, mm"),
+    "divisioni": (("divisions",), "parti uguali in un giro", "equal parts in one turn"),
+    "rapporto": (("ratio",), "giri di manovella per un giro del pezzo (predefinito 40)", "crank turns for one turn of the part (default 40)"),
+    "filo": (("wire",), "diametro dei fili, mm (predefinito: il migliore)", "wire diameter, mm (default: the best one)"),
+    "misura": (("measured",), "quota letta sopra i tre fili, mm", "size read over the three wires, mm"),
+    "lotto": (("lot",), "pezzi del lotto", "parts in the lot"),
+    "aql": (("AQL",), "livello di qualità accettabile, % (predefinito: tutti)", "acceptable quality level, % (default: all)"),
+    "media": (("mean",), "media delle misure, mm", "mean of the measurements, mm"),
+    "sx": ((), "tensione normale lungo x, MPa (compressione negativa)", "normal stress along x, MPa (compression negative)"),
+    "sy": ((), "tensione normale lungo y, MPa", "normal stress along y, MPa"),
+    "txy": ((), "tensione tangenziale, MPa", "shear stress, MPa"),
+    "scopo": (("goal",), "tirante-rigido, trave-rigida, piastra-rigida, tirante-resistente, trave-resistente, piastra-resistente, molla",
+              "stiff-tie, stiff-beam, stiff-panel, strong-tie, strong-beam, strong-panel, spring"),
+    "famiglia": (("family",), "metallo, plastica, composito (predefinito: tutte)", "metal, plastic, composite (default: all)"),
+    "B": ((), "larghezza del nastro, mm: 500, 650, 800, 1000, 1200", "belt width, mm: 500, 650, 800, 1000, 1200"),
+    "rulli": (("rollers",), "inclinazione dei rulli laterali, gradi (predefinito 35; 0 nastro piano)", "side roller angle, degrees (default 35; 0 flat belt)"),
+    "sovraccarico": (("surcharge",), "angolo del materiale sul nastro in moto, gradi (predefinito 20)", "angle of the material on the moving belt, degrees (default 20)"),
+    "densita": (("density",), "densità del materiale sfuso, t/m³", "bulk density of the material, t/m³"),
+    "H": ((), "dislivello, m (negativo in discesa)", "lift, m (negative downhill)"),
+    "riempimento": (("fill",), "riempimento: 0,45 scorrevole, 0,30 comune (predefinito), 0,15 pesante e abrasivo", "fill factor: 0.45 free-flowing, 0.30 common (default), 0.15 heavy and abrasive"),
+    "lambda": ((), "resistenza all'avanzamento, 2–4 (predefinito 3)", "progress resistance, 2–4 (default 3)"),
 }
 
 
@@ -328,6 +375,20 @@ PARAMETRI_SPECIFICI = {
     ("equilibratura", "massa"): ("massa del rotore, kg", "rotor mass, kg"),
     ("equilibratura", "G"): ("grado di equilibratura, predefinito 6,3", "balance quality grade, default 6.3"),
     ("equilibratura", "r"): ("raggio di correzione, mm", "correction radius, mm"),
+    ("fori-cerchio", "D"): ("diametro del cerchio dei centri, mm", "diameter of the circle of the centres, mm"),
+    ("arco", "angolo"): ("angolo al centro, gradi", "central angle, degrees"),
+    ("divisore", "angolo"): ("rotazione del pezzo tra due lavorazioni, gradi", "rotation of the part between two cuts, degrees"),
+    ("tre-fili", "vite"): ("filettatura metrica: M10, M10x1.25", "metric thread: M10, M10x1.25"),
+    ("capacita", "sigma"): ("scarto tipo delle misure, mm", "standard deviation of the measurements, mm"),
+    ("capacita", "minimo"): ("limite inferiore della tolleranza, mm", "lower tolerance limit, mm"),
+    ("capacita", "massimo"): ("limite superiore della tolleranza, mm", "upper tolerance limit, mm"),
+    ("nastro", "v"): ("velocità del nastro, m/s", "belt speed, m/s"),
+    ("nastro", "L"): ("distanza tra i tamburi, m", "distance between the drums, m"),
+    ("nastro", "mu"): ("coefficiente f delle resistenze, predefinito 0,02", "resistance coefficient f, default 0.02"),
+    ("nastro", "massa"): ("nastro e rulli in moto, kg per metro (predefinita: valore medio)", "belt and rollers in motion, kg per metre (default: average value)"),
+    ("coclea", "D"): ("diametro dell'elica, mm", "screw diameter, mm"),
+    ("coclea", "p"): ("passo dell'elica, mm (predefinito uguale a D)", "screw pitch, mm (default equal to D)"),
+    ("coclea", "L"): ("lunghezza di trasporto, m", "conveying length, m"),
 }
 
 # Un esempio completo per ogni calcolo (italiano, inglese): le prove automatiche li eseguono tutti.
@@ -381,11 +442,22 @@ ESEMPI = {
     "vibrazione": ("schema=mensola sezione=tubo:30x2 L=400 massa=1.5 n=1400", "case=cantilever section=tube:30x2 L=400 mass=1.5 n=1400"),
     "equilibratura": ("massa=5 n=3000 G=6.3 r=60 piani=2", "mass=5 n=3000 G=6.3 r=60 planes=2"),
     "catena-tolleranze": ("quote=50±0.1/-20±0.05/-29.8±0.05 minimo=0", "dims=50±0.1/-20±0.05/-29.8±0.05 min=0"),
+    "arco": ("corda=100 freccia=10", "chord=100 height=10"),
+    "fori-cerchio": ("D=80 fori=6 foro=9", "D=80 holes=6 hole=9"),
+    "poligono": ("lati=6 chiave=13", "sides=6 flats=13"),
+    "divisore": ("divisioni=17", "divisions=17"),
+    "tre-fili": ("vite=M10 misura=10.28", "screw=M10 measured=10.28"),
+    "campionamento": ("lotto=500 aql=2.5", "lot=500 aql=2.5"),
+    "capacita": ("minimo=19.98 massimo=20.02 media=20.004 sigma=0.004", "min=19.98 max=20.02 mean=20.004 sigma=0.004"),
+    "tensioni": ("sx=80 sy=20 txy=40 Re=235", "sx=80 sy=20 txy=40 Re=235"),
+    "materiale": ("scopo=trave-rigida", "goal=stiff-beam"),
+    "nastro": ("B=650 v=1.5 densita=1.6 L=30 H=4", "B=650 v=1.5 density=1.6 L=30 H=4"),
+    "coclea": ("D=250 n=60 densita=0.75 L=8", "D=250 n=60 density=0.75 L=8"),
 }
 
 
-TESTUALI = ("schema", "sezione", "asse", "materiale", "sigla", "acciaio", "vincoli", "profilo", "classi", "vite", "classe", "tipo", "supporti", "serie", "anima", "op", "nodi", "aste", "carichi", "materiale2", "legge", "carico", "finitura", "quote")
-ZERO_AMMESSO = ("dT", "Fr", "Fa", "M", "di", "c", "F0", "alfa", "sm", "pausa", "minimo", "massimo")
+TESTUALI = ("schema", "sezione", "asse", "materiale", "sigla", "acciaio", "vincoli", "profilo", "classi", "vite", "classe", "tipo", "supporti", "serie", "anima", "op", "nodi", "aste", "carichi", "materiale2", "legge", "carico", "finitura", "quote", "scopo", "famiglia")
+ZERO_AMMESSO = ("dT", "Fr", "Fa", "M", "di", "c", "F0", "alfa", "sm", "pausa", "minimo", "massimo", "inizio", "media", "sx", "sy", "txy", "rulli", "H")
 
 
 def nome_parametro(nome):

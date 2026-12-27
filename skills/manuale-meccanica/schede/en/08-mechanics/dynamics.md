@@ -4,10 +4,10 @@ it: dinamica
 title: Dynamics: inertia, energy, impact, motor selection
 section: 08 Mechanics
 standards: []
-keywords: [dynamics, mass moment of inertia, inertia, parallel axis, reflected inertia, acceleration torque, kinetic energy, impact, centrifugal force, motor sizing, choose a motor, stepper, servo motor, RMS torque, gear ratio, which motor do I need, how much motor, motor torque, elbow motor, shoulder motor, stop a mass, inertia of a pulley]
+keywords: [dynamics, mass moment of inertia, inertia, parallel axis, reflected inertia, acceleration torque, kinetic energy, impact, centrifugal force, motor sizing, choose a motor, stepper, servo motor, RMS torque, gear ratio, which motor do I need, how much motor, motor torque, elbow motor, shoulder motor, stop a mass, inertia of a pulley, centrifugal governor, Watt governor, steady state machine, driving and resisting work]
 data: []
 check: A/B
-sources: [F00, F142]
+sources: [F00, F142, F189]
 ---
 # Dynamics
 
@@ -67,6 +67,12 @@ Direct calculation, joint with a mass at the end of the arm: `python manuale.py 
 | brushed DC | RMS torque below the rated one: at stall it overheats in seconds |
 
 An arm that carries a weight must hold it even when switched off: brake, self-locking screw or counterweight.
+
+## Machine in steady motion
+
+- In steady motion, in each cycle: motor work = useful work + work lost in friction. If the motor gives more, the machine speeds up.
+- Within the cycle the speed fluctuates: the [flywheel](../09-machine-elements/crank-flywheel.md) limits it. When the load changes the **governor** holds it: today an encoder and the drive.
+- Watt centrifugal governor: cone height h = g/ω² = 895/n² metres, with n in rpm: at 60 rpm 0.25 m, at 300 only 1 cm. That is why it works only at low speed.
 
 ## Impacts and stops
 

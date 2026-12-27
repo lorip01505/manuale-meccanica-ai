@@ -4,10 +4,10 @@ en: heat-treatment
 titolo: Trattamenti termici: tempra, bonifica, cementazione, nitrurazione
 sezione: 06 Tecnologia dei materiali
 norme: [ISO 683-1, ISO 683-2, ISO 683-3, ISO 683-5, ISO 15787, ISO 4885, ISO 642, ISO 18203]
-parole: [trattamento termico, tempra, rinvenimento, bonifica, ricottura, normalizzazione, distensione, cementazione, nitrurazione, tempra a induzione, carbonitrurazione, CHD, NHD, SHD, temprabilità, heat treatment, indurire un acciaio, temprare, strato indurito, strato cementato, togliere le tensioni]
+parole: [trattamento termico, tempra, rinvenimento, bonifica, ricottura, normalizzazione, distensione, cementazione, nitrurazione, tempra a induzione, carbonitrurazione, CHD, NHD, SHD, temprabilità, heat treatment, indurire un acciaio, temprare, strato indurito, strato cementato, togliere le tensioni, termomeccanico, laminazione controllata, S355M, TRIP, dual phase, ausforming, trattamento della ghisa, distensione della ghisa, ADI]
 dati: []
 verifica: B/C
-fonti: [F121, F128, F00]
+fonti: [F121, F128, F00, F176, F177]
 ---
 # Trattamenti termici
 
@@ -70,6 +70,23 @@ Dai sempre un campo, mai un valore solo. Se poi rettifichi 0,2 mm, aggiungili al
 - Lascia sovrametallo: 0,3–0,5 mm sul diametro dopo tempra o cementazione, 0,05 dopo nitrurazione.
 - Temprabilità: C45 tempra a cuore fino a circa 15–20 mm in acqua, 42CrMo4 fino a 60 in olio, 39NiCrMo3 fino a 100 (verifica C). Oltre, usa la riga del diametro giusto in [acciai](acciai.md).
 - I filetti di una zona cementata si proteggono con pasta: altrimenti diventano fragili.
+
+## Trattamenti termomeccanici
+
+- Deformazione e raffreddamento controllati nello stesso ciclo: grano fine, quindi resistenza e tenacità senza aggiungere carbonio.
+- Laminati **M** (S355M, S355ML, EN 10025-4): si saldano con meno preriscaldo. Non scaldarli oltre 580 °C: perdono le proprietà e nessun trattamento le restituisce.
+- Dual phase e TRIP: ricottura tra Ac1 e Ac3 e raffreddamento guidato; lamiere per carrozzeria, resistenti e ancora piegabili.
+- Ausforming: si deforma l'austenite prima che si trasformi, poi si tempra; molle e utensili speciali.
+
+## Trattamenti delle ghise
+
+| Trattamento | Temperatura °C e tempo | Scopo |
+|---|---|---|
+| distensione | 510–650, 1 h, poi in forno fino a 200–300 | getti con pareti diverse, basamenti |
+| ricottura ferritizzante | 900, 2 h più 1 h ogni 25 mm, raffreddamento lento | GJS tenera, duttile, lavorabile |
+| normalizzazione | 875–930, 1 h ogni 25 mm, aria | più resistenza e durezza |
+| tempra e rinvenimento | 820–950 in olio, poi 200–600 | usura |
+| tempra isotermica, ghisa ADI | 850–950, poi sale a 230–400 | da EN-GJS-800-10 a 1400-1: ingranaggi, supporti |
 
 ## Altri materiali
 

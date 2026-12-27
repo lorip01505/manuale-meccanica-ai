@@ -4,10 +4,10 @@ en: splines
 titolo: Profili scanalati e altri collegamenti albero-mozzo
 sezione: 09 Costruzione di macchine
 norme: [ISO 14, ISO 4156-1, DIN 5480-1, ISO 3912]
-parole: [scanalato, albero scanalato, profilo scanalato, millerighe, DIN 5480, ISO 14, calettatore, collegamento albero mozzo, linguetta a disco, spline, la linguetta non basta, albero che scorre e trasmette coppia]
+parole: [scanalato, albero scanalato, profilo scanalato, millerighe, DIN 5480, ISO 14, calettatore, collegamento albero mozzo, linguetta a disco, spline, la linguetta non basta, albero che scorre e trasmette coppia, Hirth, dentatura Hirth, dentatura frontale, giunto a denti frontali]
 dati: [scanalati-iso14.csv]
 verifica: A/C
-fonti: [F80, F00]
+fonti: [F80, F00, F183]
 ---
 # Profili scanalati
 
@@ -82,6 +82,12 @@ Quote per il CAD: `python manuale.py cad scanalato 6x23x26`.
 
 - Fianchi a evolvente, angolo di pressione 30°, moduli da 0,5 a 10 mm: si centrano da soli, si fanno a creatore come gli ingranaggi.
 - Sigla DIN 5480: W (albero) o N (mozzo), diametro di riferimento × modulo × denti, per esempio W 30×2×14. Le quote complete non sono in questo manuale.
+
+## Dentature Hirth
+
+- Due facce con denti radiali a 60°: si centrano e si mettono in fase da sole; ripetono la posizione entro 1–2 secondi d'arco (dati Voith). Da 24 a 144 denti.
+- La coppia le apre: spinta assiale = 0,58·forza tangenziale sul diametro medio. La vite centrale deve premere da 1,8 a 3 volte tanto.
+- Usi: tavole girevoli, alberi in più pezzi, polsi e giunti di robot smontabili.
 
 ## Quale collegamento scegliere
 

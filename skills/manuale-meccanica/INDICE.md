@@ -48,6 +48,8 @@ Leggi questo indice, poi apri **una sola** scheda. Verifica: A due fonti o calco
 | CAD e analisi FEM: modello, file di scambio, controlli (CAD, modello 3D, STEP, STL, DXF, formato di scambio, esportare) | `schede/it/05-disegno/cad-fem.md` | B/C |
 | Catena di tolleranze: gioco minimo e massimo di un montaggio (catena di tolleranze, somma delle tolleranze, gioco di montaggio, quota di chiusura, caso peggiore, metodo statistico, RSS) | `schede/it/05-disegno/catena-tolleranze.md` | A |
 | Disegno tecnico: formati, scale, linee, proiezioni (disegno, formato foglio, A3, A4, scala, linee, tratto) | `schede/it/05-disegno/disegno-tecnico.md` | B |
+| Ergonomia: misure del corpo, forze, altezze di lavoro, spazi minimi (ergonomia, antropometria, misure del corpo, percentile, P5, P95, altezza del piano di lavoro) | `schede/it/05-disegno/ergonomia.md` | A/B |
+| Geometria utile: archi, poligoni, fori in cerchio, tangenti, aree e volumi (arco, corda, freccia di un arco, raggio dati corda e freccia, poligono regolare, esagono, spigoli e chiave) | `schede/it/05-disegno/geometria-utile.md` | A |
 | Metodi di progettazione: requisiti, scelta, FMEA, DFMA, numeri normali, costi, tempi (metodo di progettazione, progettazione, requisiti, lista dei requisiti, matrice morfologica, matrice decisionale, FMEA) | `schede/it/05-disegno/metodi-progettazione.md` | B/C |
 | Particolari di lavorazione: gole di scarico, fori da centro, zigrinature, coni, cave a T, spigoli (gola di scarico, DIN 509, foro da centro, DIN 332, zigrinatura, godronatura, conicità) | `schede/it/05-disegno/particolari-lavorazione.md` | A/B |
 | Quotatura: regole, simboli, sistemi di quote (quotatura, quote, quotare, linea di misura, simboli di quotatura, quota ausiliaria, quota funzionale) | `schede/it/05-disegno/quotatura.md` | B/C |
@@ -69,11 +71,13 @@ Leggi questo indice, poi apri **una sola** scheda. Verifica: A due fonti o calco
 | Tecnopolimeri e materiali per stampa 3D FDM (plastica, polimero, POM, delrin, nylon, PA6, PA66) | `schede/it/06-materiali/polimeri-stampa3d.md` | C |
 | Proprietà fisiche: modulo E, densità, dilatazione, conducibilità (modulo elastico, Young, modulo di taglio, Poisson, densità, massa volumica, dilatazione termica) | `schede/it/06-materiali/proprieta-fisiche.md` | B |
 | Prove meccaniche e controlli non distruttivi (prova di trazione, snervamento, Rp0.2, allungamento, provetta, resilienza, Charpy) | `schede/it/06-materiali/prove-meccaniche.md` | A/B |
+| Scegliere il materiale: indici di leggerezza, costo, materiale per ogni pezzo (quale materiale, scelta del materiale, materiale per un albero, materiale per una staffa, materiale leggero, acciaio o alluminio, rigidezza specifica) | `schede/it/06-materiali/scelta-materiale.md` | C |
 | Sinterizzati, ceramici tecnici, compositi (sinterizzato, metallurgia delle polveri, bronzo sinterizzato, MIM, ceramica, allumina, zirconia) | `schede/it/06-materiali/sinterizzati-compositi.md` | C |
 | Rivestimenti e protezione delle superfici (zincatura, zincatura a caldo, zincatura elettrolitica, anodizzazione, anodica, ossidazione dura, nichelatura) | `schede/it/06-materiali/trattamenti-superficiali.md` | A/C |
 | Trattamenti termici: tempra, bonifica, cementazione, nitrurazione (trattamento termico, tempra, rinvenimento, bonifica, ricottura, normalizzazione, distensione) | `schede/it/06-materiali/trattamenti-termici.md` | B/C |
 | **07 Tecnologia meccanica** | | |
 | Controllo numerico: assi, codici G e M, esempio (CNC, controllo numerico, G-code, codice G, codici M, assi, zero pezzo) | `schede/it/07-tecnologia/controllo-numerico.md` | A/B |
+| Controllo qualità: Cpk, carte di controllo, campionamento AQL, certificati (qualità, controllo qualità, Cpk, Cp, capacità di processo, carta di controllo, carta X R) | `schede/it/07-tecnologia/controllo-qualita.md` | A/B |
 | Fucinatura, laminazione, estrusione, trafilatura (fucinatura, stampaggio a caldo, laminazione, estrusione, trafilatura, deformazione plastica, ricristallizzazione) | `schede/it/07-tecnologia/deformazione-plastica.md` | C |
 | Fonderia: processi, ritiri, tolleranze dei getti (fonderia, getto, getti, colata, sabbia, pressofusione, microfusione) | `schede/it/07-tecnologia/fonderia.md` | A/C |
 | Foratura, alesatura, maschiatura, filettatura (foratura, punta elicoidale, trapano, alesatura, alesatore, sovrametallo, maschiatura) | `schede/it/07-tecnologia/foratura-filettatura.md` | A/C |
@@ -116,6 +120,7 @@ Leggi questo indice, poi apri **una sola** scheda. Verifica: A due fonti o calco
 | Dadi e rosette (dado, dado autobloccante, nyloc, dado basso, controdado, rosetta, rondella) | `schede/it/09-costruzione-macchine/dadi-rosette.md` | A |
 | Filettature gas: G cilindrica e R conica (filettatura gas, gas cilindrica, gas conica, BSP, BSPP, BSPT, G1/4) | `schede/it/09-costruzione-macchine/filettature-gas.md` | A |
 | Filettature metriche ISO: passi, preforo, sezione resistente, impegno (filettatura, filetto, passo, passo grosso, passo fine, preforo, maschiatura) | `schede/it/09-costruzione-macchine/filettature-metriche.md` | A |
+| Filettature in pollici UNC e UNF: passo, preforo, foro passante, gradi delle viti (UNC, UNF, vite in pollici, filettatura americana, 1/4-20, 1/4 di pollice, 3/8-16) | `schede/it/09-costruzione-macchine/filettature-pollici.md` | A |
 | Fori passanti, lamature e svasature per viti (foro passante, foro libero, lamatura, svasatura, allargatura, foro per vite, gioco foro vite) | `schede/it/09-costruzione-macchine/fori-lamature.md` | A |
 | Accoppiamenti forzati: pressione, coppia, montaggio a caldo (forzamento, accoppiamento forzato, interferenza, pressatura, calettamento, calettamento a caldo, pressione di contatto) | `schede/it/09-costruzione-macchine/forzamenti.md` | A |
 | Freni e innesti ad attrito (freno, freni, frizione, innesto, freno a disco, freno a nastro, freno a tamburo) | `schede/it/09-costruzione-macchine/freni-innesti.md` | A/C |
@@ -128,6 +133,7 @@ Leggi questo indice, poi apri **una sola** scheda. Verifica: A due fonti o calco
 | Molle di trazione, di torsione, a tazza, a gas (balestra, barra di torsione, lamina elastica, flessura, molla di trazione, molla a tazza, molle a tazza) | `schede/it/09-costruzione-macchine/molle-altre.md` | A/C |
 | Molle elicoidali di compressione (molla, molla di compressione, costante elastica, rigidezza, filo, spire, lunghezza a pacco) | `schede/it/09-costruzione-macchine/molle.md` | A |
 | O-ring: cave, schiacciamento, misure (o-ring, oring, guarnizione, guarnizione toroidale, cava o-ring, sede o-ring, corda) | `schede/it/09-costruzione-macchine/o-ring.md` | A |
+| Organi di manovra: pomelli, sfere, viti zigrinate, volantini (pomello, pomello a stella, manopola, sfera, impugnatura, volantino, vite zigrinata) | `schede/it/09-costruzione-macchine/organi-manovra.md` | B |
 | Paraolio e tenute per alberi (paraolio, anello di tenuta, tenuta albero, corteco, simmerring, guarnizione, guarnizioni) | `schede/it/09-costruzione-macchine/paraolio.md` | A/C |
 | Perni, rivetti e incollaggi (perno, perni, forcella, rivetto, rivetti, rivetto cieco, ribattino) | `schede/it/09-costruzione-macchine/perni-rivetti-incollaggi.md` | A/C |
 | Profilati UPN, UPE e angolari (UPN, UPE, angolare, angolari, profilo a U, profilo a L, cantonale) | `schede/it/09-costruzione-macchine/profilati-u-l.md` | A |
@@ -137,8 +143,10 @@ Leggi questo indice, poi apri **una sola** scheda. Verifica: A due fonti o calco
 | Profili scanalati e altri collegamenti albero-mozzo (scanalato, albero scanalato, profilo scanalato, millerighe, DIN 5480, ISO 14, calettatore) | `schede/it/09-costruzione-macchine/scanalati.md` | A/C |
 | Quale trasmissione scegliere: ingranaggi, cinghie, catene, viti, riduttori (quale trasmissione, scelta della trasmissione, confronto trasmissioni, cinghia o catena, cinghia o ingranaggi, riduttore per robot, gioco angolare) | `schede/it/09-costruzione-macchine/scelta-trasmissione.md` | B/C |
 | Serraggio delle viti: coppia e precarico (coppia di serraggio, precarico, serrare, chiave dinamometrica, attrito, svitamento, frenafiletti) | `schede/it/09-costruzione-macchine/serraggio-viti.md` | A |
+| Testine a snodo e perni folli: misure, montaggio, regolazione (snodo, testina a snodo, snodo sferico, uniball, asta regolabile, tirante regolabile, giunto sferico) | `schede/it/09-costruzione-macchine/snodi-perni-folli.md` | B |
 | Funi, catene, golfari e sollevamento (fune, funi, golfare, golfari, sollevamento, imbracatura, braca) | `schede/it/09-costruzione-macchine/sollevamento.md` | A/C |
 | Spine cilindriche ed elastiche (spina, spina cilindrica, spina elastica, spina di centraggio, dowel, roll pin, taglio spina) | `schede/it/09-costruzione-macchine/spine.md` | A |
+| Trasportatori: nastri, coclee, rulliere (nastro trasportatore, trasportatore, portata di un nastro, potenza di un nastro, coclea, vite trasportatrice, rulliera) | `schede/it/09-costruzione-macchine/trasportatori.md` | B/C |
 | Tubi, flange e recipienti in pressione (tubo, tubi, tubazione, DN, PN, schedula, flangia) | `schede/it/09-costruzione-macchine/tubi-recipienti.md` | A/B |
 | Dimensioni delle viti: TCEI, svasate, bombate, esagonali, grani (vite, TCEI, brugola, testa cilindrica, testa svasata, TSPEI, bombata) | `schede/it/09-costruzione-macchine/viti-dimensioni.md` | A |
 | Viti trapezie (Tr) per movimento (vite trapezia, filettatura trapezia, Tr8x2, Tr16x4, T8, vite di manovra, vite senza fine lineare) | `schede/it/09-costruzione-macchine/viti-trapezie.md` | A |
@@ -153,6 +161,7 @@ Leggi questo indice, poi apri **una sola** scheda. Verifica: A due fonti o calco
 - cad-fem: ISO 10303-242, ISO 16792
 - catena-tolleranze: ISO 286-1, ISO 14405-1
 - disegno-tecnico: ISO 5457, ISO 5455, ISO 128-2, ISO 128-3, ISO 5456-2, ISO 129-1, ISO 7200, ISO 6433
+- ergonomia: ISO 14738, ISO 11228-1, ISO 13854, ISO 13857
 - metodi-progettazione: ISO 3, ISO 17, ISO 12100
 - particolari-lavorazione: DIN 509, DIN 332-1, DIN 332-2, ISO 6411, ISO 13444, DIN 82, ISO 1119, ISO 3040, ISO 296, ISO 299, ISO 13715, DIN 250
 - quotatura: ISO 129-1, ISO 14405-1, ISO 3098-1, ISO 128-2
@@ -162,7 +171,7 @@ Leggi questo indice, poi apri **una sola** scheda. Verifica: A due fonti o calco
 - tolleranze-iso286: ISO 286-1, ISO 286-2
 - viste-sezioni: ISO 128-3, ISO 128-2, ISO 5456-2, ISO 6410-1, ISO 2203, ISO 2162-1, ISO 8826-1, ISO 9222-1, ISO 6413, ISO 2553, ISO 5845-1, ISO 6433, ISO 7573, ISO 7200
 - acciai-speciali: ISO 683-3, EN 10084, EN 10083-3, ISO 683-17, ISO 4957, EN 10270-1, EN 10085
-- acciai: EN 10025-2, ISO 683-1, ISO 683-2, EN 10083-2, EN 10083-3, EN 10088-3, EN 10027-1
+- acciai: EN 10025-2, ISO 683-1, ISO 683-2, EN 10083-2, EN 10083-3, EN 10088-3, EN 10027-1, EN 10277, EN 10346
 - alluminio: EN 755-2, EN 573-3, EN 515
 - altri-metalli: EN 1561, EN 1563, EN 1564, EN 1982, EN 12163, EN 12164, EN 13601, EN 12844, ISO 4381
 - corrosione-usura: ISO 8044, ISO 9223, ISO 3448, ISO 6743-9, ISO 15243
@@ -175,6 +184,7 @@ Leggi questo indice, poi apri **una sola** scheda. Verifica: A due fonti o calco
 - trattamenti-superficiali: ISO 1461, ISO 2081, ISO 4042, ISO 10683, ISO 10684, ISO 7599, ISO 10074, ISO 4527, ISO 6158, ISO 9717, ISO 12944-5, ISO 9223, ISO 9227
 - trattamenti-termici: ISO 683-1, ISO 683-2, ISO 683-3, ISO 683-5, ISO 15787, ISO 4885, ISO 642, ISO 18203
 - controllo-numerico: ISO 6983-1, ISO 841, ISO 2806
+- controllo-qualita: ISO 2859-1, ISO 7870-2, ISO 9001
 - deformazione-plastica: EN 10243-1, ISO 8062-1, EN 755-9, EN 10278
 - fonderia: ISO 8062-3, ISO 8062-1, ISO 8062-4, EN 12680-1
 - foratura-filettatura: ISO 235, ISO 529, ISO 2857, ISO 965-1, DIN 1412
@@ -201,6 +211,7 @@ Leggi questo indice, poi apri **una sola** scheda. Verifica: A due fonti o calco
 - dadi-rosette: ISO 4032, ISO 4035, ISO 7040, ISO 10511, ISO 898-2, ISO 7089, ISO 7090, ISO 7093-1, DIN 934, DIN 985, DIN 125, DIN 9021
 - filettature-gas: ISO 228-1, ISO 7-1
 - filettature-metriche: ISO 68-1, ISO 261, ISO 262, ISO 724, ISO 965-1, ISO 273
+- filettature-pollici: ASME B1.1, ASME B18.2.8, ISO 1222
 - fori-lamature: ISO 273, DIN 974-1, DIN 74
 - forzamenti: DIN 7190-1, ISO 286-1
 - ghiere: ISO 2982-2, DIN 981, DIN 5406
@@ -211,7 +222,8 @@ Leggi questo indice, poi apri **una sola** scheda. Verifica: A due fonti o calco
 - molle-altre: EN 13906-2, EN 13906-3, EN 16983, EN 16984
 - molle: EN 13906-1, EN 10270-1, EN 10270-3
 - o-ring: ISO 3601-1, ISO 3601-2, ISO 3601-3
-- paraolio: ISO 6194-1, DIN 3760, DIN 3761-1
+- organi-manovra: DIN 319, DIN 6336, DIN 464, DIN 950
+- paraolio: ISO 6194-1, DIN 3760, DIN 3761-1, EN 12756
 - perni-rivetti-incollaggi: ISO 2340, ISO 2341, ISO 15977, ISO 15979, ISO 14588, ISO 10123, ISO 4587
 - profilati-u-l: EN 10365, EN 10056-1, EN 10279, EN 10056-2, EN 10219-2, EN 10210-2
 - profilati: EN 10365, EN 10034
@@ -219,9 +231,11 @@ Leggi questo indice, poi apri **una sola** scheda. Verifica: A due fonti o calco
 - ruote-speciali: ISO 21771-1, ISO 23509, ISO 10828, ISO 54
 - scanalati: ISO 14, ISO 4156-1, DIN 5480-1, ISO 3912
 - serraggio-viti: VDI 2230, ISO 898-1, ISO 16047
+- snodi-perni-folli: ISO 12240-4
 - sollevamento: DIN 580, EN 12385-4, EN 13414-1, EN 818-4, ISO 16625, EN 13155
 - spine: ISO 8734, ISO 2338, ISO 8752, DIN 6325, DIN 1481
-- tubi-recipienti: ISO 4200, EN 10255, EN 1092-1, EN 13480-3, EN 13445-3, ISO 6708
+- trasportatori: ISO 5048, ISO 7119
+- tubi-recipienti: ISO 4200, EN 10255, EN 1092-1, EN 13480-3, EN 13445-3, ISO 6708, ISO 4126-7
 - viti-dimensioni: ISO 4762, ISO 10642, ISO 7380-1, ISO 4014, ISO 4017, ISO 4026, ISO 4027, ISO 4028, ISO 4029, DIN 912, DIN 7991, DIN 931, DIN 933
 - viti-trapezie: ISO 2901, ISO 2902, ISO 2903, ISO 2904
 - interfacce-robot: ISO 9409-1, ISO 9787, ISO 9283, NEMA ICS 16
@@ -299,7 +313,16 @@ Leggi questo indice, poi apri **una sola** scheda. Verifica: A due fonti o calco
 | `dati/coni-morse.csv` | coni Morse 0–6: conicità, diametri, lunghezza | B |
 | `dati/cave-t-iso299.csv` | cave a T 5–54 e viti adatte | A |
 | `dati/ghiere-km.csv` | ghiere KM0–KM20 e rosette MB: filetto, ingombri, cava | A |
+| `dati/filettature-pollici.csv` | UNC e UNF: diametro, passo, preforo con limiti 2B, foro passante | A |
+| `dati/snodi-iso12240-4.csv` | testine a snodo serie K: foro, filetto, sfera, testa, lunghezze, inclinazione | B |
+| `dati/perni-folli.csv` | perni folli KR: rullo, gambo, filetto, dado, appoggio, coppia | B |
+| `dati/organi-manovra.csv` | sfere, pomelli a stella, viti zigrinate, volantini: diametro, attacco, altezza, mozzo | B |
+| `dati/campionamento-aql.csv` | campione e difettosi ammessi per lotto e AQL, livello II | A |
+| `dati/carte-controllo.csv` | costanti A2, D3, D4, d2, A3, B3, B4, c4 per gruppi da 2 a 10 | A |
+| `dati/nastri-trasportatori.csv` | sezione del materiale e masse in moto per larghezza del nastro | B |
+| `dati/confronto-materiali.csv` | E, densità, resistenza, costo al kg rispetto a S235 | C |
 | `dati/traduzioni.csv` | traduzione inglese dei testi nelle tabelle |  |
+| `dati/traduzioni-colonne.csv` | nomi delle colonne in inglese, per il comando table | A |
 | `dati/argomenti-assenti.csv` | argomenti vicini che il manuale non tratta |  |
 
 ## Non nel manuale

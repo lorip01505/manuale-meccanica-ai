@@ -4,10 +4,10 @@ it: ferro-carbonio
 title: Iron-carbon diagram and steel structures
 section: 06 Materials
 standards: [EN 10020, ISO 4948-1, EN 10027-1, EN 10027-2]
-keywords: [iron-carbon diagram, phase diagram, ferrite, austenite, pearlite, cementite, martensite, bainite, eutectoid, eutectic, Ac1, Ac3, steelmaking, blast furnace, diagramma ferro carbonio, when martensite forms, fast cooling]
+keywords: [iron-carbon diagram, phase diagram, ferrite, austenite, pearlite, cementite, martensite, bainite, eutectoid, eutectic, Ac1, Ac3, steelmaking, blast furnace, diagramma ferro carbonio, when martensite forms, fast cooling, TTT curve, CCT curve, Bain curves, critical cooling rate, copper zinc diagram, aluminium silicon eutectic, austempering, martempering]
 data: []
 check: A
-sources: [F127, F00]
+sources: [F127, F00, F178, F188]
 ---
 # Iron-carbon diagram
 
@@ -61,6 +61,25 @@ Maximum martensite hardness, estimate: HRC ≈ 20 + 60·√C, with C in % up to 
 - Ms = 539 − 423·C − 30.4·Mn − 17.7·Ni − 12.1·Cr − 7.5·Mo
 
 Weight percentages, result in °C, error ±15–20 °C; steels up to 0.6 % C. Example, C45 with 0.45 C, 0.65 Mn, 0.25 Si: Ac1 723, Ac3 765, Ms 329 °C.
+
+## TTT and CCT curves
+
+- **TTT** (Bain curves): cool suddenly to a temperature and wait; they show when the transformation starts and ends. **CCT**: continuous cooling, the real one of quenching.
+- The “nose” is the fastest point: for eutectoid steel about 1–2 s at 550–565 °C. The steel hardens if the cooling passes to the left of the nose.
+- Critical cooling for full martensite (check C): C45 about 100 °C/s, so water and thin sections; 42CrMo4 about 15–20 °C/s, oil is enough.
+- Cr, Mo, Mn and Ni move the nose to the right: more time, so deeper hardening.
+- Austempering: hold in a salt bath above Ms, less distortion. Martempering: short hold just above Ms, then air and tempering.
+
+## Other useful diagrams
+
+| Alloy | Key point | What it means |
+|---|---|---|
+| Al-Si | eutectic 12.6 % Si, 577 °C | fluid casting alloys that fill thin walls |
+| Al-Cu | dissolves up to 5.65 % Cu at 548 °C, almost none when cold | solution treatment and ageing: 2xxx series |
+| Cu-Zn | α phase up to about 35–39 % Zn | below: deep drawing; above, β appears: hot forging and turning |
+| Cu-Sn | α up to 15.8 % Sn, much less in castings | hard grains in bushing bronze |
+| Sn-Pb | eutectic 61.9 % Sn, 183 °C | soft solder, melts all at once |
+| Cu-Ni | complete solubility | no eutectic: always one phase |
 
 ## What the elements do
 

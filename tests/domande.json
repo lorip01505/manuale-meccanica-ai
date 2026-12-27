@@ -882,7 +882,10 @@
   },
   {
    "domanda": "materiale per una boccola tornita in ottone",
-   "scheda": "altri-metalli",
+   "scheda": [
+    "altri-metalli",
+    "scelta-materiale"
+   ],
    "gruppo": "mai viste"
   },
   {
@@ -1896,6 +1899,16 @@
   },
   {
    "domanda": "potenza tipica di un tornio",
+   "scheda": "macchine-utensili",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "lotto economico",
+   "scheda": "macchine-utensili",
+   "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "economic batch size",
    "scheda": "macchine-utensili",
    "gruppo": "cinque capitoli"
   },
@@ -3344,6 +3357,459 @@
    "domanda": "difference between IP65 and IP67",
    "scheda": "macchine-e-robot",
    "gruppo": "cinque capitoli"
+  },
+  {
+   "domanda": "raggio di un arco sapendo corda e freccia",
+   "scheda": "geometria-utile",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "coordinate di 5 fori su un cerchio di 60 mm",
+   "scheda": "geometria-utile",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "quanto misurano gli spigoli di un esagono chiave 17",
+   "scheda": "geometria-utile",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "volume di un tronco di cono",
+   "scheda": [
+    "geometria-utile",
+    "assonometrie-sviluppi"
+   ],
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "quanto pesa un tondo di acciaio da 30 lungo un metro",
+   "scheda": [
+    "geometria-utile",
+    "proprieta-fisiche"
+   ],
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "altezza giusta per un banco da lavoro",
+   "scheda": "ergonomia",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "quanta forza può fare una persona su una leva",
+   "scheda": [
+    "ergonomia",
+    "organi-manovra"
+   ],
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "quanti chili si possono sollevare a mano",
+   "scheda": "ergonomia",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "spazio minimo per non schiacciare un dito",
+   "scheda": [
+    "ergonomia",
+    "macchine-e-robot"
+   ],
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "che materiale uso per un braccio leggero e rigido",
+   "scheda": "scelta-materiale",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "meglio acciaio o alluminio per una trave",
+   "scheda": "scelta-materiale",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "quanto costa il titanio rispetto all'acciaio",
+   "scheda": "scelta-materiale",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "quanti pezzi controllo su un lotto di 1000",
+   "scheda": "controllo-qualita",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "il mio processo è capace se il cpk è 1,1",
+   "scheda": [
+    "controllo-qualita",
+    "metrologia"
+   ],
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "limiti di una carta X R con gruppi da 5",
+   "scheda": "controllo-qualita",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "differenza tra certificato 2.2 e 3.1",
+   "scheda": [
+    "controllo-qualita",
+    "prove-meccaniche"
+   ],
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "preforo per 1/4-20",
+   "scheda": "filettature-pollici",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "vite del treppiede della macchina fotografica",
+   "scheda": "filettature-pollici",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "vite in pollici grado 8 a che classe corrisponde",
+   "scheda": "filettature-pollici",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "posso mettere una 10-32 in un foro M5",
+   "scheda": "filettature-pollici",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "pomello a stella M8 misure",
+   "scheda": "organi-manovra",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "volantino per una slitta",
+   "scheda": "organi-manovra",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "snodo sferico M8 quote",
+   "scheda": "snodi-perni-folli",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "asta regolabile con due testine",
+   "scheda": "snodi-perni-folli",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "rullo per una camma da avvitare",
+   "scheda": [
+    "snodi-perni-folli",
+    "camme-arpionismi"
+   ],
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "portata di un nastro da 500",
+   "scheda": "trasportatori",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "potenza di una coclea per farina",
+   "scheda": "trasportatori",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "quanti rulli sotto una scatola",
+   "scheda": "trasportatori",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "come misuro un angolo con la barra seni",
+   "scheda": "metrologia",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "misurare il diametro medio di un filetto",
+   "scheda": "metrologia",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "fare 13 tacche con il divisore",
+   "scheda": "macchine-utensili",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "quanti denti deve avere la lama per segare un tubo",
+   "scheda": "macchine-utensili",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "la lamiera calandrata si riapre",
+   "scheda": "lamiera",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "fare una vaschetta di plastica termoformata",
+   "scheda": "stampaggio-plastiche",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "curve TTT",
+   "scheda": "ferro-carbonio",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "perché l'alluminio con rame si tempra",
+   "scheda": [
+    "ferro-carbonio",
+    "trattamenti-termici",
+    "alluminio"
+   ],
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "posso scaldare un S355M",
+   "scheda": "trattamenti-termici",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "distensione di un getto di ghisa",
+   "scheda": [
+    "trattamenti-termici",
+    "altri-metalli"
+   ],
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "acciaio che si tornisce bene in serie",
+   "scheda": [
+    "acciai",
+    "acciai-speciali"
+   ],
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "quanto zinco ha una lamiera Z275",
+   "scheda": [
+    "acciai",
+    "trattamenti-superficiali"
+   ],
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "resistenza del calcestruzzo C25/30",
+   "scheda": "gomme-legno-vetro",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "saldare con fascio elettronico",
+   "scheda": "lavorazioni-non-convenzionali",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "cerchio di Mohr",
+   "scheda": "resistenza",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "trave caricata in due direzioni",
+   "scheda": [
+    "resistenza",
+    "travi"
+   ],
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "quanto moltiplica una ginocchiera",
+   "scheda": "statica",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "freccia di una mensola a L",
+   "scheda": "travi",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "velocità critica con tre pulegge sull'albero",
+   "scheda": "alberi",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "regolatore centrifugo",
+   "scheda": "dinamica",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "la pompa perde dalla baderna",
+   "scheda": "paraolio",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "tenuta meccanica fino a quanti bar",
+   "scheda": "paraolio",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "di quanto si allunga un tubo del vapore",
+   "scheda": "tubi-recipienti",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "dimensionare una valvola di sicurezza",
+   "scheda": "tubi-recipienti",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "catena silenziosa",
+   "scheda": "catene",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "dentatura Hirth",
+   "scheda": "scanalati",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "spina che si rompe per proteggere il riduttore",
+   "scheda": "freni-innesti",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "variatore di velocità a cinghia",
+   "scheda": "scelta-trasmissione",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "diametro del tamburo per una fune da 8",
+   "scheda": "sollevamento",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "potenza del motore di un argano",
+   "scheda": "sollevamento",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "radius from chord and sagitta",
+   "scheda": "geometria-utile",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "bolt circle coordinates for 8 holes",
+   "scheda": "geometria-utile",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "how many kg can a person lift",
+   "scheda": "ergonomia",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "lightest material for a stiff panel",
+   "scheda": "scelta-materiale",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "AQL 2.5 sample size for 800 parts",
+   "scheda": "controllo-qualita",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "tap drill for 10-32",
+   "scheda": "filettature-pollici",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "camera tripod thread",
+   "scheda": "filettature-pollici",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "star knob M10 dimensions",
+   "scheda": "organi-manovra",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "rod end M10 dimensions",
+   "scheda": "snodi-perni-folli",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "cam follower KR30 hole",
+   "scheda": "snodi-perni-folli",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "belt conveyor power",
+   "scheda": "trasportatori",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "three wire method",
+   "scheda": "metrologia",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "dividing head 17 teeth",
+   "scheda": "macchine-utensili",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "how many teeth per inch for a bandsaw",
+   "scheda": "macchine-utensili",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "springback of rolled sheet",
+   "scheda": "lamiera",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "thermoforming draft angle",
+   "scheda": "stampaggio-plastiche",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "stress relief of gray iron castings",
+   "scheda": [
+    "trattamenti-termici",
+    "altri-metalli"
+   ],
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "Mohr's circle",
+   "scheda": "resistenza",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "deflection of an L bracket",
+   "scheda": "travi",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "mechanical seal pressure limit",
+   "scheda": "paraolio",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "pipe expansion loop length",
+   "scheda": "tubi-recipienti",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "shear pin torque",
+   "scheda": "freni-innesti",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "hoist drum diameter ratio",
+   "scheda": "sollevamento",
+   "gruppo": "completamento"
+  },
+  {
+   "domanda": "free cutting steel properties",
+   "scheda": [
+    "acciai",
+    "acciai-speciali"
+   ],
+   "gruppo": "completamento"
   }
  ],
  "fuori_tema": [
@@ -3355,7 +3821,7 @@
   "turbina a vapore",
   "scambiatore di calore a piastre",
   "motore diesel cilindrata",
-  "lotto economico di acquisto",
+  "gestione delle scorte di magazzino",
   "hydraulic pump sizing",
   "transformer windings"
  ]

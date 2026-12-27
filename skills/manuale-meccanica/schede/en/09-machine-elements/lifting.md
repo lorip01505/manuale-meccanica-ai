@@ -4,10 +4,10 @@ it: sollevamento
 title: Ropes, chains, eyebolts and lifting
 section: 09 Machine elements
 standards: [DIN 580, EN 12385-4, EN 13414-1, EN 818-4, ISO 16625, EN 13155]
-keywords: [wire rope, rope, eyebolt, lifting, sling, chain sling, grade 80, WLL, working load limit, working coefficient, drum, sheave, hook, shackle, fune, golfare, sling angle, crane rope, rigging, two-leg sling, sling length]
+keywords: [wire rope, rope, eyebolt, lifting, sling, chain sling, grade 80, WLL, working load limit, working coefficient, drum, sheave, hook, shackle, fune, golfare, sling angle, crane rope, rigging, two-leg sling, sling length, hoist, winch, mechanism group, hoist power, pulley block]
 data: [golfari-din580.csv]
 check: A/C
-sources: [F86, F100, F101, F00]
+sources: [F86, F100, F101, F00, F191]
 ---
 # Ropes, eyebolts and lifting
 
@@ -44,7 +44,7 @@ Minimum breaking force F = K·d²·R / 1000 (kN), classes 6×19 and 6×36: K = 0
 | fibre core, grade 1770, kN | 21.0 | 37.4 | 58.4 | 84.1 | 150 | 234 |
 | steel core, grade 1770, kN | 22.7 | 40.3 | 63.0 | 90.7 | 161 | 252 |
 
-- Drum and sheaves: diameter at least 18–25 times the rope depending on the mechanism group (ISO 16625); groove radius 0.53–0.55·d (check C).
+- Drum and sheaves: diameter 11 to 28 times the rope depending on the mechanism group, see the hoist table; groove radius 0.53–0.55·d (check C).
 - At least 2 dead turns always stay on the drum.
 - Discard a rope with a broken strand, crushing, kinks, corrosion, or a diameter reduced by 7–10 %.
 
@@ -62,6 +62,20 @@ Factor to multiply by the WLL of one leg. Above 60° is not allowed. With 4 legs
 |---|---|---|---|---|---|---|
 | 1 leg, t | 1.12 | 2.0 | 3.15 | 5.3 | 8.0 | 12.5 |
 | 2 legs 0–45°, t | 1.6 | 2.8 | 4.25 | 7.5 | 11.2 | 17.0 |
+
+## Hoist: rope, drum, motor
+
+Mechanism group from M1 (rare use) to M8 (continuous and heavy), single-layer rope:
+
+| Group | M1 | M2 | M3 | M4 | M5 | M6 | M7 | M8 |
+|---|---|---|---|---|---|---|---|---|
+| breaking load / pull, at least | 3.15 | 3.35 | 3.55 | 4 | 4.5 | 5.6 | 7.1 | 9 |
+| drum Ø / rope Ø, at least | 11.2 | 12.5 | 14 | 16 | 18 | 20 | 22.4 | 25 |
+| sheave Ø / rope Ø, at least | 12.5 | 14 | 16 | 18 | 20 | 22.4 | 25 | 28 |
+
+- Values of ISO 16625:2013, for the first choice: the **2025** edition also asks for the fatigue check of the rope. For slings and accessories use the coefficient 5 below instead.
+- Power = weight · speed / efficiency: 1000 kg at 0.1 m/s with η 0.8 → 1.2 kW. Always with a power-off brake.
+- Hoist with n falls: pull F = Q/(n·η), but the rope runs n times farther. The rope must not reach the drum with more than 4° of deviation.
 
 ## Working coefficients
 

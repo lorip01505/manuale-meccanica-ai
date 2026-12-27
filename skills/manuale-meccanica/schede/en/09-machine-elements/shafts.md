@@ -7,7 +7,7 @@ standards: []
 keywords: [shaft, torque, power, rpm, shaft design, shaft diameter, torsion, bending and torsion, critical speed, 9550, motor, twist, how much it twists]
 data: []
 check: A
-sources: [F00]
+sources: [F00, F189]
 ---
 # Shafts
 
@@ -22,6 +22,7 @@ Direct calculation: `python manuale.py calc shaft P=0.75 n=1400 M=8 sigma=80`.
 - Bending M and torsion T: σ_eq = 32 / (π·d³) · √(M² + 0.75·T²), so d ≥ ∛(32·√(M² + 0.75·T²) / (π·σ_all)).
 - Twist: φ = T·L / (G·J) in radians, J = π·d⁴/32.
 - First critical speed: n_cr ≈ 946 / √f rpm, f static deflection in mm under the mounted masses. Stay below 0.7·n_cr or above 1.4·n_cr (check C).
+- Several masses on the same shaft: Dunkerley 1/n² = Σ 1/nᵢ², with nᵢ the critical speed of each mass alone, gives a low value; Rayleigh n = 946·√(Σ m·f / Σ m·f²) a high one. The true value is in between.
 
 T and M in N·mm with d in mm and stresses in MPa.
 

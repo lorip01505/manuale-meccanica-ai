@@ -4,7 +4,7 @@ en: section-properties
 titolo: Caratteristiche geometriche delle sezioni
 sezione: 08 Meccanica
 norme: []
-parole: [momento d'inerzia, modulo di resistenza, W, sezione rettangolare, tubo, sezione circolare, torsione, raggio d'inerzia, Huygens, section modulus, second moment of area]
+parole: [momento d'inerzia, modulo di resistenza, W, sezione rettangolare, tubo, sezione circolare, torsione, raggio d'inerzia, Huygens, section modulus, second moment of area, tubo quadro, rigidezza di un tubo]
 dati: []
 verifica: A
 fonti: [F00]

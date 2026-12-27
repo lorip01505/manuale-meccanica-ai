@@ -4,7 +4,7 @@ en: statics
 titolo: Statica: equilibrio, vincoli, baricentri, macchine semplici
 sezione: 08 Meccanica
 norme: []
-parole: [statica, equilibrio, vincoli, reazioni vincolari, cerniera, carrello, incastro, baricentro, leva, carrucola, paranco, piano inclinato, ribaltamento, momento statico, quanto pesa sul giunto, tenere fermo il braccio, coppia da fermo, si ribalta, quanto tira ogni vite]
+parole: [statica, equilibrio, vincoli, reazioni vincolari, cerniera, carrello, incastro, baricentro, leva, carrucola, paranco, piano inclinato, ribaltamento, momento statico, quanto pesa sul giunto, tenere fermo il braccio, coppia da fermo, si ribalta, quanto tira ogni vite, lavori virtuali, ginocchiera, pinza a ginocchiera, vantaggio meccanico]
 dati: []
 verifica: A
 fonti: [F00]
@@ -63,6 +63,13 @@ Figura composta: x = Σ(Aᵢ·xᵢ) / ΣAᵢ; i fori si sottraggono. Per i pesi 
 | ginocchiera, angolo α dalla linea dei perni | 2·Q·tan α |
 
 - Cuneo e vite: vedi [viti trapezie](../09-costruzione-macchine/viti-trapezie.md) e [attriti](attriti-rendimenti.md).
+
+## Lavori virtuali
+
+In una macchina senza attriti il lavoro che entra è uguale a quello che esce: F1·s1 = F2·s2, coppia · angolo compresi. Basta guardare quanto si spostano i due punti.
+
+- Vite: F = 2·π·T·η/passo. Paranco a n tratti: F = Q/(n·η).
+- Ginocchiera, due bielle uguali inclinate di α rispetto alla linea di tiro: F = P/(2·tan α). A 5° la spinta si moltiplica per 5,7, a 1° per 29: per questo le pinze a leva bloccano.
 
 ## Ribaltamento e giunti di un robot
 

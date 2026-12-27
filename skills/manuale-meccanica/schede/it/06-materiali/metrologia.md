@@ -4,10 +4,10 @@ en: metrology
 titolo: Metrologia: strumenti, incertezza, controllo delle tolleranze
 sezione: 06 Tecnologia dei materiali
 norme: [ISO 1, ISO 3650, ISO 13385-1, ISO 3611, ISO 463, ISO 14253-1, ISO 1938-1, ISO/IEC Guide 98-3]
-parole: [metrologia, calibro, micrometro, comparatore, blocchetti, blocchetti pianparalleli, calibro passa non passa, tampone, incertezza, ripetibilità, Cp, Cpk, capacità di processo, 20 gradi, misurare, caliper, misurare la perpendicolarità, tampone passa non passa]
+parole: [metrologia, calibro, micrometro, comparatore, blocchetti, blocchetti pianparalleli, calibro passa non passa, tampone, incertezza, ripetibilità, Cp, Cpk, capacità di processo, 20 gradi, misurare, caliper, misurare la perpendicolarità, tampone passa non passa, barra seni, misura di un angolo, tre fili, tre rullini, misura del diametro medio, misurare una filettatura]
 dati: []
 verifica: A/C
-fonti: [F125, F00]
+fonti: [F125, F00, F175]
 ---
 # Metrologia
 
@@ -47,6 +47,24 @@ Per comporre una misura parti dall'ultima cifra: 28,365 = 1,005 + 1,36 + 6 + 20.
 - Foro: tampone **passa** al limite inferiore, **non passa** al superiore. Albero: forcella passa al limite superiore.
 - Principio di Taylor: il lato passa controlla tutta la forma (lungo quanto l'accoppiamento), il non passa una sola dimensione.
 - Filetti: tampone o anello filettato; il non passa può avvitarsi al massimo 2–3 giri.
+
+## Angoli: barra seni
+
+- Sotto un rullo metti blocchetti alti H = L·sin α, con L distanza tra i rulli (100 o 200 mm): L 100, α 15° → H = 25,882.
+- 10 µm di errore su H valgono circa 21 secondi d'arco con L 100. Oltre 45° l'errore cresce in fretta: misura l'angolo complementare.
+
+## Filetti: metodo dei tre fili
+
+Calcolo diretto: `python manuale.py calcola tre-fili vite=M10 misura=10.28`
+
+- Tre fili calibrati nei vani, micrometro sopra: d2 = M − 3·w + 0,866·P (filetti a 60°).
+- Filo migliore w = 0,577·P, ammesso da 0,505 a 1,01·P. Un errore sul filo conta tre volte.
+
+| Passo P | 0,5 | 0,8 | 1 | 1,25 | 1,5 | 1,75 | 2 | 2,5 | 3 |
+|---|---|---|---|---|---|---|---|---|---|
+| filo migliore, mm | 0,289 | 0,462 | 0,577 | 0,722 | 0,866 | 1,010 | 1,155 | 1,443 | 1,732 |
+
+Per una vite 6g il diametro medio sta sotto il nominale di almeno 15 + 11·P µm.
 
 ## Incertezza
 

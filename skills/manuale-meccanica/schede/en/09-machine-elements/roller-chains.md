@@ -4,10 +4,10 @@ it: catene
 title: ISO 606 roller chains: sizes, sprockets, selection
 section: 09 Machine elements
 standards: [ISO 606, ISO 10823, DIN 8187-1, DIN 8188-1]
-keywords: [roller chain, chain drive, sprocket, chain wheel, chain pitch, 08B, 10B, ANSI 40, links, centre distance, catena, pignone, noisy chain, slack chain, sprocket teeth, chain tensioner]
+keywords: [roller chain, chain drive, sprocket, chain wheel, chain pitch, 08B, 10B, ANSI 40, links, centre distance, catena, pignone, noisy chain, slack chain, sprocket teeth, chain tensioner, silent chain, inverted tooth chain]
 data: [catene-iso606.csv]
 check: A/C
-sources: [F71, F72]
+sources: [F71, F72, F184]
 ---
 # Roller chains
 
@@ -74,3 +74,7 @@ Direct calculation: `python manuale.py calc chain name=08B z1=19 z2=38 C=500 n=7
 - Wrap on the sprocket: 120° or more, at least 6 teeth in mesh.
 - Tight side on top in horizontal drives. Efficiency about 98 %.
 - Lubrication: by hand below 0.5 m/s, drip up to 1.5, oil bath up to 8, forced above.
+
+## Silent chains
+
+Toothed plates that mesh like a gear: up to 30–50 m/s, efficiency up to 0.99, sprocket with at least 17–21 teeth. Little noise, but wider and more expensive than a roller chain. Uses: engine timing, spindles.

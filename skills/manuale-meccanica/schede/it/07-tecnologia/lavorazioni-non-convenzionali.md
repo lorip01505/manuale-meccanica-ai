@@ -4,10 +4,10 @@ en: non-conventional-machining
 titolo: Laser, elettroerosione, getto d'acqua, ultrasuoni
 sezione: 07 Tecnologia meccanica
 norme: [ISO 9013, ISO 14137]
-parole: [taglio laser, laser, elettroerosione, EDM, erosione a filo, elettroerosione a tuffo, getto d'acqua, waterjet, plasma, ultrasuoni, fascio elettronico, fotoincisione, kerf, laser cutting, tagliare con il laser, filo elettroerosione, forare l'acciaio temprato]
+parole: [taglio laser, laser, elettroerosione, EDM, erosione a filo, elettroerosione a tuffo, getto d'acqua, waterjet, plasma, ultrasuoni, fascio elettronico, fotoincisione, kerf, laser cutting, tagliare con il laser, filo elettroerosione, forare l'acciaio temprato, saldatura a fascio elettronico, electron beam, EBW]
 dati: []
 verifica: C
-fonti: [F111, F00]
+fonti: [F111, F00, F180]
 ---
 # Lavorazioni non convenzionali
 
@@ -52,3 +52,10 @@ fonti: [F111, F00]
 | ossitaglio | 1–5 |
 
 Il bordo tagliato a caldo in un acciaio con più di 0,3 % di carbonio si tempra: fora prima di tagliare, o molalo.
+
+## Fascio elettronico
+
+- Elettroni accelerati (di solito 60–200 kV) scaldano un punto minuscolo: 10³–10⁵ W/mm². Serve il vuoto.
+- Saldatura: cordone stretto e profondo, fino a 50 volte la larghezza in alto vuoto; acciaio oltre 150 mm in una passata, pochissima deformazione.
+- Limiti: camera a vuoto grande quanto il pezzo, lembi lavorati senza luce, schermatura dai raggi X, pezzi smagnetizzati.
+- Quando conviene: ingranaggi finiti da unire, turbine, titanio, spessori grandi. Altrimenti il laser costa meno.

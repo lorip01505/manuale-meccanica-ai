@@ -105,6 +105,15 @@ def organi():
             yield bene, "profilati", f"{riga['sigla']}: Wy = {scrivi(round(modulo, 1))} cm³.", f"{riga['sigla']}: Wy = {scrivi(round(modulo, 1))} cm³."
 
 
+def pollici():
+    """Preforo di ogni vite UNC e UNF: quello giusto e uno oltre il limite 2B."""
+    for riga in leggi_csv("filettature-pollici.csv"):
+        errato = round(numero(riga["D1_max_mm"]) + 0.15, 2)
+        for bene, valore in ((True, numero(riga["preforo_mm"])), (False, errato)):
+            nome = f"{riga['filetto']} {riga['serie']}"
+            yield bene, "pollici", f"Vite {nome}: preforo {scrivi(valore)} mm.", f"{nome} screw: tap drill {scrivi(valore)} mm."
+
+
 def norme():
     """Norme vigenti dei settori meccanici, e numeri inventati."""
     completo = {riga["norma"] for riga in leggi_csv("registro-iso-tutte.csv")}
@@ -119,4 +128,4 @@ def norme():
 
 def tutte():
     """[(giusta, famiglia, frase italiana, frase inglese)]"""
-    return [voce for famiglia in (tolleranze, giochi, viti, organi, norme) for voce in famiglia()]
+    return [voce for famiglia in (tolleranze, giochi, viti, organi, pollici, norme) for voce in famiglia()]

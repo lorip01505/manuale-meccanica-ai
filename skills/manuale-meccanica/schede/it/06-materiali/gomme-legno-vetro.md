@@ -4,10 +4,10 @@ en: rubber-wood-glass
 titolo: Gomme, legno, vetro e altri materiali non metallici
 sezione: 06 Tecnologia dei materiali
 norme: [ISO 1629, EN 338, ISO 48-4]
-parole: [gomma, elastomeri, NBR, EPDM, FKM, Viton, silicone, neoprene, poliuretano, Shore A, legno, compensato, multistrato, C24, vetro, vetro temperato, sughero, feltro, guarnizione, quale gomma resiste all'olio]
+parole: [gomma, elastomeri, NBR, EPDM, FKM, Viton, silicone, neoprene, poliuretano, Shore A, legno, compensato, multistrato, C24, vetro, vetro temperato, sughero, feltro, guarnizione, quale gomma resiste all'olio, calcestruzzo, cemento, C25/30, basamento in cemento, schiuma, polistirolo, isolante]
 dati: []
 verifica: B/C
-fonti: [F152, F153, F00]
+fonti: [F152, F153, F00, F186]
 ---
 # Gomme, legno, vetro
 
@@ -69,3 +69,14 @@ Valori caratteristici EN 338, parallelo alle fibre, umidità 12 % (verifica B):
 
 - Vetro: dividi per 3 o più, bordi molati, appoggi morbidi, mai contatto con metallo o vite. Il temperato non si taglia né si fora dopo la tempra.
 - Ripari di macchine: policarbonato, non PMMA né vetro comune.
+
+## Calcestruzzo e schiume
+
+| Calcestruzzo (EN 1992-1-1) | compressione fck MPa | trazione fctm MPa | E GPa |
+|---|---|---|---|
+| C20/25 | 20 | 2,2 | 30 |
+| C25/30 | 25 | 2,6 | 31 |
+| C30/37 | 30 | 2,9 | 33 |
+
+- Densità 2,4–2,5 kg/dm³, dilatazione 10·10⁻⁶/K, quasi come l'acciaio. A trazione regge dieci volte meno: una macchina si ancora con tasselli scelti sul catalogo, lontano dai bordi.
+- Schiume rigide in poliuretano: 30–100 kg/m³, circa 100 kPa al 10 % di schiacciamento, conducibilità 0,02–0,05 W/(m·K): isolamento e anime di pannelli.

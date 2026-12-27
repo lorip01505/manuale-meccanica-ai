@@ -72,6 +72,7 @@ sources: [F01]
 | ISO 1101 | CURRENT: ISO 1101:2017 | geometrical-tolerances |
 | ISO 1119 | CURRENT: ISO 1119:2011 | machined-details |
 | ISO 1143 | CURRENT: ISO 1143:2021 | mechanical-testing |
+| ISO 1222 | not found in the register | inch-threads |
 | ISO 1302 | **WITHDRAWN** → ISO 21920-1:2021 | surface-roughness |
 | ISO 1328-1 | CURRENT: ISO 1328-1:2013 | gear-strength, gears |
 | ISO 1461 | CURRENT: ISO 1461:2022 | surface-treatments |
@@ -94,6 +95,7 @@ sources: [F01]
 | ISO 2795 | CURRENT: ISO 2795:2020 | plain-bearings |
 | ISO 2806 | CURRENT: ISO 2806:1994 | cnc-programming |
 | ISO 2857 | CURRENT: ISO 2857:1973 | drilling-threading |
+| ISO 2859-1 | not found in the register | quality-control |
 | ISO 2901 | CURRENT: ISO 2901:2016 | lead-screws |
 | ISO 2902 | CURRENT: ISO 2902:2016 | lead-screws |
 | ISO 2903 | CURRENT: ISO 2903:2016 | lead-screws |
@@ -127,6 +129,7 @@ sources: [F01]
 | ISO 4035 | CURRENT: ISO 4035:2023 | nuts-washers |
 | ISO 4042 | CURRENT: ISO 4042:2022 | surface-treatments |
 | ISO 4063 | CURRENT: ISO 4063:2023 | welding |
+| ISO 4126-7 | not found in the register | pipes-vessels |
 | ISO 4156-1 | CURRENT: ISO 4156-1:2021 | splines |
 | ISO 4183 | CURRENT: ISO 4183:2026 | v-belts |
 | ISO 4184 | CURRENT: ISO 4184:2025 | v-belts |
@@ -141,6 +144,7 @@ sources: [F01]
 | ISO 4885 | CURRENT: ISO 4885:2026 | heat-treatment |
 | ISO 4948-1 | CURRENT: ISO 4948-1:2026 | iron-carbon |
 | ISO 4957 | CURRENT: ISO 4957:2018 | cutting-tools, special-steels |
+| ISO 5048 | CURRENT: ISO 5048:1989 | conveyors |
 | ISO 5292 | **WITHDRAWN** → no replacement | v-belts |
 | ISO 5294 | **WITHDRAWN** → no replacement | timing-belts |
 | ISO 5295 | CURRENT: ISO 5295:2023 | timing-belts |
@@ -178,11 +182,13 @@ sources: [F01]
 | ISO 7089 | CURRENT: ISO 7089:2000 (under revision: ISO/CD 7089) | nuts-washers |
 | ISO 7090 | CURRENT: ISO 7090:2000 (under revision: ISO/CD 7090) | nuts-washers |
 | ISO 7093-1 | CURRENT: ISO 7093-1:2000 (under revision: ISO/CD 7093-1) | nuts-washers |
+| ISO 7119 | CURRENT: ISO 7119:1981 | conveyors |
 | ISO 7200 | CURRENT: ISO 7200:2004 | technical-drawing, views-sections |
 | ISO 7380-1 | CURRENT: ISO 7380-1:2022 | screw-dimensions |
 | ISO 7438 | CURRENT: ISO 7438:2020 | mechanical-testing, sheet-metal |
 | ISO 7573 | CURRENT: ISO 7573:2008 | views-sections |
 | ISO 7599 | CURRENT: ISO 7599:2018 | surface-treatments |
+| ISO 7870-2 | not found in the register | quality-control |
 | ISO 7902-1 | CURRENT: ISO 7902-1:2026 | plain-bearings |
 | ISO 8015 | CURRENT: ISO 8015:2011 | geometrical-tolerances |
 | ISO 8044 | CURRENT: ISO 8044:2024 | corrosion-wear |
@@ -193,6 +199,7 @@ sources: [F01]
 | ISO 8734 | CURRENT: ISO 8734:1997 | pins |
 | ISO 8752 | CURRENT: ISO 8752:2009 | pins |
 | ISO 8826-1 | CURRENT: ISO 8826-1:1989 | views-sections |
+| ISO 9001 | not found in the register | quality-control |
 | ISO 9013 | CURRENT: ISO 9013:2017 | non-conventional-machining |
 | ISO 9222-1 | CURRENT: ISO 9222-1:1989 | views-sections |
 | ISO 9223 | CURRENT: ISO 9223:2012 | corrosion-wear, surface-treatments |
@@ -217,10 +224,12 @@ sources: [F01]
 | ISO 10684 | CURRENT: ISO 10684:2004 (under revision: ISO/CD 10684) | surface-treatments |
 | ISO 10823 | CURRENT: ISO 10823:2004 (under revision: ISO/DIS 10823) | roller-chains |
 | ISO 10828 | CURRENT: ISO 10828:2024 | helical-bevel-worm-gears |
+| ISO 11228-1 | not found in the register | ergonomics |
 | ISO 11469 | not found in the register | injection-moulding |
 | ISO 12090-1 | CURRENT: ISO 12090-1:2011 (under revision: ISO/DIS 12090-1) | linear-motion |
 | ISO 12100 | CURRENT: ISO 12100:2010 (under revision: ISO/DIS 12100.3) | design-methods, machines-and-robots |
 | ISO 12107 | CURRENT: ISO 12107:2012 | mechanical-testing |
+| ISO 12240-4 | CURRENT: ISO 12240-4:1998 | rod-ends-cam-followers |
 | ISO 12944-5 | not found in the register | surface-treatments |
 | ISO 13050 | CURRENT: ISO 13050:2022 | timing-belts |
 | ISO 13385-1 | CURRENT: ISO 13385-1:2019 | metrology |
@@ -228,8 +237,9 @@ sources: [F01]
 | ISO 13715 | CURRENT: ISO 13715:2017 | general-tolerances, machined-details |
 | ISO 13849-1 | CURRENT: ISO 13849-1:2023 | machines-and-robots |
 | ISO 13850 | CURRENT: ISO 13850:2015 (under revision: ISO/WD 13850) | machines-and-robots |
+| ISO 13854 | CURRENT: ISO 13854:2017 | ergonomics |
 | ISO 13855 | CURRENT: ISO 13855:2024 | machines-and-robots |
-| ISO 13857 | CURRENT: ISO 13857:2019 (under revision: ISO/CD 13857) | machines-and-robots |
+| ISO 13857 | CURRENT: ISO 13857:2019 (under revision: ISO/CD 13857) | ergonomics, machines-and-robots |
 | ISO 13920 | CURRENT: ISO 13920:2023 | welding |
 | ISO 14119 | CURRENT: ISO 14119:2024 | machines-and-robots |
 | ISO 14120 | CURRENT: ISO 14120:2015 (under revision: ISO/AWI 14120) | machines-and-robots |
@@ -239,6 +249,7 @@ sources: [F01]
 | ISO 14405-1 | CURRENT: ISO 14405-1:2025 | dimensioning, geometrical-tolerances, tolerance-stack |
 | ISO 14588 | CURRENT: ISO 14588:2000 | pins-rivets-adhesives |
 | ISO 14728-1 | CURRENT: ISO 14728-1:2017 | linear-motion |
+| ISO 14738 | CURRENT: ISO 14738:2002 | ergonomics |
 | ISO/TS 15066 | CURRENT: ISO/TS 15066:2016 (under revision: ISO/AWI 15066-1) | machines-and-robots |
 | ISO 15243 | CURRENT: ISO 15243:2017 (under revision: ISO/WD 15243.2) | corrosion-wear |
 | ISO 15614-1 | CURRENT: ISO 15614-1:2017 (under revision: ISO/FDIS 15614-1) | welding |

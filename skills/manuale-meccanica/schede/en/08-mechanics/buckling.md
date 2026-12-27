@@ -4,7 +4,7 @@ it: instabilita
 title: Buckling of columns: Euler and Johnson
 section: 08 Mechanics
 standards: []
-keywords: [buckling, column, Euler, Johnson, slenderness, effective length, critical load, compression member, strut]
+keywords: [buckling, column, Euler, Johnson, slenderness, effective length, critical load, compression member, strut, slender bar, compressed bar]
 data: []
 check: A
 sources: [F00]

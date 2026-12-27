@@ -4,7 +4,7 @@ it: polimeri-stampa3d
 title: Engineering plastics and FDM 3D printing materials
 section: 06 Materials
 standards: []
-keywords: [plastic, polymer, POM, acetal, nylon, PA6, PA66, PEEK, PLA, PETG, ABS, ASA, 3D printing, FDM, filament, layer strength, strength between layers, anisotropy, HDT, maximum temperature]
+keywords: [plastic, polymer, POM, acetal, nylon, PA6, PA66, PEEK, PLA, PETG, ABS, ASA, 3D printing, FDM, filament, layer strength, strength between layers, anisotropy, HDT, maximum temperature, PLA in the sun, part softens in the sun]
 data: [materiali-polimeri.csv]
 check: C
 sources: [F30, F31]

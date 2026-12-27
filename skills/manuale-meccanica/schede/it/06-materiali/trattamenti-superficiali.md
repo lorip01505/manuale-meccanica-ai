@@ -51,7 +51,7 @@ fonti: [F129, F130, F00]
 | nitrurazione | 5–10 µm | +0,015 mm |
 
 - Foro H7 da anodizzare duro 50 µm: lavoralo più grande di 0,05 mm, o mascheralo.
-- Filetto M6 con zinco 8 µm: il diametro medio cresce di 4 volte lo spessore, 0,032 mm: serve la posizione g o più larga (6g ha 26 µm).
+- Filetti: il diametro medio cresce di 4 volte lo spessore. Una vite M6 6g ha 26 µm di spazio, quindi al massimo 6 µm di zinco; per 8 µm (32 µm sul diametro medio) serve una posizione più larga, f oppure e.
 
 ## Corrosività dell'ambiente (ISO 9223)
 

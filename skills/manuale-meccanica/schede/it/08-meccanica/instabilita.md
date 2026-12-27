@@ -4,7 +4,7 @@ en: buckling
 titolo: Carico di punta: Eulero e Johnson
 sezione: 08 Meccanica
 norme: []
-parole: [carico di punta, instabilità, Eulero, snellezza, lunghezza libera di inflessione, asta compressa, colonna, Johnson, buckling]
+parole: [carico di punta, instabilità, Eulero, snellezza, lunghezza libera di inflessione, asta compressa, colonna, Johnson, buckling, asta sottile]
 dati: []
 verifica: A
 fonti: [F00]

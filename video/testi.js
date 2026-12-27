@@ -74,8 +74,8 @@ window.TESTI = {
     nota_misura: "Antigravity CLI, one run per case, 27 December 2026. Questions chosen among less common values.",
     installa: "One command, every project",
     programmi: ["Codex", "Antigravity", "Claude Code", "any MCP client"],
-    argomenti: "fits · threads · screws · torque · bearings · keys · circlips · pins · gears · belts · springs · O‑rings · inserts · press fits · steels · aluminium · plastics · beams · welds · robot flanges",
-    numeri: [["42", "sheets in two languages"], ["14", "calculators"], ["70", "sources"], ["0", "packages to install"]],
+    argomenti: "drawing · fits · materials · heat treatment · machining · sheet metal · casting · 3D printing · statics · motors · beams · fatigue · screws · bearings · gears · belts · chains · springs · seals · robots",
+    numeri: [["100+", "sheets in two languages"], ["55+", "calculators"], ["190+", "sources"], ["0", "packages to install"]],
     libero: "Free and open source. Works offline. English and Italian.",
   },
   it: {
@@ -152,8 +152,8 @@ window.TESTI = {
     nota_misura: "Antigravity CLI, una prova per caso, 27 dicembre 2026. Domande scelte tra i valori meno comuni.",
     installa: "Un comando, tutti i progetti",
     programmi: ["Codex", "Antigravity", "Claude Code", "qualsiasi client MCP"],
-    argomenti: "tolleranze · filetti · viti · coppie · cuscinetti · linguette · seeger · spine · ingranaggi · cinghie · molle · O‑ring · inserti · forzamenti · acciai · alluminio · plastiche · travi · saldature · flange robot",
-    numeri: [["42", "schede in due lingue"], ["14", "calcoli"], ["70", "fonti"], ["0", "pacchetti da installare"]],
+    argomenti: "disegno · tolleranze · materiali · trattamenti · taglio · lamiera · fonderia · stampa 3D · statica · motori · travi · fatica · viti · cuscinetti · ingranaggi · cinghie · catene · molle · tenute · robot",
+    numeri: [["100+", "schede in due lingue"], ["55+", "calcoli"], ["190+", "fonti"], ["0", "pacchetti da installare"]],
     libero: "Gratuito e open source. Funziona senza rete. Italiano e inglese.",
   },
 };

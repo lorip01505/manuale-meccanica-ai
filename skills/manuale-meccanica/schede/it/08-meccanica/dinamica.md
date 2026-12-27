@@ -4,10 +4,10 @@ en: dynamics
 titolo: Dinamica: inerzia, energia, urti, scelta del motore
 sezione: 08 Meccanica
 norme: []
-parole: [dinamica, momento d'inerzia di massa, inerzia, Huygens-Steiner, inerzia ridotta, coppia di accelerazione, energia cinetica, urto, forza centrifuga, scelta del motore, dimensionare motore, passo-passo, servomotore, coppia efficace, rapporto di riduzione, come scelgo il motore, motore per un giunto, quanto motore serve, coppia del motore, motore del gomito, motore della spalla, fermare una massa, inerzia di una puleggia]
+parole: [dinamica, momento d'inerzia di massa, inerzia, Huygens-Steiner, inerzia ridotta, coppia di accelerazione, energia cinetica, urto, forza centrifuga, scelta del motore, dimensionare motore, passo-passo, servomotore, coppia efficace, rapporto di riduzione, come scelgo il motore, motore per un giunto, quanto motore serve, coppia del motore, motore del gomito, motore della spalla, fermare una massa, inerzia di una puleggia, regolatore centrifugo, regolatore di Watt, macchina a regime, lavoro motore e resistente]
 dati: []
 verifica: A/B
-fonti: [F00, F142]
+fonti: [F00, F142, F189]
 ---
 # Dinamica
 
@@ -67,6 +67,12 @@ Calcolo diretto, giunto con massa in fondo al braccio: `python manuale.py calcol
 | in corrente continua con spazzole | coppia efficace sotto la nominale: a rotore fermo si scalda in pochi secondi |
 
 Un braccio che regge un peso deve tenerlo anche da spento: freno, vite irreversibile o contrappeso.
+
+## Macchina a regime
+
+- A regime, in ogni ciclo: lavoro del motore = lavoro utile + lavoro perso in attriti. Se il motore dà di più, la macchina accelera.
+- Dentro il ciclo la velocità oscilla: la limita il [volano](../09-costruzione-macchine/biella-manovella-volano.md). Quando cambia il carico la tiene il **regolatore**: oggi un encoder e l'azionamento.
+- Regolatore centrifugo di Watt: altezza del cono h = g/ω² = 895/n² metri, con n in giri/min: a 60 giri/min 0,25 m, a 300 solo 1 cm. Per questo vale solo a bassi giri.
 
 ## Urti e arresti
 

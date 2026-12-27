@@ -4,10 +4,10 @@ en: strength
 titolo: Verifica di resistenza statica e a fatica
 sezione: 08 Meccanica
 norme: []
-parole: [von Mises, tensione ideale, Tresca, coefficiente di sicurezza, fatica, Goodman, intaglio, tensione ammissibile, taglio, torsione, flessione, stress, fatigue, tensioni combinate, taglio e flessione insieme, si rompe]
+parole: [von Mises, tensione ideale, Tresca, coefficiente di sicurezza, fatica, Goodman, intaglio, tensione ammissibile, taglio, torsione, flessione, stress, fatigue, tensioni combinate, taglio e flessione insieme, si rompe, cerchio di Mohr, tensioni principali, flessione deviata, presso-flessione, flesso-torsione, nocciolo d'inerzia, carico eccentrico, sollecitazioni composte]
 dati: []
 verifica: A/C
-fonti: [F00, F144]
+fonti: [F00, F144, F190]
 ---
 # Verifica di resistenza
 
@@ -57,6 +57,27 @@ W e Wt: [sezioni](sezioni.md).
 | urto | moltiplica la tensione statica per 1 + √(1 + 2·h/δ), vedi [dinamica](dinamica.md) |
 
 Trave curva (ganci, staffe strette), sezione b × h con raggio interno ri ed esterno re = ri + h: l'asse neutro si sposta verso l'interno, rn = h / ln(re/ri). Tensione all'interno σ = M·(rn − ri) / (b·h·e·ri), con e = ri + h/2 − rn. Con ri = h/2 vale 1,52 volte M/W; con ri = 2·h solo 1,15 volte.
+
+## Cerchio di Mohr
+
+Calcolo diretto: `python manuale.py calcola tensioni sx=80 sy=20 txy=40 Re=235`
+
+- Centro (σx + σy)/2, raggio √(((σx − σy)/2)² + τ²). Gli estremi sull'asse sono le tensioni principali, il punto più alto è il taglio massimo.
+- Gli angoli sul cerchio sono il **doppio** di quelli sul pezzo: tan 2θ = 2·τ/(σx − σy).
+- Esempio 80, 20, 40: centro 50, raggio 50, quindi 100 e 0 MPa, a 26,6° dall'asse x.
+- Torsione pura: σ₁ = τ e σ₂ = −τ a 45°. Per questo la ghisa torta si rompe a elica, l'acciaio dolce in piano.
+
+## Sollecitazioni composte
+
+| Caso | Formula |
+|---|---|
+| trazione o compressione con flessione | σ = N/A ± M/W |
+| flessione in due piani (deviata), allo spigolo | σ = My/Wy + Mz/Wz |
+| flessione e torsione su un tondo | σ_id = √(M² + 0,75·T²) / W |
+| tiro fuori asse di e | σ = F/A + F·e/W |
+| compressione che non deve aprire il giunto | e ≤ h/6 (rettangolo), e ≤ d/8 (tondo): nocciolo d'inerzia |
+
+Somma le tensioni solo nello stesso punto e con il loro segno; poi applica von Mises.
 
 ## Fatica e altri danni
 

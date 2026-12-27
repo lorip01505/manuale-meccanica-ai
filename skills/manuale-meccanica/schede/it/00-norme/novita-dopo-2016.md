@@ -84,4 +84,6 @@ Tabella ricavata dal registro ISO sulle norme elencate in `dati/norme-da-seguire
 | Robot | ISO 10218-2:2011 | **ISO 10218-2:2025** |
 | Equilibratura e vibrazioni | ISO 1940-1:2003 | **ISO 21940-11:2016** |
 | Equilibratura e vibrazioni | ISO 10816-1:1995 | **ISO 20816-1:2016** |
+| Sollevamento | ISO 16625:2013 | **ISO 16625:2025** |
+| Ergonomia | ISO 13854:1996 | **ISO 13854:2017** |
 <!-- /novita -->

@@ -2,7 +2,7 @@
 
 import re
 
-from .base import ErroreManuale, leggi_csv, leggi_dati, lingua, normalizza, t, traduci
+from .base import ErroreManuale, leggi_csv, leggi_dati, lingua, normalizza, t, traduci, traduci_colonna
 
 ESCLUSE = re.compile(r"^(?:registro-|traduzioni|argomenti-assenti|indice-dati)")
 UNITA = (  # fine del nome di colonna: come si legge
@@ -32,12 +32,22 @@ def trova_tabella(nome):
     return simili[0] if simili else None
 
 
-def leggibile(colonna, valore):
-    """'p_mm', '12.7' → 'p 12.7 mm'."""
+def separa_unita(colonna):
+    """'foro_min_mm' → ('foro min', ' mm')."""
     for fine, unita in UNITA:
         if colonna.endswith(fine) and len(colonna) > len(fine):
-            return f"{colonna[:-len(fine)].replace('_', ' ')} {valore}{unita}"
-    return f"{colonna.replace('_', ' ')} {valore}"
+            return colonna[:-len(fine)].replace("_", " "), unita
+    return colonna.replace("_", " "), ""
+
+
+def nome_colonna(colonna):
+    return separa_unita(colonna)[0]
+
+
+def leggibile(colonna, valore):
+    """'p_mm', '12.7' → 'p 12.7 mm'."""
+    nome, unita = separa_unita(colonna)
+    return f"{traduci_colonna(nome)} {valore}{unita}"
 
 
 def pulisci(testo):

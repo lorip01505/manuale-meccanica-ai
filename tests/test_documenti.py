@@ -6,7 +6,11 @@ import shlex
 import tempfile
 import unittest
 
-from comune import RADICE, comando
+from comune import RADICE, SKILL, comando
+
+from motore.cad import ELEMENTI
+from motore.calcoli import CALCOLI
+from motore.tabelle import tabelle
 
 DOCUMENTI = ("README.md", "README.it.md", "CONTRIBUTING.md", "esame/README.md", "AGENTS.md")
 
@@ -55,6 +59,25 @@ class Documenti(unittest.TestCase):
             self.assertNotIn(": ", valore, nome)
             self.assertNotIn(" #", valore, nome)
         self.assertLess(len(testo), 24000)
+
+    def test_numeri_dichiarati(self):
+        """Quante schede, calcoli, tabelle, elementi e fonti: i documenti devono dire quelli veri."""
+        fonti = re.findall(r"(?m)^\| (F\d+) \|", (SKILL / "FONTI.md").read_text(encoding="utf-8"))
+        veri = {
+            "sheets|schede": len(list((SKILL / "schede" / "it").rglob("*.md"))),
+            "calculators|calculations|calcoli": len(CALCOLI),
+            "tables|data tables|tabelle": len(tabelle()),
+            "features|standard features|elementi": len(ELEMENTI),
+            "sources|fonti": len(fonti),
+        }
+        trovati = 0
+        for nome in ("README.md", "README.it.md", "CHANGELOG.md", "llms.txt", "skills/manuale-meccanica/SKILL.md"):
+            testo = (RADICE / nome).read_text(encoding="utf-8")
+            for parole, vero in veri.items():
+                for dichiarato in re.findall(rf"(?<![\d,.\w-])(\d{{2,3}}) (?:{parole})\b", testo):
+                    self.assertEqual(int(dichiarato), vero, f"{nome}: {dichiarato} {parole}")
+                    trovati += 1
+        self.assertGreaterEqual(trovati, 15)
 
     def test_niente_dati_personali(self):
         for percorso in RADICE.rglob("*"):

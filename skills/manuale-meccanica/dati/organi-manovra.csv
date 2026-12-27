@@ -1,0 +1,24 @@
+tipo,norma,D_mm,attacco,altezza_mm,mozzo_mm,filetto_min_mm,testa_alta_mm,verifica,fonti
+sfera,DIN 319,16,M4,15,8,7,,B,F165
+sfera,DIN 319,20,M5,18,12,9,,B,F165
+sfera,DIN 319,25,M6,22.5,15,11,,B,F165
+sfera,DIN 319,32,M8,29,18,14.5,,B,F165
+sfera,DIN 319,40,M10,37,22,18,,B,F165
+sfera,DIN 319,50,M12,46,28,21,,B,F165
+pomello a stella,DIN 6336,32,M6,20,12,12,,B,F165
+pomello a stella,DIN 6336,40,M8,25,14,15,,B,F165
+pomello a stella,DIN 6336,50,M10,32,18,18,,B,F165
+pomello a stella,DIN 6336,63,M12,40,20,22,,B,F165
+pomello a stella,DIN 6336,80,M16,50,25,28,,B,F165
+vite zigrinata,DIN 464,12,M3,7.5,6,,2.5,B,F165
+vite zigrinata,DIN 464,16,M4,9.5,8,,3.5,B,F165
+vite zigrinata,DIN 464,20,M5,11.5,10,,4,B,F165
+vite zigrinata,DIN 464,24,M6,15,12,,5,B,F165
+vite zigrinata,DIN 464,30,M8,18,16,,6,B,F165
+vite zigrinata,DIN 464,36,M10,23,20,,8,B,F165
+volantino,DIN 950,80,foro H7 10 o 12,16,24,,,B,F165
+volantino,DIN 950,100,foro H7 10 o 12,17,26,,,B,F165
+volantino,DIN 950,125,foro H7 12 o 14,18,28,,,B,F165
+volantino,DIN 950,160,foro H7 14 o 16,20,33,,,B,F165
+volantino,DIN 950,200,foro H7 18 o 20,24,38,,,B,F165
+volantino,DIN 950,250,foro H7 22 o 26,28,45,,,B,F165

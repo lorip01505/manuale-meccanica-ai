@@ -23,7 +23,7 @@ When the task is a part, an assembly, a drawing or a CAD script, do this before 
 4. Read the sizes back from the finished model and compare them:
    `python manuale.py cad screw-hole M5 --compare clearance_hole=5.5 counterbore_diameter=10`
    Fix or explain every REVIEW.
-5. Size what carries load instead of guessing: motors, shafts, gears, belts, bearings, springs, fatigue, deflection, tolerance stack. `calc` lists 46 calculations.
+5. Size what carries load instead of guessing: motors, shafts, gears, belts, bearings, springs, fatigue, deflection, tolerance stack. `calc` lists 57 calculations. For a light part ask `calc material-choice goal=stiff-beam`.
 6. Say which sizes come from the handbook and which are your own design choices. Before release read the sheet of the process that makes the part (sheet metal, casting, moulding, 3D printing, turning and milling).
 
 In Italian: `cad "sede-cuscinetto 6204, foro-vite M5 cilindrica"` and `--confronta`.
@@ -49,24 +49,25 @@ Run from this folder, or give the full quoted path to `manuale.py`. Use `python3
 | check a text or a file | `check draft.md` | `verifica bozza.md` |
 | ISO 286 deviations and clearance | `fit 25 H7/g6` | `tolleranza 25 H7/g6` |
 | screw: holes, head, key, torque | `screw M8 10.9 --mu 0.12` | `vite M8 10.9 --mu 0.12` |
-| pipe or trapezoidal thread | `thread G1/2`, `thread Tr16x4` | `filetto G1/2` |
+| pipe, trapezoidal or inch thread | `thread G1/2`, `thread Tr16x4`, `cad inch-thread 1/4-20` | `filetto G1/2`, `cad filetto-pollici 1/4-20` |
 | bearing | `bearing 6204`, `bearing d=20` | `cuscinetto 6204` |
 | key, circlip, pins | `key 25`, `circlip shaft 20`, `pin 6` | `linguetta 25`, `anello albero 20`, `spina 6` |
 | belts and chains with pulley or sprocket | `belt GT2 20`, `belt SPA 100`, `chain 08B 17` | `cinghia GT2 20`, `catena 08B 17` |
 | O-ring, oil seal, heat-set insert | `oring 20x2.5`, `oil-seal 25x40x7`, `insert M3` | `oring 20x2.5`, `paraolio 25x40x7`, `inserto M3` |
 | NEMA motor, ISO 9409-1 robot flange | `motor 17`, `flange 50` | `motore 17`, `flangia 50` |
 | steel section, material, hardness | `section UPN100`, `material S355`, `hardness 45 HRC` | `profilo UPN100`, `materiale S355`, `durezza 45 HRC` |
-| one row of any data table | `table pipes DN50`; `table` lists 66 tables | `tabella tubi DN50` |
+| one row of any data table | `table pipes DN50`; `table` lists 74 tables | `tabella tubi DN50` |
 | is a standard current? equivalents | `standard ISO 2768`, `standard DIN 912` | `norma ISO 2768` |
 | read a sheet or one section | `read bearings life` | `leggi cuscinetti durata` |
 | calculations | `calc` lists them, `calc beam` shows the parameters | `calcola`, `calcola trave` |
 
 Calculations take `name=value` pairs in N, mm, MPa, N·m, for example `calc beam case=cantilever-end F=100 L=300 section=tube:30x2`. `calc <name>` alone explains the parameters. Available:
 
-- mechanics: beam, section, column, truss, plate, contact, notch, fatigue, inertia, motion, motor, vibration, balancing, expansion, stack-up;
+- mechanics: beam, section, column, truss, plate, contact, stress-state, notch, fatigue, inertia, motion, motor, vibration, balancing, expansion, stack-up, material-choice;
 - drives: shaft, key, press-fit, gears, tooth, worm, belt, v-belt, chain, lead-screw, ball-screw, linear-guide, life, bushing, crank, flywheel, brake;
-- fasteners, springs, vessels: engagement, weld, spring, extension-spring, torsion-spring, disc-spring, pipe, rope;
-- manufacturing: cutting, bend, development, punching, deep-drawing, moulding.
+- fasteners, springs, vessels, handling: engagement, weld, spring, extension-spring, torsion-spring, disc-spring, pipe, rope, belt-conveyor, screw-conveyor;
+- manufacturing: cutting, bend, development, punching, deep-drawing, moulding, dividing-head;
+- geometry and quality: arc, polygon, bolt-circle, three-wires, capability, sampling.
 
 Need many values? Run several commands in one shell call. Exit codes: 0 fine, 1 `check` found errors, 2 value not available (the message says why: report it).
 

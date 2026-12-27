@@ -4,10 +4,10 @@ it: trattamenti-termici
 title: Heat treatment: hardening, tempering, case hardening, nitriding
 section: 06 Materials
 standards: [ISO 683-1, ISO 683-2, ISO 683-3, ISO 683-5, ISO 15787, ISO 4885, ISO 642, ISO 18203]
-keywords: [heat treatment, hardening, quenching, tempering, annealing, normalising, stress relief, case hardening, carburising, nitriding, induction hardening, carbonitriding, CHD, NHD, SHD, hardenability, tempra, harden steel, quench, carburized layer, case depth]
+keywords: [heat treatment, hardening, quenching, tempering, annealing, normalising, stress relief, case hardening, carburising, nitriding, induction hardening, carbonitriding, CHD, NHD, SHD, hardenability, tempra, harden steel, quench, carburized layer, case depth, thermomechanical, controlled rolling, S355M, TRIP, dual phase, ausforming, heat treatment of cast iron, stress relief of castings, ADI]
 data: []
 check: B/C
-sources: [F121, F128, F00]
+sources: [F121, F128, F00, F176, F177]
 ---
 # Heat treatment
 
@@ -70,6 +70,23 @@ Always give a range, never a single value. If you then grind 0.2 mm, add it to t
 - Leave stock: 0.3–0.5 mm on the diameter after quenching or case hardening, 0.05 after nitriding.
 - Hardenability: C45 hardens through up to about 15–20 mm in water, 42CrMo4 up to 60 in oil, 39NiCrMo3 up to 100 (check C). Beyond that use the row of the right diameter in [steels](steels.md).
 - Threads in a carburised zone are masked with paste: otherwise they turn brittle.
+
+## Thermomechanical treatments
+
+- Deformation and cooling controlled in one cycle: fine grain, so strength and toughness without adding carbon.
+- **M** steels (S355M, S355ML, EN 10025-4): they weld with less preheat. Do not heat them above 580 °C: they lose their properties and no treatment gives them back.
+- Dual phase and TRIP: annealing between Ac1 and Ac3 and guided cooling; car body sheet, strong and still bendable.
+- Ausforming: the austenite is deformed before it transforms, then quenched; special springs and tools.
+
+## Heat treatment of cast irons
+
+| Treatment | Temperature °C and time | Purpose |
+|---|---|---|
+| stress relief | 510–650, 1 h, then in the furnace down to 200–300 | castings with uneven walls, beds |
+| ferritizing annealing | 900, 2 h plus 1 h per 25 mm, slow cooling | soft, ductile, machinable GJS |
+| normalizing | 875–930, 1 h per 25 mm, air | more strength and hardness |
+| quench and temper | 820–950 in oil, then 200–600 | wear |
+| austempering, ADI iron | 850–950, then salt at 230–400 | from EN-GJS-800-10 to 1400-1: gears, brackets |
 
 ## Other materials
 

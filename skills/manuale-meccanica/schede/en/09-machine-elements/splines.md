@@ -4,10 +4,10 @@ it: scanalati
 title: Splines and other shaft-hub connections
 section: 09 Machine elements
 standards: [ISO 14, ISO 4156-1, DIN 5480-1, ISO 3912]
-keywords: [spline, splined shaft, involute spline, straight-sided spline, DIN 5480, ISO 14, locking assembly, shaft-hub connection, Woodruff key, scanalato, key is not enough, shaft that slides and carries torque]
+keywords: [spline, splined shaft, involute spline, straight-sided spline, DIN 5480, ISO 14, locking assembly, shaft-hub connection, Woodruff key, scanalato, key is not enough, shaft that slides and carries torque, Hirth, Hirth coupling, face spline, face gear coupling]
 data: [scanalati-iso14.csv]
 check: A/C
-sources: [F80, F00]
+sources: [F80, F00, F183]
 ---
 # Splines
 
@@ -82,6 +82,12 @@ Sizes for CAD: `python manuale.py cad spline 6x23x26`.
 
 - Involute flanks, 30° pressure angle, modules from 0.5 to 10 mm: self-centring, hobbed like gears.
 - DIN 5480 designation: W (shaft) or N (hub), reference diameter × module × teeth, for example W 30×2×14. The full dimensions are not in this handbook.
+
+## Hirth couplings
+
+- Two faces with radial 60° teeth: they centre and index themselves; they repeat the position within 1–2 arc seconds (Voith data). From 24 to 144 teeth.
+- Torque pushes them apart: axial thrust = 0.58·tangential force on the mean diameter. The central screw must press 1.8 to 3 times as much.
+- Uses: rotary tables, built-up shafts, removable robot wrists and joints.
 
 ## Which connection to choose
 

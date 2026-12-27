@@ -4,10 +4,10 @@ en: iron-carbon
 titolo: Diagramma ferro-carbonio e strutture dell'acciaio
 sezione: 06 Tecnologia dei materiali
 norme: [EN 10020, ISO 4948-1, EN 10027-1, EN 10027-2]
-parole: [diagramma ferro carbonio, ferrite, austenite, perlite, cementite, martensite, bainite, eutettoide, eutettico, ledeburite, Ac1, Ac3, siderurgia, altoforno, iron carbon diagram, quando si forma la martensite, raffreddamento veloce]
+parole: [diagramma ferro carbonio, ferrite, austenite, perlite, cementite, martensite, bainite, eutettoide, eutettico, ledeburite, Ac1, Ac3, siderurgia, altoforno, iron carbon diagram, quando si forma la martensite, raffreddamento veloce, curve TTT, curve CCT, curve di Bain, velocità critica di raffreddamento, diagramma di stato, diagramma rame zinco, eutettico alluminio silicio, tempra bainitica]
 dati: []
 verifica: A
-fonti: [F127, F00]
+fonti: [F127, F00, F178, F188]
 ---
 # Diagramma ferro-carbonio
 
@@ -61,6 +61,25 @@ Durezza massima della martensite, stima: HRC ≈ 20 + 60·√C, con C in % fino 
 - Ms = 539 − 423·C − 30,4·Mn − 17,7·Ni − 12,1·Cr − 7,5·Mo
 
 Percentuali in peso, risultato in °C, errore ±15–20 °C; acciai fino a 0,6 % C. Esempio, C45 con 0,45 C, 0,65 Mn, 0,25 Si: Ac1 723, Ac3 765, Ms 329 °C.
+
+## Curve TTT e CCT
+
+- **TTT** (curve di Bain): raffreddi di colpo fino a una temperatura e aspetti; dicono quando la trasformazione comincia e finisce. **CCT**: raffreddamento continuo, quello vero di una tempra.
+- Il «naso» è il punto più rapido: per l'acciaio eutettoide circa 1–2 s a 550–565 °C. Si tempra se il raffreddamento passa a sinistra del naso.
+- Raffreddamento critico per tutta martensite (verifica C): C45 circa 100 °C/s, quindi acqua e sezioni sottili; 42CrMo4 circa 15–20 °C/s, basta l'olio.
+- Cr, Mo, Mn e Ni spostano il naso a destra: più tempo, quindi più profondità di tempra.
+- Bainitica: sosta in bagno di sale sopra Ms, meno deformazioni. Martensitica a gradini: sosta breve appena sopra Ms, poi aria e rinvenimento.
+
+## Altri diagrammi utili
+
+| Lega | Punto importante | Che cosa comporta |
+|---|---|---|
+| Al-Si | eutettico 12,6 % Si, 577 °C | leghe da getto fluide, che riempiono pareti sottili |
+| Al-Cu | si scioglie fino a 5,65 % Cu a 548 °C, quasi nulla a freddo | tempra e invecchiamento: serie 2xxx |
+| Cu-Zn | fase α fino a circa 35–39 % Zn | sotto: si imbutisce; sopra compare β: si stampa a caldo e si tornisce |
+| Cu-Sn | α fino a 15,8 % Sn, nei getti molto meno | grani duri nel bronzo da boccole |
+| Sn-Pb | eutettico 61,9 % Sn, 183 °C | lega per saldatura dolce, fonde tutta insieme |
+| Cu-Ni | solubilità completa | nessun eutettico: sempre una sola fase |
 
 ## Che cosa fanno gli elementi
 

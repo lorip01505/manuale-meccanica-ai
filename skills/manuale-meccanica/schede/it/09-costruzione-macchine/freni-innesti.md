@@ -4,10 +4,10 @@ en: brakes-clutches
 titolo: Freni e innesti ad attrito
 sezione: 09 Costruzione di macchine
 norme: []
-parole: [freno, freni, frizione, innesto, freno a disco, freno a nastro, freno a tamburo, innesto a dischi, ferodo, coppia frenante, ruota libera, brake, clutch, tenere fermo senza corrente, freno di stazionamento, freno elettromagnetico]
+parole: [freno, freni, frizione, innesto, freno a disco, freno a nastro, freno a tamburo, innesto a dischi, ferodo, coppia frenante, ruota libera, brake, clutch, tenere fermo senza corrente, freno di stazionamento, freno elettromagnetico, limitatore di coppia, sovraccarico, spina a rottura, spina di sicurezza, antiritorno, giunto di sicurezza]
 dati: [materiali-freni.csv]
 verifica: A/C
-fonti: [F94, F00]
+fonti: [F94, F00, F183]
 ---
 # Freni e innesti ad attrito
 
@@ -52,6 +52,18 @@ Nel progetto usa il μ più basso del campo e tieni la pressione a metà del mas
 - Innesto: l'energia dissipata nello slittamento è uguale a quella data al volano condotto.
 
 Esempio: J = 0,5 kg·m² a 1500 giri/min, E = 0,5·157²/2 = 6162 J.
+
+## Proteggere dal sovraccarico
+
+| Dispositivo | Come lavora | Taratura |
+|---|---|---|
+| limitatore ad attrito | slitta e scalda: ferma subito il motore | 1,3 volte la coppia di lavoro con carico uniforme, 1,5 irregolare, 1,8 con urti |
+| limitatore a sfere | scatta netto e si riarma, buona ripetibilità | come sopra |
+| spina a rottura | si rompe e si cambia: economica | T = k·n·r·(π·d²/4)·τ_R |
+
+- Nella spina: n spine a raggio r, k sezioni tagliate per spina, τ_R circa 0,6–0,8·Rm. Una spina Ø4 da 500 MPa a raggio 20, una sezione: circa 88 N·m.
+- Mettilo sull'albero veloce, dove la coppia è piccola, ma controlla che protegga anche il lato lento.
+- **Ruota libera**: trascina in un verso e gira a vuoto nell'altro. Avviatori, antiritorno dei nastri in salita, biciclette.
 
 ## Sicurezza
 

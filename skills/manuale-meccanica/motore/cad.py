@@ -12,12 +12,12 @@ import re
 from .base import ErroreManuale, leggi_dati, numero, riga_intervallo, riga_uguale, t
 from .cad_lavorazioni import cava_t, cono_morse, foro_centro, ghiera, gola_scarico, zigrinatura
 from .cad_organi import (
-    boccola, boccola_lineare, foro_golfare, guida_lineare, paraolio, pignone, puleggia_v, scanalato, sede_molla_tazza,
+    boccola, boccola_lineare, foro_golfare, guida_lineare, paraolio, perno_folle, pignone, puleggia_v, scanalato, sede_molla_tazza, snodo,
 )
 from .organi import DIAMETRI_ISO8734, trova_cinghia, trova_cuscinetto
 from .quote import Quote, segno, variabile
 from .tolleranze import accoppiamento
-from .viti import tolleranza_nocciolo_6h, trova_filetto
+from .viti import tolleranza_nocciolo_6h, trova_filetto, trova_filetto_pollici
 
 
 # --------------------------------------------------------------------------
@@ -405,6 +405,26 @@ def ruota_dentata(argomenti):
     return quote
 
 
+def filetto_pollici(argomenti):
+    """inch-thread 1/4-20 [aluminium]: preforo, foro passante e filetto utile di una vite UNC o UNF."""
+    materiali = {nome: valore for nomi, valore in IMPEGNO for nome in nomi}
+    materiale = argomenti[-1].lower() if argomenti and argomenti[-1].lower() in materiali else None
+    riga = trova_filetto_pollici(" ".join(argomenti[:-1] if materiale else argomenti)) if argomenti else None
+    if riga is None:
+        raise ErroreManuale(t("scrivi per esempio: cad filetto-pollici 1/4-20 alluminio, #10-32 oppure 3/8-16", "write for example: cad inch-thread 1/4-20 aluminium, #10-32 or 3/8-16"))
+    d = numero(riga["d_mm"])
+    materiale = materiale or t("acciaio", "steel")
+    quote = Quote(t(f"Filetto {riga['filetto']} {riga['serie']}-2B in {materiale}", f"Thread {riga['filetto']} {riga['serie']}-2B in {materiale}"),
+                  "ASME B1.1, ASME B18.2.8", t("filettature-pollici", "inch-threads"), t("A; impegno C", "A; engagement C"))
+    quote.quota("preforo diametro", "tap drill diameter", numero(riga["preforo_mm"]), ammesso=(numero(riga["D1_min_mm"]), numero(riga["D1_max_mm"])))
+    quote.quota("filetto diametro nominale", "thread nominal diameter", d)
+    quote.quota("filetto passo", "thread pitch", numero(riga["P_mm"]))
+    quote.quota("filetto utile min", "full thread length min", materiali[materiale] * d)
+    quote.quota("foro passante diametro", "clearance hole diameter", numero(riga["foro_passante_mm"]))
+    quote.nota("non si accoppia con nessuna vite metrica: scrivi UNC o UNF sul disegno", "it mates with no metric screw: write UNC or UNF on the drawing")
+    return quote
+
+
 def filetto_gas(argomenti):
     """pipe-thread G1/4: foro filettato per raccordo."""
     testo = " ".join(argomenti).upper().replace("-", " ")
@@ -451,11 +471,14 @@ ELEMENTI = {
     "ghiera": ("lock-nut", ghiera, "filetto e cava dell'albero per una ghiera KM", "shaft thread and keyway for a KM lock nut", "KM4", "KM4"),
     "cava-t": ("t-slot", cava_t, "cava a T ISO 299 per una vite", "ISO 299 T-slot for a bolt", "M8", "M8"),
     "cono-morse": ("morse-taper", cono_morse, "diametri e angolo di un cono Morse", "diameters and angle of a Morse taper", "3", "3"),
+    "filetto-pollici": ("inch-thread", filetto_pollici, "preforo e foro passante di una vite UNC o UNF", "tap drill and clearance hole of a UNC or UNF screw", "1/4-20 alluminio", "1/4-20 aluminium"),
+    "perno-folle": ("cam-follower", perno_folle, "foro, piastra e rullo di un perno folle KR", "hole, plate and roller of a KR cam follower", "KR22", "KR22"),
+    "snodo": ("rod-end", snodo, "perno, forcella e filetto di uno snodo ISO 12240-4", "pin, fork and thread of an ISO 12240-4 rod end", "8", "8"),
 }
 
 
 # Quante parole dopo il nome, quando non sono due: quelle in più sono un errore, non vanno ignorate in silenzio.
-VALORI_MASSIMI = {"bearing-seat": 1, "pin-hole": 1, "robot-flange": 1, "pulley": 3, "fit": 4, "v-pulley": 3, "oil-seal": 1, "spline": 1, "linear-bearing": 1, "linear-rail": 1, "eyebolt": 1, "undercut": 3, "knurl": 3, "t-slot": 1, "morse-taper": 1, "lock-nut": 1}
+VALORI_MASSIMI = {"bearing-seat": 1, "pin-hole": 1, "robot-flange": 1, "pulley": 3, "fit": 4, "v-pulley": 3, "oil-seal": 1, "spline": 1, "linear-bearing": 1, "linear-rail": 1, "eyebolt": 1, "undercut": 3, "knurl": 3, "t-slot": 1, "morse-taper": 1, "lock-nut": 1, "inch-thread": 3, "cam-follower": 1, "rod-end": 1}
 
 
 # --------------------------------------------------------------------------

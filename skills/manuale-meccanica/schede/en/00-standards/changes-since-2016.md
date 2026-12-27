@@ -84,4 +84,6 @@ Table derived from the ISO register for the standards listed in `dati/norme-da-s
 | Robots | ISO 10218-2:2011 | **ISO 10218-2:2025** |
 | Balancing and vibration | ISO 1940-1:2003 | **ISO 21940-11:2016** |
 | Balancing and vibration | ISO 10816-1:1995 | **ISO 20816-1:2016** |
+| Lifting | ISO 16625:2013 | **ISO 16625:2025** |
+| Ergonomics | ISO 13854:1996 | **ISO 13854:2017** |
 <!-- /novita -->

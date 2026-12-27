@@ -7,6 +7,7 @@ from .cad_organi import misure_paraolio
 from .calcoli_trasmissioni import trova_catena
 from .organi import trova_cuscinetto, trova_u_l
 from .verifica_regole import NUMERO, esito, senza_norme
+from .viti import trova_filetto_pollici
 
 TRE_MISURE = re.compile(rf"(?<![\d.])({NUMERO})\s?(?:mm)?\s?x\s?({NUMERO})\s?(?:mm)?\s?x\s?({NUMERO})(?!\d|\.\d)")
 ALTRI_CUSCINETTI = re.compile(r"(?<![\w./-])((?:NU|NJ|NUP)\s?\d{3,4}|HK\s?\d{4}|7[23]\d{2}(?:\s?BE?)?|[12][23]\d{2}|2[123]\d{3}|3[0-3]\d{3}|51[1-4]\d{2})(?:-?(?:ECP|A|C3|J2|TN|TVP))*(?![\w])")
@@ -129,4 +130,23 @@ def controlla_golfari(frammento):
     return [esito("OK" if chili <= 1.02 * limiti[0] else "ERRORE", frammento, f"M{vite.group(1)} {carico.group()}", giusto, t("sollevamento", "lifting"))]
 
 
-REGOLE_CATALOGO = (controlla_altri_cuscinetti, controlla_u_l, controlla_catene, controlla_tubi, controlla_paraoli, controlla_golfari)
+FILETTO_POLLICI = re.compile(r"(?i)(?<![\w/.#-])((?:#\s?\d{1,2}|\d/\d{1,2})\s?-\s?\d{1,2}(?:\s?UN[CF])?|\d{1,2}\s?-\s?\d{1,2}\s?UN[CF])\b")
+
+
+def controlla_filetti_pollici(frammento):
+    """'1/4-20 UNC, preforo 5.1 mm': il preforo deve stare tra i limiti del nocciolo 2B."""
+    testo = senza_norme(frammento.testo)
+    filetto = FILETTO_POLLICI.search(testo)
+    preforo = re.search(rf"(?i)(?:preforo|tap(?:ping)? drill)[^\d#]{{0,20}}({NUMERO})(?!\s?[-/]\s?\d)", testo)
+    riga = trova_filetto_pollici(filetto.group(1)) if filetto and preforo else None
+    if riga is None:
+        return []
+    valore, minimo, massimo = float(preforo.group(1)), numero(riga["D1_min_mm"]), numero(riga["D1_max_mm"])
+    giusto = t(f"{riga['filetto']} {riga['serie']}: preforo {riga['preforo_mm']} mm, da {minimo:.2f} a {massimo:.2f}", f"{riga['filetto']} {riga['serie']}: tap drill {riga['preforo_mm']} mm, from {minimo:.2f} to {massimo:.2f}")
+    bene = minimo - 0.02 <= valore <= massimo + 0.02
+    return [esito("OK" if bene else "ERRORE", frammento, f"{filetto.group(1)} {preforo.group()}", giusto, t("filettature-pollici", "inch-threads"))]
+
+
+REGOLE_CATALOGO = (
+    controlla_altri_cuscinetti, controlla_u_l, controlla_catene, controlla_tubi, controlla_paraoli, controlla_golfari, controlla_filetti_pollici,
+)

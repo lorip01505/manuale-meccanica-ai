@@ -59,6 +59,14 @@ class Ricerca(unittest.TestCase):
         self.assertIn("bolt-tightening", inglese)
         self.assertNotIn("serraggio-viti", inglese)
 
+    def test_mostra_il_paragrafo_che_risponde(self):
+        """Non basta la scheda giusta: nella risposta deve esserci il dato."""
+        for domanda, atteso in {
+            "raggio di piega lamiera 2 mm": "acciaio dolce DC01", "quale gomma resiste all'olio": "NBR", "coefficiente d'attrito acciaio su bronzo": "acciaio su bronzo", "limite di fatica dell'acciaio": "0,5·Rm",
+            "resistenza del legno C24": "11 000", "che grado IP serve per un quadro in officina": "IP54", "temperatura di cementazione del 20MnCr5": "880–980",
+        }.items():
+            self.assertIn(atteso, comando("cerca", domanda)[1], domanda)
+
     def test_risposta_compatta(self):
         """Una risposta deve costare poco: in media sotto i 2000 caratteri."""
         domande = leggi_json("domande.json")["in_tema"][::6]

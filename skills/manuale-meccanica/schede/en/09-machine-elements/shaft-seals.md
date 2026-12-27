@@ -3,11 +3,11 @@ id: shaft-seals
 it: paraolio
 title: Rotary shaft seals
 section: 09 Machine elements
-standards: [ISO 6194-1, DIN 3760, DIN 3761-1]
-keywords: [oil seal, shaft seal, rotary seal, lip seal, radial shaft seal, gasket, V-ring, NBR, FKM, seal housing, paraolio, oil leaks from the shaft]
+standards: [ISO 6194-1, DIN 3760, DIN 3761-1, EN 12756]
+keywords: [oil seal, shaft seal, rotary seal, lip seal, radial shaft seal, gasket, V-ring, NBR, FKM, seal housing, paraolio, oil leaks from the shaft, gland packing, stuffing box, mechanical seal, face seal, leaking pump, EN 12756]
 data: [paraolio.csv]
 check: A/C
-sources: [F83, F84, F85]
+sources: [F83, F84, F85, F181]
 ---
 # Rotary shaft seals
 
@@ -108,4 +108,21 @@ Only sizes found in at least two catalogues; the most common ones are also in IS
 - Between static or reciprocating parts: [O-ring](o-rings.md).
 - V-ring: turns with the shaft and touches a face; against dust and splashes, up to about 10 m/s.
 - Labyrinth: no contact, unlimited speed; radial gap 0.1–0.3 mm (check C).
-- Above 0.05 MPa or with no leakage allowed: pressure seals or mechanical face seals, not covered here.
+- Above 0.05 MPa or with no leakage allowed: pressure seals, packed gland or mechanical seals, below.
+
+## Packed gland (check C)
+
+- Braided rings pressed around the shaft: cheap, adjusted and replaced without dismantling. Slow pumps, valves, propellers.
+- Shaft from 20 to 100 mm: packing 8 or 10 mm, 12 for the largest; 4 to 7 rings, staggered cuts.
+- Shaft Ra ≤ 0.6 µm, hardness 25 to 60 HRC. It **must drip**: about 5 ml per minute for every 25 mm of diameter; if dry, it burns.
+
+## Mechanical seals (EN 12756)
+
+- Two lapped rings, carbon against silicon carbide, pressed by a spring: almost no leakage. Pumps, gearboxes, food machines.
+- Simple type with rubber bellows (EagleBurgmann MG1 catalogue): up to 16 bar, 10 m/s, from −20 to 140 °C. Beyond: balanced or double seals.
+
+| Shaft, mm | 20 | 25 | 30 | 40 | 50 |
+|---|---|---|---|---|---|
+| fitted length L1k, mm | 37.5 | 40 | 42.5 | 45 | 47.5 |
+
+Never dry, not even for a few seconds; clean hands and faces during fitting.

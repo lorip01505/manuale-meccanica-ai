@@ -4,10 +4,10 @@ it: scelta-trasmissione
 title: Which drive to choose: gears, belts, chains, screws, reducers
 section: 09 Machine elements
 standards: []
-keywords: [which drive, drive selection, compare drives, belt or chain, belt or gears, robot reducer, backlash, arcmin, flat belt, friction wheels, ratio per stage, zero backlash reducer]
+keywords: [which drive, drive selection, compare drives, belt or chain, belt or gears, robot reducer, backlash, arcmin, flat belt, friction wheels, ratio per stage, zero backlash reducer, variator, variable speed, CVT, speed control, inverter]
 data: []
 check: B/C
-sources: [F158, F156, F140, F00]
+sources: [F158, F156, F140, F00, F184]
 ---
 # Which drive to choose
 
@@ -17,12 +17,12 @@ sources: [F158, F156, F140, F00]
 
 | Drive | Ratio per stage | η | maximum v, m/s | Backlash |
 |---|---|---|---|---|
-| cylindrical gears | 1–8 | 0.97–0.99 | 25–50 | set with the centre distance |
+| cylindrical gears | 1–8 | 0.96–0.99 | 25–50 | set with the centre distance |
 | bevel gears | 1–5 | 0.96–0.99 | 20–40 | set with shims |
-| worm drive | 5–100 | 0.40–0.95 | – | 1–40 arcmin |
-| planetary | 3–10 | 0.96–0.98 | – | 3–28 arcmin, precision ones below 3 |
-| harmonic | 30–320 | 0.65–0.85 | – | about 0.5 arcmin |
-| cycloidal | 6–120 | 0.85–0.93 | – | below 1–2 arcmin |
+| worm drive | 5–80 | 0.40–0.90 | – | 5–20 arcmin |
+| planetary | 3–10 | 0.94–0.97 | – | 1–15 arcmin, precision ones below 3 |
+| harmonic | 30–160 | 0.65–0.85 | – | below 1 arcmin |
+| cycloidal | 10–120 | 0.80–0.93 | – | below 1–2 arcmin |
 | timing belt | 1–10 | 0.96–0.98 | 40–70 | none, but elastic |
 | V-belt | 1–10 | 0.94–0.97 | 10–50 | slips: ratio not exact |
 | flat belt | 1–8 | 0.96–0.98 | up to 100 | slips |
@@ -46,6 +46,11 @@ sources: [F158, F156, F140, F00]
 
 - Split the total ratio among the stages so that the first, fast and lightly loaded one, is the largest.
 - Put backlash and elasticity **before** the largest ratio: at the load they arrive divided by i.
+
+## Variable speed drives
+
+- Mechanical: wide belt on pulleys that open and close, speed range up to about 5:1; toroidal up to 8:1. They slip: the ratio is not exact.
+- Today the first choice is a motor with an inverter or servo drive and a fixed reducer: fewer parts, exact speed. At low speed check motor cooling.
 
 ## Flat belts
 

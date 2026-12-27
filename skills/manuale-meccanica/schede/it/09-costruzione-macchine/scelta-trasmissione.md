@@ -4,10 +4,10 @@ en: choosing-a-drive
 titolo: Quale trasmissione scegliere: ingranaggi, cinghie, catene, viti, riduttori
 sezione: 09 Costruzione di macchine
 norme: []
-parole: [quale trasmissione, scelta della trasmissione, confronto trasmissioni, cinghia o catena, cinghia o ingranaggi, riduttore per robot, gioco angolare, arcmin, cinghia piana, ruote di frizione, rapporto per stadio, riduttore senza gioco]
+parole: [quale trasmissione, scelta della trasmissione, confronto trasmissioni, cinghia o catena, cinghia o ingranaggi, riduttore per robot, gioco angolare, arcmin, cinghia piana, ruote di frizione, rapporto per stadio, riduttore senza gioco, variatore, variatore di velocità, CVT, cambio continuo, velocità variabile, inverter]
 dati: []
 verifica: B/C
-fonti: [F158, F156, F140, F00]
+fonti: [F158, F156, F140, F00, F184]
 ---
 # Quale trasmissione scegliere
 
@@ -17,12 +17,12 @@ fonti: [F158, F156, F140, F00]
 
 | Trasmissione | Rapporto per stadio | η | v massima, m/s | Gioco |
 |---|---|---|---|---|
-| ruote cilindriche | 1–8 | 0,97–0,99 | 25–50 | da regolare con l'interasse |
+| ruote cilindriche | 1–8 | 0,96–0,99 | 25–50 | da regolare con l'interasse |
 | ruote coniche | 1–5 | 0,96–0,99 | 20–40 | da registrare con spessori |
-| vite senza fine | 5–100 | 0,40–0,95 | – | 1–40 arcmin |
-| epicicloidale | 3–10 | 0,96–0,98 | – | 3–28 arcmin, precisi sotto 3 |
-| armonico | 30–320 | 0,65–0,85 | – | circa 0,5 arcmin |
-| cicloidale | 6–120 | 0,85–0,93 | – | sotto 1–2 arcmin |
+| vite senza fine | 5–80 | 0,40–0,90 | – | 5–20 arcmin |
+| epicicloidale | 3–10 | 0,94–0,97 | – | 1–15 arcmin, precisi sotto 3 |
+| armonico | 30–160 | 0,65–0,85 | – | sotto 1 arcmin |
+| cicloidale | 10–120 | 0,80–0,93 | – | sotto 1–2 arcmin |
 | cinghia dentata | 1–10 | 0,96–0,98 | 40–70 | nessuno, ma elastica |
 | cinghia trapezoidale | 1–10 | 0,94–0,97 | 10–50 | slitta: rapporto non esatto |
 | cinghia piana | 1–8 | 0,96–0,98 | fino a 100 | slitta |
@@ -46,6 +46,11 @@ fonti: [F158, F156, F140, F00]
 
 - Il rapporto totale si divide tra gli stadi in modo che il primo, veloce e poco caricato, sia il più grande.
 - Metti il gioco e l'elasticità **prima** del rapporto più alto: al carico arrivano divisi per i.
+
+## Variatori
+
+- Meccanici: cinghia larga su pulegge che si aprono e si chiudono, campo di velocità fino a circa 5:1; toroidali fino a 8:1. Slittano: il rapporto non è esatto.
+- Oggi la prima scelta è il motore con inverter o servoazionamento e un riduttore fisso: meno pezzi, velocità esatta. A bassi giri controlla che il motore si raffreddi.
 
 ## Cinghie piane
 

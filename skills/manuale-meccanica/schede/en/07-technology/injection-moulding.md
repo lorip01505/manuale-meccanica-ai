@@ -4,10 +4,10 @@ it: stampaggio-plastiche
 title: Injection moulding of plastics
 section: 07 Manufacturing
 standards: [ISO 20457, ISO 294-4, ISO 1043-1, ISO 11469]
-keywords: [injection moulding, injection molding, mould, plastics, shrinkage, rib, boss, wall thickness, draft, sink mark, clamping force, snap fit, stampaggio a iniezione, plastic draft angle, plastic part, sink marks, injection, plastic wall]
+keywords: [injection moulding, injection molding, mould, plastics, shrinkage, rib, boss, wall thickness, draft, sink mark, clamping force, snap fit, stampaggio a iniezione, plastic draft angle, plastic part, sink marks, injection, plastic wall, thermoforming, blow moulding, rotational moulding, compression moulding, plastic extrusion, bottle, tray]
 data: [stampaggio-plastiche.csv]
 check: C
-sources: [F118, F00]
+sources: [F118, F00, F179]
 ---
 # Injection moulding
 
@@ -75,3 +75,16 @@ Example: ABS, L = 15, t = 2, ε = 4 %: y = 0.67·0.04·225/2 = 3.0 mm. Root radi
 | burns | vents 0.01–0.03 mm, slower injection |
 
 Tolerances: ISO 20457 instead of DIN 16742; in practice ±0.1 mm on 25 mm for amorphous, ±0.2 for semi-crystalline.
+
+## Other plastic processes (check C)
+
+| Process | Wall mm | Draft | Tolerance | When |
+|---|---|---|---|---|
+| thermoforming | 0.8–12 | 1.5–3°; male mould 4–5° | ±0.8 mm up to 300 mm | trays, large covers, from 100 parts |
+| blow moulding | 0.3–3 | – | ±1 % | bottles, tanks, from 10000 parts |
+| rotational moulding | 2–12 | 1–2° | ±2–3 % | large tanks, small series |
+| compression, thermosets | 1.5–10 | 0.1–1° | ±0.2–0.5 mm | insulators, handles |
+| profile extrusion | – | – | ±0.3 mm on 3; ±3 mm on 400 | pipes, seals, ducts |
+
+- Thermoforming: depth up to the width, beyond that the corners get thin. Blow moulding: the part at most 3 times the starting tube.
+- Few parts: [3D printing](additive-manufacturing.md) or milling from sheet.

@@ -43,6 +43,19 @@ DESCRIZIONI = (
 )
 
 
+def trova_filetto_pollici(testo):
+    """Riga di filettature-pollici.csv da '1/4-20', '1/4-20 UNC-2B', '#10-32', '10-32 UNF' oppure '1/4 UNC'."""
+    scritta = re.sub(r'["″]|N[O0]?\.\s?(?=\d)', "", testo.upper()).replace("–", "-")
+    serie = next((nome for nome in ("UNC", "UNF") if nome in scritta), None)
+    nome = re.sub(r"-?[123][AB]$", "", re.sub(r"\s|UNC|UNF", "", scritta)).strip("-")
+    righe = leggi_dati("filettature-pollici.csv")
+    candidati = (nome, "#" + nome)
+    trovata = next((riga for riga in righe if riga["filetto"] in candidati), None)
+    if trovata or "-" in nome:
+        return trovata
+    return next((riga for riga in righe if riga["filetto"].split("-")[0] in candidati and riga["serie"] == (serie or "UNC")), None)
+
+
 def trova_filetto(sigla):
     """(riga della filettatura, lunghezza o None). 'M8x30' è letto come M8 lunga 30 mm."""
     testo = sigla.upper().replace(" ", "").replace("X", "x").replace("×", "x").replace(",", ".")

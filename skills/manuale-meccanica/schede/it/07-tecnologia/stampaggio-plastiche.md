@@ -4,10 +4,10 @@ en: injection-moulding
 titolo: Stampaggio a iniezione delle materie plastiche
 sezione: 07 Tecnologia meccanica
 norme: [ISO 20457, ISO 294-4, ISO 1043-1, ISO 11469]
-parole: [stampaggio a iniezione, stampo, materie plastiche, ritiro, nervatura, boss, colonnetta, spessore di parete, sformo, risucchio, forza di chiusura, snap fit, injection moulding, sformo della plastica, angolo di sformo, pezzo in plastica, risucchi, iniezione, parete della plastica]
+parole: [stampaggio a iniezione, stampo, materie plastiche, ritiro, nervatura, boss, colonnetta, spessore di parete, sformo, risucchio, forza di chiusura, snap fit, injection moulding, sformo della plastica, angolo di sformo, pezzo in plastica, risucchi, iniezione, parete della plastica, termoformatura, soffiaggio, stampaggio rotazionale, stampaggio a compressione, estrusione di plastica, bottiglia, vaschetta]
 dati: [stampaggio-plastiche.csv]
 verifica: C
-fonti: [F118, F00]
+fonti: [F118, F00, F179]
 ---
 # Stampaggio a iniezione
 
@@ -75,3 +75,16 @@ Esempio: ABS, L = 15, t = 2, ε = 4 %: y = 0,67·0,04·225/2 = 3,0 mm. Raccordo 
 | bruciature | sfiati 0,01–0,03 mm, iniezione più lenta |
 
 Tolleranze: ISO 20457 al posto di DIN 16742; in pratica ±0,1 mm su 25 mm per amorfi, ±0,2 per semicristallini.
+
+## Altri processi per la plastica (verifica C)
+
+| Processo | Parete mm | Sformo | Tolleranza | Quando |
+|---|---|---|---|---|
+| termoformatura | 0,8–12 | 1,5–3°; stampo maschio 4–5° | ±0,8 mm fino a 300 mm | vaschette, carter grandi, da 100 pezzi |
+| soffiaggio | 0,3–3 | – | ±1 % | bottiglie, serbatoi, da 10000 pezzi |
+| rotazionale | 2–12 | 1–2° | ±2–3 % | serbatoi grandi, piccola serie |
+| compressione, termoindurenti | 1,5–10 | 0,1–1° | ±0,2–0,5 mm | isolatori, manici |
+| estrusione di profili | – | – | ±0,3 mm su 3; ±3 mm su 400 | tubi, guarnizioni, canaline |
+
+- Termoformatura: profondità fino alla larghezza, oltre si assottiglia negli angoli. Soffiaggio: il pezzo al massimo 3 volte il tubo di partenza.
+- Pochi pezzi: [stampa 3D](stampa-3d.md) o fresatura da lastra.

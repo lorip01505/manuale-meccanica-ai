@@ -4,6 +4,7 @@ import re
 
 from .base import DATI, LINGUE, RADICE, ErroreManuale, imposta_lingua, leggi_csv, lingua, numero, riga_uguale, solo_dati_pubblici
 from .schede import aggiorna_tabelle, carica_indice, carica_schede, leggi_paragrafi, schede_personali, testo_scheda
+from .tabelle import ESCLUSE, nome_colonna
 from .tolleranze import scostamenti
 from .viti import precarico_e_coppia, snervamento_vite
 
@@ -96,13 +97,20 @@ def esegui_prove():
     # Celle con parole italiane: ognuna deve avere la traduzione.
     traduzioni = {riga["it"] for riga in leggi_csv("traduzioni.csv")}
     for percorso in sorted(DATI.glob("*.csv")):
-        if percorso.name.startswith("registro") or percorso.name in ("traduzioni.csv", "argomenti-assenti.csv"):
+        if percorso.name.startswith(("registro", "traduzioni")) or percorso.name == "argomenti-assenti.csv":
             continue
         for riga in leggi_csv(percorso.name):
             for colonna, valore in riga.items():
                 if colonna in COLONNE_DI_SERVIZIO or not valore or not PAROLE_ITALIANE.search(valore):
                     continue
                 controlla(valore in traduzioni or valore in NOMI_PROPRI, f"{percorso.name}: manca la traduzione di «{valore}»")
+    colonne = {riga["it"] for riga in leggi_csv("traduzioni-colonne.csv")}
+    for riga in leggi_csv("indice-dati.csv"):
+        if ESCLUSE.match(riga["file"]):
+            continue
+        for nome in map(nome_colonna, leggi_csv(riga["file"])[0]):
+            parole = set(re.findall(r"[a-z]{3,}", nome)) - {"min", "max", "sch", "ansi", "cnckitchen", "ruthex"}
+            controlla(not parole or nome in colonne, f"{riga['file']}: manca la traduzione della colonna «{nome}»")
     elencati = {riga["file"] for riga in leggi_csv("indice-dati.csv")}
     for percorso in sorted(DATI.glob("*.csv")):
         controlla(percorso.name in elencati or percorso.name == "indice-dati.csv", f"{percorso.name} non è in indice-dati.csv")

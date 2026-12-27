@@ -4,10 +4,10 @@ it: resistenza
 title: Static and fatigue strength check
 section: 08 Mechanics
 standards: []
-keywords: [von Mises, equivalent stress, Tresca, safety factor, fatigue, Goodman, notch, allowable stress, shear, torsion, bending, stress, combined stress, will it break]
+keywords: [von Mises, equivalent stress, Tresca, safety factor, fatigue, Goodman, notch, allowable stress, shear, torsion, bending, stress, combined stress, will it break, Mohr's circle, principal stresses, biaxial bending, combined bending and torsion, core of a section, eccentric load, combined loads]
 data: []
 check: A/C
-sources: [F00, F144]
+sources: [F00, F144, F190]
 ---
 # Strength check
 
@@ -57,6 +57,27 @@ W and Wt: [section properties](section-properties.md).
 | impact | multiply the static stress by 1 + √(1 + 2·h/δ), see [dynamics](dynamics.md) |
 
 Curved beam (hooks, tight brackets), section b × h with inside radius ri and outside radius re = ri + h: the neutral axis moves inwards, rn = h / ln(re/ri). Stress at the inside σ = M·(rn − ri) / (b·h·e·ri), with e = ri + h/2 − rn. With ri = h/2 it is 1.52 times M/W; with ri = 2·h only 1.15 times.
+
+## Mohr's circle
+
+Direct calculation: `python manuale.py calc stress-state sx=80 sy=20 txy=40 Re=235`
+
+- Centre (σx + σy)/2, radius √(((σx − σy)/2)² + τ²). The ends on the axis are the principal stresses, the top point is the maximum shear.
+- Angles on the circle are **twice** those on the part: tan 2θ = 2·τ/(σx − σy).
+- Example 80, 20, 40: centre 50, radius 50, so 100 and 0 MPa, at 26.6° from the x axis.
+- Pure torsion: σ₁ = τ and σ₂ = −τ at 45°. That is why twisted cast iron breaks along a helix, mild steel flat across.
+
+## Combined loads
+
+| Case | Formula |
+|---|---|
+| tension or compression with bending | σ = N/A ± M/W |
+| bending in two planes, at the corner | σ = My/Wy + Mz/Wz |
+| bending and torsion on a round bar | σ_id = √(M² + 0.75·T²) / W |
+| pull off axis by e | σ = F/A + F·e/W |
+| compression that must not open the joint | e ≤ h/6 (rectangle), e ≤ d/8 (round): core of the section |
+
+Add stresses only at the same point and with their sign; then apply von Mises.
 
 ## Fatigue and other failures
 

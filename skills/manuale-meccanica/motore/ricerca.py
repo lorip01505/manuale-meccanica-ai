@@ -170,6 +170,8 @@ def cerca_schede(testo, limite=5):
         if not punti:
             continue
         parziali = [punteggio(cercate, paragrafo, 3, rarita) for paragrafo in voce["paragrafi"]]
+        if len(parziali) > 1:
+            parziali[0] = 0  # l'introduzione ha il titolo della scheda: vincerebbe sempre
         migliore = max(range(len(parziali)), key=parziali.__getitem__)
         scheda = nella_lingua(voce["schede"][0])
         paragrafo = scheda["paragrafi"][migliore] if parziali[migliore] and migliore < len(scheda["paragrafi"]) else None
@@ -229,6 +231,11 @@ MODELLI_COMANDI = (
     (r"\b((?:NU|NJ|NUP)\s?\d{3,4}|HK\s?\d{4}|7[23]\d{2}\s?B)\b", "cuscinetto {0}", "bearing {0}"),
     (r"(?i)\b(?:gol[ae] di scarico|undercuts?)\D*(\d+)\b(?!\s?[x×])", "cad gola-scarico {0}", "cad undercut {0}"),
     (r"(?i)\b(?:for[oi] da centro|cent(?:re|er)[ -]?(?:holes?|drills?))\D*?\b(M\d+|\d+)\b", "cad foro-centro {0}", "cad centre-hole {0}"),
+    (r"(?i)\b(?:pomell\w+|star (?:knob|grip)s?|ball knobs?|vit[ei] zigrinat\w+|knurled (?:thumb )?screws?|thumb ?screws?)\D*(M\d+)\b", "tabella pomelli {0}", "table knobs {0}"),
+    (r"(?i)\b(KR\s?\d{2})\b", "cad perno-folle {0}", "cad cam-follower {0}"),
+    (r"(?i)\b(?:snod[oi]|testin[ae] a snodo|uniball|rod[ -]?ends?|heim joints?)\D*(\d{1,2})\b", "cad snodo {0}", "cad rod-end {0}"),
+    (r"(?i)(?<![\w/.-])((?:#\s?\d{1,2}|\d/\d{1,2})\s?-\s?\d{1,2}|(?:2-56|4-40|5-40|6-32|8-32|10-24|10-32)(?=.*\b(?:tap|thread|screws?|holes?|filett\w*|vit[ei]|prefor\w*|for[oi]|UN[CF]))|(?<=\bfor )(?:4-40|6-32|8-32|10-24|10-32))\b", "cad filetto-pollici {0}", "cad inch-thread {0}"),
+    (r"(?i)(?<![\w/.-])(\d/\d{1,2})[\"″]?\s?(UN[CF])\b", "cad filetto-pollici {0} {1}", "cad inch-thread {0} {1}"),
     (r"(?i)\b(?:zigrinat\w+|godronat\w+|knurl\w*)\D*(\d+(?:[.,]\d+)?)", "cad zigrinatura {0}", "cad knurl {0}"),
     (r"(?i)\b(?:cav[ae] a t|t-?slots?)\b\D*?(M\d+|\d+)\b", "cad cava-t {0}", "cad t-slot {0}"),
     (r"(?:\b(?i:con[oi] morse|morse tapers?|morse)\s?|\bMT)(\d)\b", "cad cono-morse {0}", "cad morse-taper {0}"),
@@ -320,10 +327,32 @@ RIGHE_MASSIME = 30
 
 
 def paragrafo_migliore(scheda, testo):
-    """Il paragrafo che contiene più parole della domanda, quando nessun titolo le nomina."""
+    """Il paragrafo con più parole della domanda, nel titolo e nel testo; l'introduzione solo se non c'è di meglio."""
     cercate = radici(testo)
-    punti = [punteggio(cercate, set(radici(" ".join(righe_di(scheda, paragrafo)))), 1, {}) for paragrafo in scheda["paragrafi"]]
+    rarita = calcola_rarita(cercate)
+    punti = []
+    for indice, paragrafo in enumerate(scheda["paragrafi"]):
+        titolo = punteggio(cercate, set(radici(paragrafo["titolo"])), 1, rarita)
+        contenuto = punteggio(cercate, set(radici(" ".join(righe_di(scheda, paragrafo)))), 1, rarita)
+        punti.append((titolo + contenuto) * (0.7 if indice == 0 else 1))
     return scheda["paragrafi"][punti.index(max(punti))]
+
+
+def righe_da_mostrare(scheda, paragrafo, testo):
+    """Il paragrafo scelto; di una tabella lunga solo le righe che contengono una sigla o un numero della domanda."""
+    contenuto = [riga for riga in righe_di(scheda, paragrafo) if riga.strip()]
+    if len(contenuto) <= RIGHE_MASSIME:
+        return contenuto
+    cercati = {parola for parola in re.findall(r"[a-z0-9][a-z0-9.,/x-]*", normalizza(testo)) if re.search(r"\d", parola)}
+    scelte = []
+    for precedente, riga in zip([""] + contenuto, contenuto):
+        intestazione = not riga.startswith("|") or not precedente.startswith("|") or set(riga) <= set("|-: ")
+        celle = {normalizza(cella.strip()).replace(" ", "") for cella in riga.strip("|").split("|")}
+        if intestazione or cercati & celle:
+            scelte.append(riga)
+    if any(riga.startswith("|") and not set(riga) <= set("|-: ") for riga in scelte[2:]):
+        return scelte[:RIGHE_MASSIME]
+    return [riga for riga in righe_di(scheda, scheda["paragrafi"][0]) if riga.strip()][:RIGHE_MASSIME]
 
 
 def cerca(testo, esegui=None):
@@ -363,6 +392,9 @@ def cerca(testo, esegui=None):
             "No sheet: the topic is not in the handbook. Say so, use external sources and do not invent values.",
         ))
         return "\n".join(parti)
+    if not diretta:
+        punti, prima, _ = risultati[0]
+        risultati[0] = punti, prima, paragrafo_migliore(prima, testo)
     righe = []
     for _, scheda, paragrafo in risultati:
         norme = ", ".join(scheda["norme"][:4])
@@ -372,11 +404,7 @@ def cerca(testo, esegui=None):
     parti.append("\n".join(righe))
     if not diretta:
         _, prima, paragrafo = risultati[0]
-        scelto = paragrafo or paragrafo_migliore(prima, testo)
-        contenuto = [riga for riga in righe_di(prima, scelto) if riga.strip()]
-        if len(contenuto) > RIGHE_MASSIME:  # tabella lunga: bastano le righe da leggere, già indicate
-            contenuto = [riga for riga in righe_di(prima, prima["paragrafi"][0]) if riga.strip()][:RIGHE_MASSIME]
-        parti.append("\n".join(contenuto))
+        parti.append("\n".join(righe_da_mostrare(prima, paragrafo, testo)))
     return "\n".join(parti)
 
 

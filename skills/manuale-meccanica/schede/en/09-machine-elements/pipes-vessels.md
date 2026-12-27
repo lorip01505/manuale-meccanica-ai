@@ -3,11 +3,11 @@ id: pipes-vessels
 it: tubi-recipienti
 title: Pipes, flanges and pressure vessels
 section: 09 Machine elements
-standards: [ISO 4200, EN 10255, EN 1092-1, EN 13480-3, EN 13445-3, ISO 6708]
-keywords: [pipe, piping, DN, PN, schedule 40, flange, PN16, pressure vessel, tank, wall thickness, PED, flow velocity, tubo, recipiente, domed end, DN50, compressed air, gas bottle, air receiver, pipe flange]
+standards: [ISO 4200, EN 10255, EN 1092-1, EN 13480-3, EN 13445-3, ISO 6708, ISO 4126-7]
+keywords: [pipe, piping, DN, PN, schedule 40, flange, PN16, pressure vessel, tank, wall thickness, PED, flow velocity, tubo, recipiente, domed end, DN50, compressed air, gas bottle, air receiver, pipe flange, pipe expansion, expansion joint, expansion loop, bellows, safety valve, relief valve, overpressure]
 data: [tubi-acciaio.csv, flange-pn16.csv]
 check: A/B
-sources: [F19, F92, F101, F00]
+sources: [F19, F92, F101, F00, F182]
 ---
 # Pipes, flanges and pressure vessels
 
@@ -94,6 +94,20 @@ Direct calculation: `python manuale.py calc pipe pressure=16 D=114.3 s=3.6 Re=23
 | hydraulic oil, suction | 0.5–1.2 |
 
 Inside diameter: d = 18.8·√(Q / v), with Q in m³/h, v in m/s, d in mm.
+
+## Pipe expansion
+
+- Steel 1.2 mm per metre for every 100 °C, austenitic stainless 1.7. Calculation: `python manuale.py calc expansion L=10000 dT=100`
+- A bend absorbs the expansion if the free leg after it is L = √(3·E·D·ΔL/σ) long. Steel with σ 100 MPa: L = 79·√(D·ΔL).
+- Example: DN 50 (D 60.3), 10 m, 100 °C: ΔL 12 mm, free leg 2.1 m.
+- A bellows pushes on the anchors with pressure · area: DN 100 at 10 bar, about 10 kN. Real guides and anchors are needed.
+
+## Safety valve
+
+- Set not above the maximum allowable pressure PS; while it discharges the pressure must not exceed 1.1·PS (PED). No shut-off valve between vessel and safety valve.
+- Minimum area for gas (ISO 4126-7): A = Qm·√(Z·T/M) / (C·p0·Kdr), with A in mm², Qm in kg/h, T in K, M in kg/kmol, p0 in bar absolute; C = 2.70 for air.
+- Example: air 500 kg/h, PS 10 bar, p0 = 12 bar, 293 K, Kdr 0.7 → 70 mm², bore Ø 9.5.
+- Only CE marked valves with a declared capacity; never make or reset one yourself.
 
 ## Safety rules
 

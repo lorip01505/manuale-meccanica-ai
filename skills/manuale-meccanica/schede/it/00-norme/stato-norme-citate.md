@@ -72,6 +72,7 @@ fonti: [F01]
 | ISO 1101 | VIGENTE: ISO 1101:2017 | tolleranze-geometriche |
 | ISO 1119 | VIGENTE: ISO 1119:2011 | particolari-lavorazione |
 | ISO 1143 | VIGENTE: ISO 1143:2021 | prove-meccaniche |
+| ISO 1222 | non trovata nel registro | filettature-pollici |
 | ISO 1302 | **RITIRATA** → ISO 21920-1:2021 | rugosita |
 | ISO 1328-1 | VIGENTE: ISO 1328-1:2013 | ingranaggi, resistenza-ingranaggi |
 | ISO 1461 | VIGENTE: ISO 1461:2022 | trattamenti-superficiali |
@@ -94,6 +95,7 @@ fonti: [F01]
 | ISO 2795 | VIGENTE: ISO 2795:2020 | cuscinetti-radenti |
 | ISO 2806 | VIGENTE: ISO 2806:1994 | controllo-numerico |
 | ISO 2857 | VIGENTE: ISO 2857:1973 | foratura-filettatura |
+| ISO 2859-1 | non trovata nel registro | controllo-qualita |
 | ISO 2901 | VIGENTE: ISO 2901:2016 | viti-trapezie |
 | ISO 2902 | VIGENTE: ISO 2902:2016 | viti-trapezie |
 | ISO 2903 | VIGENTE: ISO 2903:2016 | viti-trapezie |
@@ -127,6 +129,7 @@ fonti: [F01]
 | ISO 4035 | VIGENTE: ISO 4035:2023 | dadi-rosette |
 | ISO 4042 | VIGENTE: ISO 4042:2022 | trattamenti-superficiali |
 | ISO 4063 | VIGENTE: ISO 4063:2023 | saldatura |
+| ISO 4126-7 | non trovata nel registro | tubi-recipienti |
 | ISO 4156-1 | VIGENTE: ISO 4156-1:2021 | scanalati |
 | ISO 4183 | VIGENTE: ISO 4183:2026 | cinghie-trapezoidali |
 | ISO 4184 | VIGENTE: ISO 4184:2025 | cinghie-trapezoidali |
@@ -141,6 +144,7 @@ fonti: [F01]
 | ISO 4885 | VIGENTE: ISO 4885:2026 | trattamenti-termici |
 | ISO 4948-1 | VIGENTE: ISO 4948-1:2026 | ferro-carbonio |
 | ISO 4957 | VIGENTE: ISO 4957:2018 | acciai-speciali, utensili |
+| ISO 5048 | VIGENTE: ISO 5048:1989 | trasportatori |
 | ISO 5292 | **RITIRATA** → nessuna sostituta | cinghie-trapezoidali |
 | ISO 5294 | **RITIRATA** → nessuna sostituta | cinghie-dentate |
 | ISO 5295 | VIGENTE: ISO 5295:2023 | cinghie-dentate |
@@ -178,11 +182,13 @@ fonti: [F01]
 | ISO 7089 | VIGENTE: ISO 7089:2000 (in revisione: ISO/CD 7089) | dadi-rosette |
 | ISO 7090 | VIGENTE: ISO 7090:2000 (in revisione: ISO/CD 7090) | dadi-rosette |
 | ISO 7093-1 | VIGENTE: ISO 7093-1:2000 (in revisione: ISO/CD 7093-1) | dadi-rosette |
+| ISO 7119 | VIGENTE: ISO 7119:1981 | trasportatori |
 | ISO 7200 | VIGENTE: ISO 7200:2004 | disegno-tecnico, viste-sezioni |
 | ISO 7380-1 | VIGENTE: ISO 7380-1:2022 | viti-dimensioni |
 | ISO 7438 | VIGENTE: ISO 7438:2020 | lamiera, prove-meccaniche |
 | ISO 7573 | VIGENTE: ISO 7573:2008 | viste-sezioni |
 | ISO 7599 | VIGENTE: ISO 7599:2018 | trattamenti-superficiali |
+| ISO 7870-2 | non trovata nel registro | controllo-qualita |
 | ISO 7902-1 | VIGENTE: ISO 7902-1:2026 | cuscinetti-radenti |
 | ISO 8015 | VIGENTE: ISO 8015:2011 | tolleranze-geometriche |
 | ISO 8044 | VIGENTE: ISO 8044:2024 | corrosione-usura |
@@ -193,6 +199,7 @@ fonti: [F01]
 | ISO 8734 | VIGENTE: ISO 8734:1997 | spine |
 | ISO 8752 | VIGENTE: ISO 8752:2009 | spine |
 | ISO 8826-1 | VIGENTE: ISO 8826-1:1989 | viste-sezioni |
+| ISO 9001 | non trovata nel registro | controllo-qualita |
 | ISO 9013 | VIGENTE: ISO 9013:2017 | lavorazioni-non-convenzionali |
 | ISO 9222-1 | VIGENTE: ISO 9222-1:1989 | viste-sezioni |
 | ISO 9223 | VIGENTE: ISO 9223:2012 | corrosione-usura, trattamenti-superficiali |
@@ -217,10 +224,12 @@ fonti: [F01]
 | ISO 10684 | VIGENTE: ISO 10684:2004 (in revisione: ISO/CD 10684) | trattamenti-superficiali |
 | ISO 10823 | VIGENTE: ISO 10823:2004 (in revisione: ISO/DIS 10823) | catene |
 | ISO 10828 | VIGENTE: ISO 10828:2024 | ruote-speciali |
+| ISO 11228-1 | non trovata nel registro | ergonomia |
 | ISO 11469 | non trovata nel registro | stampaggio-plastiche |
 | ISO 12090-1 | VIGENTE: ISO 12090-1:2011 (in revisione: ISO/DIS 12090-1) | guide-lineari |
 | ISO 12100 | VIGENTE: ISO 12100:2010 (in revisione: ISO/DIS 12100.3) | macchine-e-robot, metodi-progettazione |
 | ISO 12107 | VIGENTE: ISO 12107:2012 | prove-meccaniche |
+| ISO 12240-4 | VIGENTE: ISO 12240-4:1998 | snodi-perni-folli |
 | ISO 12944-5 | non trovata nel registro | trattamenti-superficiali |
 | ISO 13050 | VIGENTE: ISO 13050:2022 | cinghie-dentate |
 | ISO 13385-1 | VIGENTE: ISO 13385-1:2019 | metrologia |
@@ -228,8 +237,9 @@ fonti: [F01]
 | ISO 13715 | VIGENTE: ISO 13715:2017 | particolari-lavorazione, tolleranze-generali |
 | ISO 13849-1 | VIGENTE: ISO 13849-1:2023 | macchine-e-robot |
 | ISO 13850 | VIGENTE: ISO 13850:2015 (in revisione: ISO/WD 13850) | macchine-e-robot |
+| ISO 13854 | VIGENTE: ISO 13854:2017 | ergonomia |
 | ISO 13855 | VIGENTE: ISO 13855:2024 | macchine-e-robot |
-| ISO 13857 | VIGENTE: ISO 13857:2019 (in revisione: ISO/CD 13857) | macchine-e-robot |
+| ISO 13857 | VIGENTE: ISO 13857:2019 (in revisione: ISO/CD 13857) | ergonomia, macchine-e-robot |
 | ISO 13920 | VIGENTE: ISO 13920:2023 | saldatura |
 | ISO 14119 | VIGENTE: ISO 14119:2024 | macchine-e-robot |
 | ISO 14120 | VIGENTE: ISO 14120:2015 (in revisione: ISO/AWI 14120) | macchine-e-robot |
@@ -239,6 +249,7 @@ fonti: [F01]
 | ISO 14405-1 | VIGENTE: ISO 14405-1:2025 | catena-tolleranze, quotatura, tolleranze-geometriche |
 | ISO 14588 | VIGENTE: ISO 14588:2000 | perni-rivetti-incollaggi |
 | ISO 14728-1 | VIGENTE: ISO 14728-1:2017 | guide-lineari |
+| ISO 14738 | VIGENTE: ISO 14738:2002 | ergonomia |
 | ISO/TS 15066 | VIGENTE: ISO/TS 15066:2016 (in revisione: ISO/AWI 15066-1) | macchine-e-robot |
 | ISO 15243 | VIGENTE: ISO 15243:2017 (in revisione: ISO/WD 15243.2) | corrosione-usura |
 | ISO 15614-1 | VIGENTE: ISO 15614-1:2017 (in revisione: ISO/FDIS 15614-1) | saldatura |

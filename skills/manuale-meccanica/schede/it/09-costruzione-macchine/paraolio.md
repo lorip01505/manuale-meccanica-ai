@@ -3,11 +3,11 @@ id: paraolio
 en: shaft-seals
 titolo: Paraolio e tenute per alberi
 sezione: 09 Costruzione di macchine
-norme: [ISO 6194-1, DIN 3760, DIN 3761-1]
-parole: [paraolio, anello di tenuta, tenuta albero, corteco, simmerring, guarnizione, guarnizioni, V-ring, labbro, NBR, FKM, sede paraolio, oil seal, l'olio esce dall'albero, tenuta rotante]
+norme: [ISO 6194-1, DIN 3760, DIN 3761-1, EN 12756]
+parole: [paraolio, anello di tenuta, tenuta albero, corteco, simmerring, guarnizione, guarnizioni, V-ring, labbro, NBR, FKM, sede paraolio, oil seal, l'olio esce dall'albero, tenuta rotante, premistoppa, baderna, tenuta meccanica, tenuta frontale, pompa che perde, EN 12756]
 dati: [paraolio.csv]
 verifica: A/C
-fonti: [F83, F84, F85]
+fonti: [F83, F84, F85, F181]
 ---
 # Paraolio e tenute per alberi
 
@@ -108,4 +108,21 @@ Ci sono solo misure trovate in almeno due cataloghi; quelle più comuni sono anc
 - Fra parti ferme o in moto alternato: [O-ring](o-ring.md).
 - V-ring: gira con l'albero e tocca una faccia; contro polvere e spruzzi, fino a circa 10 m/s.
 - Labirinto: nessun contatto, giri senza limite; luce radiale 0,1–0,3 mm (verifica C).
-- Oltre 0,05 MPa o senza perdite ammesse: tenute per pressione o tenute meccaniche, qui non trattate.
+- Oltre 0,05 MPa o senza perdite ammesse: paraolio per pressione, premistoppa o tenute meccaniche, qui sotto.
+
+## Premistoppa a baderna (verifica C)
+
+- Anelli di treccia schiacciati attorno all'albero: economico, si regola e si cambia senza smontare. Pompe lente, valvole, eliche.
+- Albero da 20 a 100 mm: baderna da 8 o 10 mm, 12 per i più grandi; da 4 a 7 anelli, tagli sfalsati.
+- Albero Ra ≤ 0,6 µm, durezza da 25 a 60 HRC. **Deve gocciolare**: circa 5 ml al minuto ogni 25 mm di diametro; se è asciutto brucia.
+
+## Tenute meccaniche (EN 12756)
+
+- Due anelli lappati, carbone contro carburo di silicio, premuti da una molla: perdita quasi nulla. Pompe, riduttori, macchine alimentari.
+- Tipo semplice a soffietto di gomma (catalogo EagleBurgmann MG1): fino a 16 bar, 10 m/s, da −20 a 140 °C. Oltre: tenute bilanciate o doppie.
+
+| Albero, mm | 20 | 25 | 30 | 40 | 50 |
+|---|---|---|---|---|---|
+| lunghezza montata L1k, mm | 37,5 | 40 | 42,5 | 45 | 47,5 |
+
+Mai a secco nemmeno per pochi secondi; mani e facce pulite durante il montaggio.

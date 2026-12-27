@@ -3,11 +3,11 @@ id: acciai
 en: steels
 titolo: Acciai da costruzione, da bonifica e inossidabili
 sezione: 06 Tecnologia dei materiali
-norme: [EN 10025-2, ISO 683-1, ISO 683-2, EN 10083-2, EN 10083-3, EN 10088-3, EN 10027-1]
-parole: [acciaio, S235, S275, S355, C45, 42CrMo4, 39NiCrMo3, inox, 304, 316, snervamento, rottura, bonificato, trafilato, Fe360, Fe510, steel, proprietà meccaniche acciaio, AISI, 4140, 1045, sostituto]
+norme: [EN 10025-2, ISO 683-1, ISO 683-2, EN 10083-2, EN 10083-3, EN 10088-3, EN 10027-1, EN 10277, EN 10346]
+parole: [acciaio, S235, S275, S355, C45, 42CrMo4, 39NiCrMo3, inox, 304, 316, snervamento, rottura, bonificato, trafilato, Fe360, Fe510, steel, proprietà meccaniche acciaio, AISI, 4140, 1045, sostituto, acciaio automatico, 11SMn30, avp, acciaio per tornitura, lamiera zincata, DX51D, S250GD, Z275, Sendzimir]
 dati: [materiali-metallici.csv]
 verifica: A/B
-fonti: [F04, F05, F06, F07, F15]
+fonti: [F04, F05, F06, F07, F15, F185]
 ---
 # Acciai
 
@@ -76,6 +76,28 @@ fonti: [F04, F05, F06, F07, F15]
 <!-- /tabella -->
 
 Le barre inox trafilate a freddo hanno resistenze più alte: usa il certificato.
+
+## Acciai automatici per tornitura (EN 10277)
+
+11SMn30+C trafilato (11SMnPb30 uguale, con piombo):
+
+| Ø mm | 5–10 | 10–16 | 16–40 | 40–63 | 63–100 |
+|---|---|---|---|---|---|
+| Rp0,2 min MPa | 440 | 410 | 375 | 305 | 245 |
+| Rm MPa | 510–810 | 490–760 | 460–710 | 400–650 | 360–630 |
+
+Lo zolfo (0,27–0,33 %) spezza il truciolo: ottimo per pezzi torniti in serie. **Non saldarlo** e non usarlo dove ci sono urti o fatica.
+
+## Lamiere zincate a caldo (EN 10346)
+
+| Acciaio | Re MPa | Rm MPa | A80 % | Uso |
+|---|---|---|---|---|
+| DX51D | – | 270–500 | 22 | piega, profili, canali |
+| DX53D | 140–260 | 270–380 | 30 | imbutitura |
+| S250GD | 250 | 330 | 19 | strutture leggere |
+| S350GD | 350 | 420 | 16 | strutture leggere più cariche |
+
+Zinco per lato: Z100 7 µm, Z140 10 µm, Z275 20 µm. Saldandola lo zinco evapora: togli lo strato nella zona e aspira i fumi.
 
 ## Leggere la sigla (EN 10027-1)
 

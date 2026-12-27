@@ -68,7 +68,7 @@ Valori per ogni stadio (verifica C). In serie si moltiplicano: η = η₁·η₂
 | coppia di cuscinetti volventi | 0,98–0,995 |
 | cuscinetti radenti | 0,94–0,99 |
 | ruote dentate cilindriche, uno stadio | 0,96–0,99 |
-| vite senza fine | 0,40–0,95 |
+| vite senza fine | 0,40–0,90 |
 | cinghie | 0,81–0,98 |
 | catena a rulli | 0,90–0,99 |
 | vite trapezia – vite a ricircolo | 0,30–0,60 – 0,90–0,95 |

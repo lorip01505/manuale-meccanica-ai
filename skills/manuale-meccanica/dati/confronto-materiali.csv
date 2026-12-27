@@ -1,0 +1,21 @@
+materiale,famiglia,stato,E_MPa,densita_kg_dm3,R_MPa,criterio,costo_kg_S235,verifica,fonti
+acciaio S235JR,metallo,fino a 16 mm,210000,7.85,235,Re,1,C,F168
+acciaio S355J2,metallo,fino a 16 mm,210000,7.85,355,Re,1.1,C,F168
+acciaio C45E,metallo,+QT 16–40 mm,210000,7.85,430,Re,1.4,C,F168
+acciaio 42CrMo4,metallo,+QT 16–40 mm,210000,7.85,750,Re,1.9,C,F168
+inox 1.4301,metallo,+AT,200000,7.9,190,"Rp0,2",4,C,F168
+inox 1.4404,metallo,+AT,200000,7.9,200,"Rp0,2",5.5,C,F168
+ghisa EN-GJL-250,metallo,getto,110000,7.2,250,"Rm, fragile",0.7,C,F168
+ghisa EN-GJS-500-7,metallo,getto,169000,7.2,320,"Rp0,2",0.8,C,F168
+alluminio EN AW-6082,metallo,T6,70000,2.7,250,"Rp0,2",3.6,C,F168
+alluminio EN AW-7075,metallo,T6,72000,2.8,460,"Rp0,2",6,C,F168
+magnesio AZ31B,metallo,lamiera,45000,1.77,200,"Rp0,2",4.8,C,F168
+titanio Ti6Al4V,metallo,ricotto,114000,4.43,828,"Rp0,2",37,C,F168
+ottone CuZn39Pb3,metallo,R430,97000,8.47,220,"Rp0,2",7.5,C,F168
+bronzo CuSn12-C,metallo,centrifugato,95000,8.7,150,"Rp0,2",13,C,F168
+carbonio quasi isotropo,composito,laminato,50000,1.6,500,"Rm, fragile",57,C,F168
+PA6,plastica,estruso,3300,1.14,79,Rm,4,C,F168
+POM-C,plastica,semilavorato,2800,1.41,67,Rm,3.5,C,F168
+PEEK,plastica,semilavorato,4200,1.31,116,Rm,110,C,F168
+PLA stampato,plastica,"FDM, piano XY",2680,1.24,39,Rm,3,C,F168
+ABS stampato,plastica,"FDM, piano XY",2200,1.05,33,Rm,3.5,C,F168

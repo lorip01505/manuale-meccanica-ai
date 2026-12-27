@@ -213,3 +213,50 @@ def foro_golfare(argomenti):
     quote.nota(f"portata: {riga['WLL_assiale_kg']} kg in asse, {riga['WLL_45_kg']} kg a 45° per golfare; mai tirare di lato fuori dal piano dell'anello; il collare deve appoggiare tutto",
                f"capacity: {riga['WLL_assiale_kg']} kg axial, {riga['WLL_45_kg']} kg at 45° per eyebolt; never pull sideways out of the ring plane; the collar must sit fully")
     return quote
+
+
+def perno_folle(argomenti):
+    """cam-follower KR22: foro H7, spessore della piastra e ingombro del rullo."""
+    nome = re.sub(r"[\s-]", "", argomenti[0].upper()) if argomenti else ""
+    riga = riga_uguale("perni-folli.csv", "sigla", nome if nome.startswith("KR") else "KR" + nome)
+    if riga is None:
+        misure = ", ".join(voce["sigla"] for voce in leggi_dati("perni-folli.csv"))
+        raise ErroreManuale(t(f"perni folli presenti: {misure}", f"available cam followers: {misure}"))
+    gambo, dado = numero(riga["gambo_mm"]), numero(riga["dado_mm"])
+    minima, massima = gambo - numero(riga["filetto_lungo_mm"]), gambo - dado
+    quote = Quote(t(f"Perno folle {riga['sigla']}", f"Cam follower {riga['sigla']}"), t("cataloghi SKF e NTN", "SKF and NTN catalogues"), t("snodi-perni-folli", "rod-ends-cam-followers"), "B")
+    quote.quota("foro del perno diametro", "stud hole diameter", numero(riga["perno_mm"]), "H7")
+    quote.quota("piastra spessore", "plate thickness", math.floor(minima + massima) / 2, ammesso=(minima, round(massima, 1)))
+    quote.quota("faccia d'appoggio diametro min", "contact face diameter min", numero(riga["appoggio_mm"]))
+    quote.quota("foro smusso max", "hole chamfer max", 0.5)
+    quote.quota("rullo diametro", "roller diameter", numero(riga["D_mm"]))
+    quote.quota("rullo larghezza", "roller width", numero(riga["C_mm"]))
+    quote.quota("distanza tra rullo e piastra", "gap between roller and plate", numero(riga["distacco_mm"]))
+    quote.nota(f"dado {riga['filetto']} a {riga['coppia_Nm']} N·m; la piastra deve superare la parte liscia del gambo, altrimenti il dado va in battuta prima di stringere",
+               f"nut {riga['filetto']} at {riga['coppia_Nm']} N·m; the plate must be longer than the plain part of the stud, otherwise the nut bottoms before clamping")
+    if riga["filetto"] == "M10x1":
+        quote.nota("alcuni produttori filettano questa misura M10x1.25: controlla il catalogo", "some makers thread this size M10x1.25: check the catalogue")
+    return quote
+
+
+def snodo(argomenti):
+    """rod-end 8: perno, luce della forcella, ingombro e filetto di una testina a snodo serie K."""
+    nome = re.sub(r"[^\d.]", "", argomenti[0]) if argomenti else ""
+    riga = riga_uguale("snodi-iso12240-4.csv", "d_mm", nome)
+    if riga is None:
+        misure = ", ".join(voce["d_mm"] for voce in leggi_dati("snodi-iso12240-4.csv"))
+        raise ErroreManuale(t(f"snodi presenti, foro in mm: {misure}", f"available rod ends, bore in mm: {misure}"))
+    larghezza = numero(riga["B_mm"])
+    quote = Quote(t(f"Testina a snodo {riga['d_mm']}, filetto {riga['filetto']}", f"Rod end {riga['d_mm']}, thread {riga['filetto']}"), "ISO 12240-4", t("snodi-perni-folli", "rod-ends-cam-followers"), "B")
+    quote.quota("perno diametro", "pin diameter", numero(riga["d_mm"]), "h6")
+    quote.quota("forcella luce", "fork gap", larghezza + 0.2, ammesso=(larghezza + 0.1, larghezza + 0.5))
+    quote.quota("testa diametro", "head diameter", numero(riga["testa_mm"]))
+    quote.quota("testa larghezza", "head width", numero(riga["C1_mm"]))
+    quote.quota("maschio dal centro all'estremità", "male centre to end", numero(riga["h_maschio_mm"]))
+    quote.quota("maschio filetto lunghezza", "male thread length", numero(riga["filetto_maschio_mm"]))
+    quote.quota("femmina dal centro alla faccia", "female centre to face", numero(riga["h_femmina_mm"]))
+    quote.quota("femmina filetto profondità", "female thread depth", numero(riga["filetto_femmina_mm"]))
+    quote.nota(f"si inclina fino a {riga['inclinazione_gradi']}°: oltre, la testa tocca la forcella; nel foro lavora un gambo liscio, non il filetto della vite",
+               f"it tilts up to {riga['inclinazione_gradi']}°: beyond that the head touches the fork; a plain shank must work in the bore, not the screw thread")
+    quote.nota("per regolare la lunghezza di un'asta: uno snodo destro e uno sinistro, con controdadi", "to adjust the length of a rod: one right-hand and one left-hand rod end, with lock nuts")
+    return quote

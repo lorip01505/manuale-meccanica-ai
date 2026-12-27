@@ -4,10 +4,10 @@ it: gomme-legno-vetro
 title: Rubber, wood, glass and other non-metallic materials
 section: 06 Materials
 standards: [ISO 1629, EN 338, ISO 48-4]
-keywords: [rubber, elastomers, NBR, EPDM, FKM, Viton, silicone, neoprene, polyurethane, Shore A, wood, timber, plywood, C24, glass, toughened glass, cork, felt, gasket, which rubber resists oil]
+keywords: [rubber, elastomers, NBR, EPDM, FKM, Viton, silicone, neoprene, polyurethane, Shore A, wood, timber, plywood, C24, glass, toughened glass, cork, felt, gasket, which rubber resists oil, concrete, C25/30, concrete base, foam, insulation]
 data: []
 check: B/C
-sources: [F152, F153, F00]
+sources: [F152, F153, F00, F186]
 ---
 # Rubber, wood, glass
 
@@ -69,3 +69,14 @@ Characteristic values EN 338, along the grain, 12 % moisture (check B):
 
 - Glass: divide by 3 or more, ground edges, soft supports, never in contact with metal or a screw. Toughened glass cannot be cut or drilled after tempering.
 - Machine guards: polycarbonate, not PMMA or ordinary glass.
+
+## Concrete and foams
+
+| Concrete (EN 1992-1-1) | compression fck MPa | tension fctm MPa | E GPa |
+|---|---|---|---|
+| C20/25 | 20 | 2.2 | 30 |
+| C25/30 | 25 | 2.6 | 31 |
+| C30/37 | 30 | 2.9 | 33 |
+
+- Density 2.4–2.5 kg/dm³, expansion 10·10⁻⁶/K, almost like steel. In tension it carries ten times less: anchor a machine with fasteners chosen from the catalogue, away from the edges.
+- Rigid polyurethane foams: 30–100 kg/m³, about 100 kPa at 10 % compression, conductivity 0.02–0.05 W/(m·K): insulation and panel cores.

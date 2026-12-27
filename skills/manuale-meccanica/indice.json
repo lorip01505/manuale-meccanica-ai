@@ -88,7 +88,7 @@
    {
     "titolo": "Tabella",
     "da_riga": 18,
-    "a_riga": 87
+    "a_riga": 89
    }
   ]
  },
@@ -122,7 +122,7 @@
    {
     "titolo": "Tabella",
     "da_riga": 16,
-    "a_riga": 269
+    "a_riga": 280
    }
   ]
  },
@@ -497,6 +497,146 @@
     "titolo": "Norme per argomento",
     "da_riga": 46,
     "a_riga": 58
+   }
+  ]
+ },
+ {
+  "id": "ergonomia",
+  "lingua": "it",
+  "gemella": "ergonomics",
+  "titolo": "Ergonomia: misure del corpo, forze, altezze di lavoro, spazi minimi",
+  "file": "schede/it/05-disegno/ergonomia.md",
+  "sezione": "05 Disegno e tecniche di progettazione",
+  "norme": [
+   "ISO 14738",
+   "ISO 11228-1",
+   "ISO 13854",
+   "ISO 13857"
+  ],
+  "parole": [
+   "ergonomia",
+   "antropometria",
+   "misure del corpo",
+   "percentile",
+   "P5",
+   "P95",
+   "altezza del piano di lavoro",
+   "altezza banco",
+   "forza della mano",
+   "forza di spinta",
+   "pedale",
+   "sollevare a mano",
+   "massa massima",
+   "25 kg",
+   "movimentazione dei carichi",
+   "spazio per la mano",
+   "schiacciamento",
+   "distanza minima",
+   "apertura di accesso",
+   "NIOSH"
+  ],
+  "dati": [],
+  "verifica": "A/B",
+  "paragrafi": [
+   {
+    "titolo": "Ergonomia",
+    "da_riga": 12,
+    "a_riga": 15
+   },
+   {
+    "titolo": "Misure del corpo (EN 547-3, mm)",
+    "da_riga": 16,
+    "a_riga": 33
+   },
+   {
+    "titolo": "Altezza di lavoro in piedi (ISO 14738, mm)",
+    "da_riga": 34,
+    "a_riga": 43
+   },
+   {
+    "titolo": "Forze di chi usa la macchina (EN 1005-3, N)",
+    "da_riga": 44,
+    "a_riga": 59
+   },
+   {
+    "titolo": "Sollevare a mano (ISO 11228-1)",
+    "da_riga": 60,
+    "a_riga": 73
+   },
+   {
+    "titolo": "Spazi minimi contro lo schiacciamento (ISO 13854, mm)",
+    "da_riga": 74,
+    "a_riga": 82
+   }
+  ]
+ },
+ {
+  "id": "geometria-utile",
+  "lingua": "it",
+  "gemella": "useful-geometry",
+  "titolo": "Geometria utile: archi, poligoni, fori in cerchio, tangenti, aree e volumi",
+  "file": "schede/it/05-disegno/geometria-utile.md",
+  "sezione": "05 Disegno e tecniche di progettazione",
+  "norme": [],
+  "parole": [
+   "arco",
+   "corda",
+   "freccia di un arco",
+   "raggio dati corda e freccia",
+   "poligono regolare",
+   "esagono",
+   "spigoli e chiave",
+   "fori su un cerchio",
+   "fori equidistanti",
+   "coordinate dei fori",
+   "tangente",
+   "raccordo tra due rette",
+   "area",
+   "volume",
+   "tronco di cono",
+   "calotta",
+   "teorema dei coseni",
+   "Guldino",
+   "peso di un tondo",
+   "bolt circle"
+  ],
+  "dati": [],
+  "verifica": "A",
+  "paragrafi": [
+   {
+    "titolo": "Geometria utile",
+    "da_riga": 12,
+    "a_riga": 15
+   },
+   {
+    "titolo": "Archi",
+    "da_riga": 16,
+    "a_riga": 29
+   },
+   {
+    "titolo": "Poligoni regolari",
+    "da_riga": 30,
+    "a_riga": 45
+   },
+   {
+    "titolo": "Fori su un cerchio",
+    "da_riga": 46,
+    "a_riga": 57
+   },
+   {
+    "titolo": "Tangenti e raccordi",
+    "da_riga": 58,
+    "a_riga": 70
+   },
+   {
+    "titolo": "Triangoli",
+    "da_riga": 71,
+    "a_riga": 75
+   },
+   {
+    "titolo": "Aree e volumi",
+    "da_riga": 76,
+    "a_riga": 87
    }
   ]
  },
@@ -1171,7 +1311,9 @@
    "EN 10083-2",
    "EN 10083-3",
    "EN 10088-3",
-   "EN 10027-1"
+   "EN 10027-1",
+   "EN 10277",
+   "EN 10346"
   ],
   "parole": [
    "acciaio",
@@ -1195,7 +1337,16 @@
    "AISI",
    "4140",
    "1045",
-   "sostituto"
+   "sostituto",
+   "acciaio automatico",
+   "11SMn30",
+   "avp",
+   "acciaio per tornitura",
+   "lamiera zincata",
+   "DX51D",
+   "S250GD",
+   "Z275",
+   "Sendzimir"
   ],
   "dati": [
    "materiali-metallici.csv"
@@ -1223,19 +1374,29 @@
     "a_riga": 79
    },
    {
-    "titolo": "Leggere la sigla (EN 10027-1)",
+    "titolo": "Acciai automatici per tornitura (EN 10277)",
     "da_riga": 80,
-    "a_riga": 88
+    "a_riga": 90
+   },
+   {
+    "titolo": "Lamiere zincate a caldo (EN 10346)",
+    "da_riga": 91,
+    "a_riga": 101
+   },
+   {
+    "titolo": "Leggere la sigla (EN 10027-1)",
+    "da_riga": 102,
+    "a_riga": 110
    },
    {
     "titolo": "Corrispondenze",
-    "da_riga": 89,
-    "a_riga": 103
+    "da_riga": 111,
+    "a_riga": 125
    },
    {
     "titolo": "Scelta rapida (guida, verifica C)",
-    "da_riga": 104,
-    "a_riga": 109
+    "da_riga": 126,
+    "a_riga": 131
    }
   ]
  },
@@ -1536,7 +1697,15 @@
    "altoforno",
    "iron carbon diagram",
    "quando si forma la martensite",
-   "raffreddamento veloce"
+   "raffreddamento veloce",
+   "curve TTT",
+   "curve CCT",
+   "curve di Bain",
+   "velocità critica di raffreddamento",
+   "diagramma di stato",
+   "diagramma rame zinco",
+   "eutettico alluminio silicio",
+   "tempra bainitica"
   ],
   "dati": [],
   "verifica": "A",
@@ -1567,14 +1736,24 @@
     "a_riga": 64
    },
    {
-    "titolo": "Che cosa fanno gli elementi",
+    "titolo": "Curve TTT e CCT",
     "da_riga": 65,
-    "a_riga": 78
+    "a_riga": 72
+   },
+   {
+    "titolo": "Altri diagrammi utili",
+    "da_riga": 73,
+    "a_riga": 83
+   },
+   {
+    "titolo": "Che cosa fanno gli elementi",
+    "da_riga": 84,
+    "a_riga": 97
    },
    {
     "titolo": "Come nasce un acciaio",
-    "da_riga": 79,
-    "a_riga": 84
+    "da_riga": 98,
+    "a_riga": 103
    }
   ]
  },
@@ -1610,7 +1789,14 @@
    "sughero",
    "feltro",
    "guarnizione",
-   "quale gomma resiste all'olio"
+   "quale gomma resiste all'olio",
+   "calcestruzzo",
+   "cemento",
+   "C25/30",
+   "basamento in cemento",
+   "schiuma",
+   "polistirolo",
+   "isolante"
   ],
   "dati": [],
   "verifica": "B/C",
@@ -1638,7 +1824,12 @@
    {
     "titolo": "Vetro e lastre trasparenti",
     "da_riga": 61,
-    "a_riga": 71
+    "a_riga": 72
+   },
+   {
+    "titolo": "Calcestruzzo e schiume",
+    "da_riga": 73,
+    "a_riga": 82
    }
   ]
  },
@@ -1677,7 +1868,13 @@
    "misurare",
    "caliper",
    "misurare la perpendicolarità",
-   "tampone passa non passa"
+   "tampone passa non passa",
+   "barra seni",
+   "misura di un angolo",
+   "tre fili",
+   "tre rullini",
+   "misura del diametro medio",
+   "misurare una filettatura"
   ],
   "dati": [],
   "verifica": "A/C",
@@ -1708,14 +1905,24 @@
     "a_riga": 50
    },
    {
-    "titolo": "Incertezza",
+    "titolo": "Angoli: barra seni",
     "da_riga": 51,
-    "a_riga": 56
+    "a_riga": 55
+   },
+   {
+    "titolo": "Filetti: metodo dei tre fili",
+    "da_riga": 56,
+    "a_riga": 68
+   },
+   {
+    "titolo": "Incertezza",
+    "da_riga": 69,
+    "a_riga": 74
    },
    {
     "titolo": "Capacità di processo",
-    "da_riga": 57,
-    "a_riga": 68
+    "da_riga": 75,
+    "a_riga": 86
    }
   ]
  },
@@ -1749,7 +1956,9 @@
    "Bambu",
    "temperatura massima",
    "resistenza tra i layer",
-   "strati"
+   "strati",
+   "PLA al sole",
+   "si deforma al sole"
   ],
   "dati": [
    "materiali-polimeri.csv"
@@ -1896,6 +2105,69 @@
     "titolo": "Controlli non distruttivi",
     "da_riga": 49,
     "a_riga": 60
+   }
+  ]
+ },
+ {
+  "id": "scelta-materiale",
+  "lingua": "it",
+  "gemella": "choosing-a-material",
+  "titolo": "Scegliere il materiale: indici di leggerezza, costo, materiale per ogni pezzo",
+  "file": "schede/it/06-materiali/scelta-materiale.md",
+  "sezione": "06 Tecnologia dei materiali",
+  "norme": [],
+  "parole": [
+   "quale materiale",
+   "scelta del materiale",
+   "materiale per un albero",
+   "materiale per una staffa",
+   "materiale leggero",
+   "acciaio o alluminio",
+   "rigidezza specifica",
+   "indice di Ashby",
+   "costo dei materiali",
+   "materiale economico",
+   "pezzo più leggero",
+   "alternativa all'acciaio",
+   "E su rho",
+   "materiale per ingranaggi",
+   "materiale per boccole",
+   "materiale per il robot"
+  ],
+  "dati": [
+   "confronto-materiali.csv"
+  ],
+  "verifica": "C",
+  "paragrafi": [
+   {
+    "titolo": "Scegliere il materiale",
+    "da_riga": 12,
+    "a_riga": 15
+   },
+   {
+    "titolo": "Calcolo diretto",
+    "da_riga": 16,
+    "a_riga": 21
+   },
+   {
+    "titolo": "Che cosa conta davvero",
+    "da_riga": 22,
+    "a_riga": 34
+   },
+   {
+    "titolo": "Peso a pari prestazione, acciaio S235 = 1",
+    "da_riga": 35,
+    "a_riga": 53
+   },
+   {
+    "titolo": "Materiale per il pezzo tipico",
+    "da_riga": 54,
+    "a_riga": 70
+   },
+   {
+    "titolo": "Controlli prima di decidere",
+    "da_riga": 71,
+    "a_riga": 77
    }
   ]
  },
@@ -2081,7 +2353,16 @@
    "temprare",
    "strato indurito",
    "strato cementato",
-   "togliere le tensioni"
+   "togliere le tensioni",
+   "termomeccanico",
+   "laminazione controllata",
+   "S355M",
+   "TRIP",
+   "dual phase",
+   "ausforming",
+   "trattamento della ghisa",
+   "distensione della ghisa",
+   "ADI"
   ],
   "dati": [],
   "verifica": "B/C",
@@ -2117,9 +2398,19 @@
     "a_riga": 73
    },
    {
-    "titolo": "Altri materiali",
+    "titolo": "Trattamenti termomeccanici",
     "da_riga": 74,
-    "a_riga": 78
+    "a_riga": 80
+   },
+   {
+    "titolo": "Trattamenti delle ghise",
+    "da_riga": 81,
+    "a_riga": 90
+   },
+   {
+    "titolo": "Altri materiali",
+    "da_riga": 91,
+    "a_riga": 95
    }
   ]
  },
@@ -2185,6 +2476,77 @@
     "titolo": "Regole che evitano i guai",
     "da_riga": 71,
     "a_riga": 77
+   }
+  ]
+ },
+ {
+  "id": "controllo-qualita",
+  "lingua": "it",
+  "gemella": "quality-control",
+  "titolo": "Controllo qualità: Cpk, carte di controllo, campionamento AQL, certificati",
+  "file": "schede/it/07-tecnologia/controllo-qualita.md",
+  "sezione": "07 Tecnologia meccanica",
+  "norme": [
+   "ISO 2859-1",
+   "ISO 7870-2",
+   "ISO 9001"
+  ],
+  "parole": [
+   "qualità",
+   "controllo qualità",
+   "Cpk",
+   "Cp",
+   "capacità di processo",
+   "carta di controllo",
+   "carta X R",
+   "SPC",
+   "campionamento",
+   "AQL",
+   "quanti pezzi controllo",
+   "lotto di pezzi",
+   "collaudo",
+   "accettazione",
+   "pezzi difettosi",
+   "certificato 3.1",
+   "EN 10204",
+   "ISO 9001",
+   "primo pezzo"
+  ],
+  "dati": [
+   "campionamento-aql.csv",
+   "carte-controllo.csv"
+  ],
+  "verifica": "A/B",
+  "paragrafi": [
+   {
+    "titolo": "Controllo qualità",
+    "da_riga": 12,
+    "a_riga": 15
+   },
+   {
+    "titolo": "Il processo ce la fa?",
+    "da_riga": 16,
+    "a_riga": 27
+   },
+   {
+    "titolo": "Carta di controllo X̄–R (ISO 7870-2)",
+    "da_riga": 28,
+    "a_riga": 49
+   },
+   {
+    "titolo": "Quanti pezzi controllare in un lotto (ISO 2859-1)",
+    "da_riga": 50,
+    "a_riga": 77
+   },
+   {
+    "titolo": "Certificati del materiale (EN 10204)",
+    "da_riga": 78,
+    "a_riga": 88
+   },
+   {
+    "titolo": "ISO 9001",
+    "da_riga": 89,
+    "a_riga": 95
    }
   ]
  },
@@ -2429,7 +2791,13 @@
    "pressa piegatrice",
    "forza per piegare",
    "crepa sulla piega",
-   "foro vicino alla piega"
+   "foro vicino alla piega",
+   "ritorno elastico",
+   "calandratura",
+   "calandra",
+   "curvare una lamiera",
+   "tornitura in lastra",
+   "piegare un cilindro"
   ],
   "dati": [],
   "verifica": "B/C",
@@ -2447,22 +2815,32 @@
    {
     "titolo": "Cava, lembo e forza, piega in aria a 90°",
     "da_riga": 31,
-    "a_riga": 57
+    "a_riga": 47
+   },
+   {
+    "titolo": "Raggio di piega minimo (verifica C)",
+    "da_riga": 48,
+    "a_riga": 59
    },
    {
     "titolo": "Regole di disegno",
-    "da_riga": 58,
-    "a_riga": 65
+    "da_riga": 60,
+    "a_riga": 67
    },
    {
     "titolo": "Tranciatura e punzonatura",
-    "da_riga": 66,
-    "a_riga": 74
+    "da_riga": 68,
+    "a_riga": 76
    },
    {
     "titolo": "Imbutitura",
-    "da_riga": 75,
-    "a_riga": 84
+    "da_riga": 77,
+    "a_riga": 87
+   },
+   {
+    "titolo": "Ritorno elastico e calandratura",
+    "da_riga": 88,
+    "a_riga": 94
    }
   ]
  },
@@ -2494,7 +2872,10 @@
    "laser cutting",
    "tagliare con il laser",
    "filo elettroerosione",
-   "forare l'acciaio temprato"
+   "forare l'acciaio temprato",
+   "saldatura a fascio elettronico",
+   "electron beam",
+   "EBW"
   ],
   "dati": [],
   "verifica": "C",
@@ -2522,7 +2903,12 @@
    {
     "titolo": "Zona alterata dal calore",
     "da_riga": 45,
-    "a_riga": 54
+    "a_riga": 55
+   },
+   {
+    "titolo": "Fascio elettronico",
+    "da_riga": 56,
+    "a_riga": 61
    }
   ]
  },
@@ -2565,7 +2951,18 @@
    "tenere fermo il pezzo",
    "morsa",
    "autocentrante",
-   "tenere una barra tonda sulla fresa"
+   "tenere una barra tonda sulla fresa",
+   "testa a dividere",
+   "divisore",
+   "apparecchio divisore",
+   "sega a nastro",
+   "segatura",
+   "tagliare una barra",
+   "troncare",
+   "denti della sega",
+   "velocità della sega",
+   "sicurezza in officina",
+   "potenza tipica"
   ],
   "dati": [],
   "verifica": "C",
@@ -2596,9 +2993,24 @@
     "a_riga": 57
    },
    {
-    "titolo": "Attrezzature",
+    "titolo": "Testa a dividere",
     "da_riga": 58,
-    "a_riga": 62
+    "a_riga": 66
+   },
+   {
+    "titolo": "Tagliare barre e tubi: segatura",
+    "da_riga": 67,
+    "a_riga": 83
+   },
+   {
+    "titolo": "Sicurezza al banco",
+    "da_riga": 84,
+    "a_riga": 88
+   },
+   {
+    "titolo": "Attrezzature",
+    "da_riga": 89,
+    "a_riga": 93
    }
   ]
  },
@@ -2902,7 +3314,14 @@
    "pezzo in plastica",
    "risucchi",
    "iniezione",
-   "parete della plastica"
+   "parete della plastica",
+   "termoformatura",
+   "soffiaggio",
+   "stampaggio rotazionale",
+   "stampaggio a compressione",
+   "estrusione di plastica",
+   "bottiglia",
+   "vaschetta"
   ],
   "dati": [
    "stampaggio-plastiche.csv"
@@ -2932,7 +3351,12 @@
    {
     "titolo": "Difetti",
     "da_riga": 67,
-    "a_riga": 77
+    "a_riga": 78
+   },
+   {
+    "titolo": "Altri processi per la plastica (verifica C)",
+    "da_riga": 79,
+    "a_riga": 90
    }
   ]
  },
@@ -3292,7 +3716,11 @@
    "motore del gomito",
    "motore della spalla",
    "fermare una massa",
-   "inerzia di una puleggia"
+   "inerzia di una puleggia",
+   "regolatore centrifugo",
+   "regolatore di Watt",
+   "macchina a regime",
+   "lavoro motore e resistente"
   ],
   "dati": [],
   "verifica": "A/B",
@@ -3323,14 +3751,19 @@
     "a_riga": 70
    },
    {
-    "titolo": "Urti e arresti",
+    "titolo": "Macchina a regime",
     "da_riga": 71,
     "a_riga": 76
    },
    {
-    "titolo": "Esempio",
+    "titolo": "Urti e arresti",
     "da_riga": 77,
-    "a_riga": 79
+    "a_riga": 82
+   },
+   {
+    "titolo": "Esempio",
+    "da_riga": 83,
+    "a_riga": 85
    }
   ]
  },
@@ -3426,7 +3859,8 @@
    "asta compressa",
    "colonna",
    "Johnson",
-   "buckling"
+   "buckling",
+   "asta sottile"
   ],
   "dati": [],
   "verifica": "A",
@@ -3541,7 +3975,15 @@
    "fatigue",
    "tensioni combinate",
    "taglio e flessione insieme",
-   "si rompe"
+   "si rompe",
+   "cerchio di Mohr",
+   "tensioni principali",
+   "flessione deviata",
+   "presso-flessione",
+   "flesso-torsione",
+   "nocciolo d'inerzia",
+   "carico eccentrico",
+   "sollecitazioni composte"
   ],
   "dati": [],
   "verifica": "A/C",
@@ -3572,9 +4014,19 @@
     "a_riga": 60
    },
    {
-    "titolo": "Fatica e altri danni",
+    "titolo": "Cerchio di Mohr",
     "da_riga": 61,
-    "a_riga": 66
+    "a_riga": 69
+   },
+   {
+    "titolo": "Sollecitazioni composte",
+    "da_riga": 70,
+    "a_riga": 81
+   },
+   {
+    "titolo": "Fatica e altri danni",
+    "da_riga": 82,
+    "a_riga": 87
    }
   ]
  },
@@ -3597,7 +4049,9 @@
    "raggio d'inerzia",
    "Huygens",
    "section modulus",
-   "second moment of area"
+   "second moment of area",
+   "tubo quadro",
+   "rigidezza di un tubo"
   ],
   "dati": [],
   "verifica": "A",
@@ -3646,7 +4100,11 @@
    "tenere fermo il braccio",
    "coppia da fermo",
    "si ribalta",
-   "quanto tira ogni vite"
+   "quanto tira ogni vite",
+   "lavori virtuali",
+   "ginocchiera",
+   "pinza a ginocchiera",
+   "vantaggio meccanico"
   ],
   "dati": [],
   "verifica": "A",
@@ -3677,9 +4135,14 @@
     "a_riga": 66
    },
    {
-    "titolo": "Ribaltamento e giunti di un robot",
+    "titolo": "Lavori virtuali",
     "da_riga": 67,
-    "a_riga": 72
+    "a_riga": 73
+   },
+   {
+    "titolo": "Ribaltamento e giunti di un robot",
+    "da_riga": 74,
+    "a_riga": 79
    }
   ]
  },
@@ -3770,7 +4233,12 @@
    "sbalzo",
    "quanto si abbassa",
    "quanto si piega",
-   "flettere"
+   "flettere",
+   "Castigliano",
+   "energia di deformazione",
+   "mensola a L",
+   "freccia di un telaio",
+   "braccio a L"
   ],
   "dati": [],
   "verifica": "A",
@@ -3791,14 +4259,19 @@
     "a_riga": 46
    },
    {
-    "titolo": "Esempio",
+    "titolo": "Energia di deformazione e Castigliano",
     "da_riga": 47,
-    "a_riga": 51
+    "a_riga": 59
+   },
+   {
+    "titolo": "Esempio",
+    "da_riga": 60,
+    "a_riga": 64
    },
    {
     "titolo": "Limiti di validità",
-    "da_riga": 52,
-    "a_riga": 59
+    "da_riga": 65,
+    "a_riga": 72
    }
   ]
  },
@@ -3911,17 +4384,17 @@
    {
     "titolo": "Formule",
     "da_riga": 16,
-    "a_riga": 27
+    "a_riga": 28
    },
    {
     "titolo": "Attenzione",
-    "da_riga": 28,
-    "a_riga": 34
+    "da_riga": 29,
+    "a_riga": 35
    },
    {
     "titolo": "Esempio",
-    "da_riga": 35,
-    "a_riga": 37
+    "da_riga": 36,
+    "a_riga": 38
    }
   ]
  },
@@ -4120,7 +4593,10 @@
    "la catena fa rumore",
    "catena lenta",
    "denti del pignone",
-   "tendicatena"
+   "tendicatena",
+   "catena silenziosa",
+   "catena dentata",
+   "catena morse"
   ],
   "dati": [
    "catene-iso606.csv"
@@ -4150,7 +4626,12 @@
    {
     "titolo": "Regole pratiche (verifica C)",
     "da_riga": 70,
-    "a_riga": 76
+    "a_riga": 77
+   },
+   {
+    "titolo": "Catene silenziose",
+    "da_riga": 78,
+    "a_riga": 80
    }
   ]
  },
@@ -4748,6 +5229,78 @@
   ]
  },
  {
+  "id": "filettature-pollici",
+  "lingua": "it",
+  "gemella": "inch-threads",
+  "titolo": "Filettature in pollici UNC e UNF: passo, preforo, foro passante, gradi delle viti",
+  "file": "schede/it/09-costruzione-macchine/filettature-pollici.md",
+  "sezione": "09 Costruzione di macchine",
+  "norme": [
+   "ASME B1.1",
+   "ASME B18.2.8",
+   "ISO 1222"
+  ],
+  "parole": [
+   "UNC",
+   "UNF",
+   "vite in pollici",
+   "filettatura americana",
+   "1/4-20",
+   "1/4 di pollice",
+   "3/8-16",
+   "10-32",
+   "6-32",
+   "4-40",
+   "vite del treppiede",
+   "fotocamera",
+   "vite del case del PC",
+   "tpi",
+   "filetti per pollice",
+   "Whitworth",
+   "BSW",
+   "grado 5",
+   "grado 8",
+   "SAE J429",
+   "preforo 1/4-20"
+  ],
+  "dati": [
+   "filettature-pollici.csv"
+  ],
+  "verifica": "A",
+  "paragrafi": [
+   {
+    "titolo": "Filettature in pollici UNC e UNF",
+    "da_riga": 12,
+    "a_riga": 15
+   },
+   {
+    "titolo": "Leggere la sigla",
+    "da_riga": 16,
+    "a_riga": 21
+   },
+   {
+    "titolo": "Misure, mm",
+    "da_riga": 22,
+    "a_riga": 60
+   },
+   {
+    "titolo": "Dove si incontrano",
+    "da_riga": 61,
+    "a_riga": 72
+   },
+   {
+    "titolo": "Scambi pericolosi",
+    "da_riga": 73,
+    "a_riga": 83
+   },
+   {
+    "titolo": "Gradi delle viti (SAE J429)",
+    "da_riga": 84,
+    "a_riga": 92
+   }
+  ]
+ },
+ {
   "id": "fori-lamature",
   "lingua": "it",
   "gemella": "holes-for-screws",
@@ -4894,7 +5447,13 @@
    "clutch",
    "tenere fermo senza corrente",
    "freno di stazionamento",
-   "freno elettromagnetico"
+   "freno elettromagnetico",
+   "limitatore di coppia",
+   "sovraccarico",
+   "spina a rottura",
+   "spina di sicurezza",
+   "antiritorno",
+   "giunto di sicurezza"
   ],
   "dati": [
    "materiali-freni.csv"
@@ -4922,9 +5481,14 @@
     "a_riga": 55
    },
    {
-    "titolo": "Sicurezza",
+    "titolo": "Proteggere dal sovraccarico",
     "da_riga": 56,
-    "a_riga": 58
+    "a_riga": 67
+   },
+   {
+    "titolo": "Sicurezza",
+    "da_riga": 68,
+    "a_riga": 70
    }
   ]
  },
@@ -5471,6 +6035,80 @@
   ]
  },
  {
+  "id": "organi-manovra",
+  "lingua": "it",
+  "gemella": "operating-elements",
+  "titolo": "Organi di manovra: pomelli, sfere, viti zigrinate, volantini",
+  "file": "schede/it/09-costruzione-macchine/organi-manovra.md",
+  "sezione": "09 Costruzione di macchine",
+  "norme": [
+   "DIN 319",
+   "DIN 6336",
+   "DIN 464",
+   "DIN 950"
+  ],
+  "parole": [
+   "pomello",
+   "pomello a stella",
+   "manopola",
+   "sfera",
+   "impugnatura",
+   "volantino",
+   "vite zigrinata",
+   "vite a mano",
+   "serrare senza chiave",
+   "stringere a mano",
+   "DIN 319",
+   "DIN 6336",
+   "DIN 464",
+   "DIN 950",
+   "manovella",
+   "leva",
+   "senso di rotazione"
+  ],
+  "dati": [
+   "organi-manovra.csv"
+  ],
+  "verifica": "B",
+  "paragrafi": [
+   {
+    "titolo": "Organi di manovra",
+    "da_riga": 12,
+    "a_riga": 15
+   },
+   {
+    "titolo": "Quale scegliere",
+    "da_riga": 16,
+    "a_riga": 26
+   },
+   {
+    "titolo": "Sfere DIN 319, forma C, mm",
+    "da_riga": 27,
+    "a_riga": 39
+   },
+   {
+    "titolo": "Pomelli a stella DIN 6336, mm",
+    "da_riga": 40,
+    "a_riga": 51
+   },
+   {
+    "titolo": "Viti zigrinate alte DIN 464, mm",
+    "da_riga": 52,
+    "a_riga": 66
+   },
+   {
+    "titolo": "Volantini DIN 950, mm",
+    "da_riga": 67,
+    "a_riga": 79
+   },
+   {
+    "titolo": "Regole di progetto",
+    "da_riga": 80,
+    "a_riga": 86
+   }
+  ]
+ },
+ {
   "id": "paraolio",
   "lingua": "it",
   "gemella": "shaft-seals",
@@ -5480,7 +6118,8 @@
   "norme": [
    "ISO 6194-1",
    "DIN 3760",
-   "DIN 3761-1"
+   "DIN 3761-1",
+   "EN 12756"
   ],
   "parole": [
    "paraolio",
@@ -5497,7 +6136,13 @@
    "sede paraolio",
    "oil seal",
    "l'olio esce dall'albero",
-   "tenuta rotante"
+   "tenuta rotante",
+   "premistoppa",
+   "baderna",
+   "tenuta meccanica",
+   "tenuta frontale",
+   "pompa che perde",
+   "EN 12756"
   ],
   "dati": [
    "paraolio.csv"
@@ -5532,7 +6177,17 @@
    {
     "titolo": "Altre tenute",
     "da_riga": 106,
-    "a_riga": 111
+    "a_riga": 112
+   },
+   {
+    "titolo": "Premistoppa a baderna (verifica C)",
+    "da_riga": 113,
+    "a_riga": 118
+   },
+   {
+    "titolo": "Tenute meccaniche (EN 12756)",
+    "da_riga": 119,
+    "a_riga": 128
    }
   ]
  },
@@ -5570,7 +6225,9 @@
    "adhesive",
    "incollare due pezzi",
    "incollare tubi",
-   "rivettare"
+   "rivettare",
+   "doppia sezione",
+   "perno a taglio"
   ],
   "dati": [
    "rivetti-iso15977.csv"
@@ -5876,7 +6533,11 @@
    "linguetta a disco",
    "spline",
    "la linguetta non basta",
-   "albero che scorre e trasmette coppia"
+   "albero che scorre e trasmette coppia",
+   "Hirth",
+   "dentatura Hirth",
+   "dentatura frontale",
+   "giunto a denti frontali"
   ],
   "dati": [
    "scanalati-iso14.csv"
@@ -5904,9 +6565,14 @@
     "a_riga": 85
    },
    {
-    "titolo": "Quale collegamento scegliere",
+    "titolo": "Dentature Hirth",
     "da_riga": 86,
-    "a_riga": 96
+    "a_riga": 91
+   },
+   {
+    "titolo": "Quale collegamento scegliere",
+    "da_riga": 92,
+    "a_riga": 102
    }
   ]
  },
@@ -5930,7 +6596,13 @@
    "cinghia piana",
    "ruote di frizione",
    "rapporto per stadio",
-   "riduttore senza gioco"
+   "riduttore senza gioco",
+   "variatore",
+   "variatore di velocità",
+   "CVT",
+   "cambio continuo",
+   "velocità variabile",
+   "inverter"
   ],
   "dati": [],
   "verifica": "B/C",
@@ -5951,14 +6623,19 @@
     "a_riga": 49
    },
    {
-    "titolo": "Cinghie piane",
+    "titolo": "Variatori",
     "da_riga": 50,
-    "a_riga": 59
+    "a_riga": 54
+   },
+   {
+    "titolo": "Cinghie piane",
+    "da_riga": 55,
+    "a_riga": 64
    },
    {
     "titolo": "Ruote di frizione",
-    "da_riga": 60,
-    "a_riga": 64
+    "da_riga": 65,
+    "a_riga": 69
    }
   ]
  },
@@ -6029,6 +6706,56 @@
   ]
  },
  {
+  "id": "snodi-perni-folli",
+  "lingua": "it",
+  "gemella": "rod-ends-cam-followers",
+  "titolo": "Testine a snodo e perni folli: misure, montaggio, regolazione",
+  "file": "schede/it/09-costruzione-macchine/snodi-perni-folli.md",
+  "sezione": "09 Costruzione di macchine",
+  "norme": [
+   "ISO 12240-4"
+  ],
+  "parole": [
+   "snodo",
+   "testina a snodo",
+   "snodo sferico",
+   "uniball",
+   "asta regolabile",
+   "tirante regolabile",
+   "giunto sferico",
+   "perno folle",
+   "rullo di camma",
+   "rotella con perno",
+   "KR22",
+   "cam follower",
+   "rullo di guida",
+   "disallineamento",
+   "ISO 12240"
+  ],
+  "dati": [
+   "snodi-iso12240-4.csv",
+   "perni-folli.csv"
+  ],
+  "verifica": "B",
+  "paragrafi": [
+   {
+    "titolo": "Testine a snodo e perni folli",
+    "da_riga": 12,
+    "a_riga": 15
+   },
+   {
+    "titolo": "Testine a snodo serie K, mm",
+    "da_riga": 16,
+    "a_riga": 38
+   },
+   {
+    "titolo": "Perni folli KR, mm",
+    "da_riga": 39,
+    "a_riga": 61
+   }
+  ]
+ },
+ {
   "id": "sollevamento",
   "lingua": "it",
   "gemella": "lifting",
@@ -6066,7 +6793,12 @@
    "sollevare",
    "braca a due bracci",
    "grillo",
-   "lunghezza della braca"
+   "lunghezza della braca",
+   "argano",
+   "paranco",
+   "gruppo del meccanismo",
+   "potenza di un argano",
+   "carrucola"
   ],
   "dati": [
    "golfari-din580.csv"
@@ -6094,9 +6826,14 @@
     "a_riga": 65
    },
    {
-    "titolo": "Coefficienti di utilizzazione",
+    "titolo": "Argano: fune, tamburo, motore",
     "da_riga": 66,
-    "a_riga": 77
+    "a_riga": 79
+   },
+   {
+    "titolo": "Coefficienti di utilizzazione",
+    "da_riga": 80,
+    "a_riga": 91
    }
   ]
  },
@@ -6149,6 +6886,75 @@
   ]
  },
  {
+  "id": "trasportatori",
+  "lingua": "it",
+  "gemella": "conveyors",
+  "titolo": "Trasportatori: nastri, coclee, rulliere",
+  "file": "schede/it/09-costruzione-macchine/trasportatori.md",
+  "sezione": "09 Costruzione di macchine",
+  "norme": [
+   "ISO 5048",
+   "ISO 7119"
+  ],
+  "parole": [
+   "nastro trasportatore",
+   "trasportatore",
+   "portata di un nastro",
+   "potenza di un nastro",
+   "coclea",
+   "vite trasportatrice",
+   "rulliera",
+   "rulli",
+   "trasporto di materiale",
+   "materiale sfuso",
+   "pendenza del nastro",
+   "tonnellate all'ora",
+   "belt conveyor",
+   "screw conveyor"
+  ],
+  "dati": [
+   "nastri-trasportatori.csv"
+  ],
+  "verifica": "B/C",
+  "paragrafi": [
+   {
+    "titolo": "Trasportatori",
+    "da_riga": 12,
+    "a_riga": 15
+   },
+   {
+    "titolo": "Nastro: portata",
+    "da_riga": 16,
+    "a_riga": 31
+   },
+   {
+    "titolo": "Nastro: potenza (ISO 5048)",
+    "da_riga": 32,
+    "a_riga": 45
+   },
+   {
+    "titolo": "Pendenza massima (verifica C)",
+    "da_riga": 46,
+    "a_riga": 56
+   },
+   {
+    "titolo": "Coclea (ISO 7119)",
+    "da_riga": 57,
+    "a_riga": 65
+   },
+   {
+    "titolo": "Rulliere",
+    "da_riga": 66,
+    "a_riga": 71
+   },
+   {
+    "titolo": "Sicurezza",
+    "da_riga": 72,
+    "a_riga": 74
+   }
+  ]
+ },
+ {
   "id": "tubi-recipienti",
   "lingua": "it",
   "gemella": "pipes-vessels",
@@ -6161,7 +6967,8 @@
    "EN 1092-1",
    "EN 13480-3",
    "EN 13445-3",
-   "ISO 6708"
+   "ISO 6708",
+   "ISO 4126-7"
   ],
   "parole": [
    "tubo",
@@ -6184,7 +6991,14 @@
    "aria compressa",
    "bombola",
    "serbatoio in pressione",
-   "flangia per tubo"
+   "flangia per tubo",
+   "dilatazione dei tubi",
+   "compensatore",
+   "giunto di dilatazione",
+   "lira di dilatazione",
+   "valvola di sicurezza",
+   "valvola di sfiato",
+   "sovrapressione"
   ],
   "dati": [
    "tubi-acciaio.csv",
@@ -6218,9 +7032,19 @@
     "a_riga": 97
    },
    {
-    "titolo": "Regole di sicurezza",
+    "titolo": "Dilatazione delle tubazioni",
     "da_riga": 98,
-    "a_riga": 102
+    "a_riga": 104
+   },
+   {
+    "titolo": "Valvola di sicurezza",
+    "da_riga": 105,
+    "a_riga": 111
+   },
+   {
+    "titolo": "Regole di sicurezza",
+    "da_riga": 112,
+    "a_riga": 116
    }
   ]
  },
@@ -6458,7 +7282,7 @@
    {
     "titolo": "Table",
     "da_riga": 18,
-    "a_riga": 87
+    "a_riga": 89
    }
   ]
  },
@@ -6491,7 +7315,7 @@
    {
     "titolo": "Table",
     "da_riga": 16,
-    "a_riga": 269
+    "a_riga": 280
    }
   ]
  },
@@ -6950,6 +7774,76 @@
    {
     "titolo": "Check before release",
     "da_riga": 77,
+    "a_riga": 82
+   }
+  ]
+ },
+ {
+  "id": "ergonomics",
+  "lingua": "en",
+  "gemella": "ergonomia",
+  "titolo": "Ergonomics: body sizes, forces, working heights, minimum gaps",
+  "file": "schede/en/05-drawing/ergonomics.md",
+  "sezione": "05 Drawing and design",
+  "norme": [
+   "ISO 14738",
+   "ISO 11228-1",
+   "ISO 13854",
+   "ISO 13857"
+  ],
+  "parole": [
+   "ergonomics",
+   "anthropometry",
+   "body sizes",
+   "percentile",
+   "P5",
+   "P95",
+   "working height",
+   "bench height",
+   "hand force",
+   "push force",
+   "pedal",
+   "manual lifting",
+   "maximum mass",
+   "25 kg",
+   "manual handling",
+   "room for the hand",
+   "crushing",
+   "minimum gap",
+   "access opening",
+   "NIOSH"
+  ],
+  "dati": [],
+  "verifica": "A/B",
+  "paragrafi": [
+   {
+    "titolo": "Ergonomics",
+    "da_riga": 12,
+    "a_riga": 15
+   },
+   {
+    "titolo": "Body sizes (EN 547-3, mm)",
+    "da_riga": 16,
+    "a_riga": 33
+   },
+   {
+    "titolo": "Standing working height (ISO 14738, mm)",
+    "da_riga": 34,
+    "a_riga": 43
+   },
+   {
+    "titolo": "Forces of the machine user (EN 1005-3, N)",
+    "da_riga": 44,
+    "a_riga": 59
+   },
+   {
+    "titolo": "Lifting by hand (ISO 11228-1)",
+    "da_riga": 60,
+    "a_riga": 73
+   },
+   {
+    "titolo": "Minimum gaps against crushing (ISO 13854, mm)",
+    "da_riga": 74,
     "a_riga": 82
    }
   ]
@@ -7425,6 +8319,77 @@
   ]
  },
  {
+  "id": "useful-geometry",
+  "lingua": "en",
+  "gemella": "geometria-utile",
+  "titolo": "Useful geometry: arcs, polygons, bolt circles, tangents, areas and volumes",
+  "file": "schede/en/05-drawing/useful-geometry.md",
+  "sezione": "05 Drawing and design",
+  "norme": [],
+  "parole": [
+   "arc",
+   "chord",
+   "sagitta",
+   "arc height",
+   "radius from chord and height",
+   "regular polygon",
+   "hexagon",
+   "across flats",
+   "across corners",
+   "bolt circle",
+   "equally spaced holes",
+   "hole coordinates",
+   "tangent",
+   "fillet between two lines",
+   "area",
+   "volume",
+   "frustum",
+   "spherical cap",
+   "law of cosines",
+   "Pappus",
+   "weight of a round bar"
+  ],
+  "dati": [],
+  "verifica": "A",
+  "paragrafi": [
+   {
+    "titolo": "Useful geometry",
+    "da_riga": 12,
+    "a_riga": 15
+   },
+   {
+    "titolo": "Arcs",
+    "da_riga": 16,
+    "a_riga": 29
+   },
+   {
+    "titolo": "Regular polygons",
+    "da_riga": 30,
+    "a_riga": 45
+   },
+   {
+    "titolo": "Holes on a circle",
+    "da_riga": 46,
+    "a_riga": 57
+   },
+   {
+    "titolo": "Tangents and fillets",
+    "da_riga": 58,
+    "a_riga": 70
+   },
+   {
+    "titolo": "Triangles",
+    "da_riga": 71,
+    "a_riga": 75
+   },
+   {
+    "titolo": "Areas and volumes",
+    "da_riga": 76,
+    "a_riga": 87
+   }
+  ]
+ },
+ {
   "id": "views-sections",
   "lingua": "en",
   "gemella": "viste-sezioni",
@@ -7558,6 +8523,68 @@
     "titolo": "Trade names",
     "da_riga": 71,
     "a_riga": 73
+   }
+  ]
+ },
+ {
+  "id": "choosing-a-material",
+  "lingua": "en",
+  "gemella": "scelta-materiale",
+  "titolo": "Choosing a material: lightness indices, cost, material for each part",
+  "file": "schede/en/06-materials/choosing-a-material.md",
+  "sezione": "06 Materials",
+  "norme": [],
+  "parole": [
+   "which material",
+   "material selection",
+   "material for a shaft",
+   "material for a bracket",
+   "light material",
+   "steel or aluminium",
+   "specific stiffness",
+   "Ashby index",
+   "material cost",
+   "cheap material",
+   "lightest part",
+   "alternative to steel",
+   "material for gears",
+   "material for bushings",
+   "material for the robot"
+  ],
+  "dati": [
+   "confronto-materiali.csv"
+  ],
+  "verifica": "C",
+  "paragrafi": [
+   {
+    "titolo": "Choosing a material",
+    "da_riga": 12,
+    "a_riga": 15
+   },
+   {
+    "titolo": "Direct calculation",
+    "da_riga": 16,
+    "a_riga": 21
+   },
+   {
+    "titolo": "What really matters",
+    "da_riga": 22,
+    "a_riga": 34
+   },
+   {
+    "titolo": "Mass for the same performance, steel S235 = 1",
+    "da_riga": 35,
+    "a_riga": 53
+   },
+   {
+    "titolo": "Material for the typical part",
+    "da_riga": 54,
+    "a_riga": 70
+   },
+   {
+    "titolo": "Checks before deciding",
+    "da_riga": 71,
+    "a_riga": 77
    }
   ]
  },
@@ -7728,7 +8755,16 @@
    "harden steel",
    "quench",
    "carburized layer",
-   "case depth"
+   "case depth",
+   "thermomechanical",
+   "controlled rolling",
+   "S355M",
+   "TRIP",
+   "dual phase",
+   "ausforming",
+   "heat treatment of cast iron",
+   "stress relief of castings",
+   "ADI"
   ],
   "dati": [],
   "verifica": "B/C",
@@ -7764,9 +8800,19 @@
     "a_riga": 73
    },
    {
-    "titolo": "Other materials",
+    "titolo": "Thermomechanical treatments",
     "da_riga": 74,
-    "a_riga": 78
+    "a_riga": 80
+   },
+   {
+    "titolo": "Heat treatment of cast irons",
+    "da_riga": 81,
+    "a_riga": 90
+   },
+   {
+    "titolo": "Other materials",
+    "da_riga": 91,
+    "a_riga": 95
    }
   ]
  },
@@ -7800,7 +8846,15 @@
    "blast furnace",
    "diagramma ferro carbonio",
    "when martensite forms",
-   "fast cooling"
+   "fast cooling",
+   "TTT curve",
+   "CCT curve",
+   "Bain curves",
+   "critical cooling rate",
+   "copper zinc diagram",
+   "aluminium silicon eutectic",
+   "austempering",
+   "martempering"
   ],
   "dati": [],
   "verifica": "A",
@@ -7831,14 +8885,24 @@
     "a_riga": 64
    },
    {
-    "titolo": "What the elements do",
+    "titolo": "TTT and CCT curves",
     "da_riga": 65,
-    "a_riga": 78
+    "a_riga": 72
+   },
+   {
+    "titolo": "Other useful diagrams",
+    "da_riga": 73,
+    "a_riga": 83
+   },
+   {
+    "titolo": "What the elements do",
+    "da_riga": 84,
+    "a_riga": 97
    },
    {
     "titolo": "How steel is made",
-    "da_riga": 79,
-    "a_riga": 84
+    "da_riga": 98,
+    "a_riga": 103
    }
   ]
  },
@@ -7945,7 +9009,12 @@
    "20 degrees",
    "measuring",
    "calibro",
-   "measure squareness"
+   "measure squareness",
+   "sine bar",
+   "angle measurement",
+   "three wires",
+   "pitch diameter measurement",
+   "measuring a thread"
   ],
   "dati": [],
   "verifica": "A/C",
@@ -7976,14 +9045,24 @@
     "a_riga": 50
    },
    {
-    "titolo": "Uncertainty",
+    "titolo": "Angles: sine bar",
     "da_riga": 51,
-    "a_riga": 56
+    "a_riga": 55
+   },
+   {
+    "titolo": "Threads: three-wire method",
+    "da_riga": 56,
+    "a_riga": 68
+   },
+   {
+    "titolo": "Uncertainty",
+    "da_riga": 69,
+    "a_riga": 74
    },
    {
     "titolo": "Process capability",
-    "da_riga": 57,
-    "a_riga": 68
+    "da_riga": 75,
+    "a_riga": 86
    }
   ]
  },
@@ -8133,7 +9212,9 @@
    "strength between layers",
    "anisotropy",
    "HDT",
-   "maximum temperature"
+   "maximum temperature",
+   "PLA in the sun",
+   "part softens in the sun"
   ],
   "dati": [
    "materiali-polimeri.csv"
@@ -8194,7 +9275,12 @@
    "cork",
    "felt",
    "gasket",
-   "which rubber resists oil"
+   "which rubber resists oil",
+   "concrete",
+   "C25/30",
+   "concrete base",
+   "foam",
+   "insulation"
   ],
   "dati": [],
   "verifica": "B/C",
@@ -8222,7 +9308,12 @@
    {
     "titolo": "Glass and clear sheets",
     "da_riga": 61,
-    "a_riga": 71
+    "a_riga": 72
+   },
+   {
+    "titolo": "Concrete and foams",
+    "da_riga": 73,
+    "a_riga": 82
    }
   ]
  },
@@ -8378,7 +9469,9 @@
    "EN 10083-2",
    "EN 10083-3",
    "EN 10088-3",
-   "EN 10027-1"
+   "EN 10027-1",
+   "EN 10277",
+   "EN 10346"
   ],
   "parole": [
    "steel",
@@ -8397,7 +9490,15 @@
    "tensile strength",
    "quenched and tempered",
    "cold drawn",
-   "mechanical properties of steel"
+   "mechanical properties of steel",
+   "free-cutting steel",
+   "11SMn30",
+   "free machining steel",
+   "galvanised sheet",
+   "zinc coated sheet",
+   "DX51D",
+   "S250GD",
+   "Z275"
   ],
   "dati": [
    "materiali-metallici.csv"
@@ -8425,19 +9526,29 @@
     "a_riga": 79
    },
    {
-    "titolo": "Reading the designation (EN 10027-1)",
+    "titolo": "Free-cutting steels (EN 10277)",
     "da_riga": 80,
-    "a_riga": 88
+    "a_riga": 90
+   },
+   {
+    "titolo": "Hot-dip galvanised sheet (EN 10346)",
+    "da_riga": 91,
+    "a_riga": 101
+   },
+   {
+    "titolo": "Reading the designation (EN 10027-1)",
+    "da_riga": 102,
+    "a_riga": 110
    },
    {
     "titolo": "Cross reference",
-    "da_riga": 89,
-    "a_riga": 103
+    "da_riga": 111,
+    "a_riga": 125
    },
    {
     "titolo": "Quick choice (guide, check C)",
-    "da_riga": 104,
-    "a_riga": 109
+    "da_riga": 126,
+    "a_riga": 131
    }
   ]
  },
@@ -9072,7 +10183,14 @@
    "plastic part",
    "sink marks",
    "injection",
-   "plastic wall"
+   "plastic wall",
+   "thermoforming",
+   "blow moulding",
+   "rotational moulding",
+   "compression moulding",
+   "plastic extrusion",
+   "bottle",
+   "tray"
   ],
   "dati": [
    "stampaggio-plastiche.csv"
@@ -9102,7 +10220,12 @@
    {
     "titolo": "Defects",
     "da_riga": 67,
-    "a_riga": 77
+    "a_riga": 78
+   },
+   {
+    "titolo": "Other plastic processes (check C)",
+    "da_riga": 79,
+    "a_riga": 90
    }
   ]
  },
@@ -9134,6 +10257,7 @@
    "cycle time",
    "part cost",
    "batch size",
+   "economic order quantity",
    "high speed machining",
    "tornio",
    "spindle taper",
@@ -9145,7 +10269,17 @@
    "hold the part",
    "vice",
    "chuck",
-   "hold a round bar on the mill"
+   "hold a round bar on the mill",
+   "dividing head",
+   "indexing head",
+   "band saw",
+   "sawing",
+   "cutting a bar",
+   "cut to length",
+   "saw blade teeth",
+   "saw speed",
+   "workshop safety",
+   "typical power"
   ],
   "dati": [],
   "verifica": "C",
@@ -9176,9 +10310,24 @@
     "a_riga": 57
    },
    {
-    "titolo": "Workholding",
+    "titolo": "Dividing head",
     "da_riga": 58,
-    "a_riga": 62
+    "a_riga": 66
+   },
+   {
+    "titolo": "Cutting bars and tubes: sawing",
+    "da_riga": 67,
+    "a_riga": 83
+   },
+   {
+    "titolo": "Safety at the machine",
+    "da_riga": 84,
+    "a_riga": 88
+   },
+   {
+    "titolo": "Workholding",
+    "da_riga": 89,
+    "a_riga": 93
    }
   ]
  },
@@ -9274,7 +10423,9 @@
    "taglio laser",
    "elettroerosione",
    "cut with a laser",
-   "drill hardened steel"
+   "drill hardened steel",
+   "electron beam welding",
+   "EBW"
   ],
   "dati": [],
   "verifica": "C",
@@ -9302,7 +10453,82 @@
    {
     "titolo": "Heat affected zone",
     "da_riga": 45,
-    "a_riga": 54
+    "a_riga": 55
+   },
+   {
+    "titolo": "Electron beam",
+    "da_riga": 56,
+    "a_riga": 61
+   }
+  ]
+ },
+ {
+  "id": "quality-control",
+  "lingua": "en",
+  "gemella": "controllo-qualita",
+  "titolo": "Quality control: Cpk, control charts, AQL sampling, certificates",
+  "file": "schede/en/07-technology/quality-control.md",
+  "sezione": "07 Manufacturing",
+  "norme": [
+   "ISO 2859-1",
+   "ISO 7870-2",
+   "ISO 9001"
+  ],
+  "parole": [
+   "quality",
+   "quality control",
+   "Cpk",
+   "Cp",
+   "process capability",
+   "control chart",
+   "X-bar R chart",
+   "SPC",
+   "sampling",
+   "AQL",
+   "how many parts to inspect",
+   "lot of parts",
+   "acceptance",
+   "defective parts",
+   "certificate 3.1",
+   "EN 10204",
+   "ISO 9001",
+   "first article"
+  ],
+  "dati": [
+   "campionamento-aql.csv",
+   "carte-controllo.csv"
+  ],
+  "verifica": "A/B",
+  "paragrafi": [
+   {
+    "titolo": "Quality control",
+    "da_riga": 12,
+    "a_riga": 15
+   },
+   {
+    "titolo": "Can the process do it?",
+    "da_riga": 16,
+    "a_riga": 27
+   },
+   {
+    "titolo": "X̄–R control chart (ISO 7870-2)",
+    "da_riga": 28,
+    "a_riga": 49
+   },
+   {
+    "titolo": "How many parts to inspect in a lot (ISO 2859-1)",
+    "da_riga": 50,
+    "a_riga": 77
+   },
+   {
+    "titolo": "Material certificates (EN 10204)",
+    "da_riga": 78,
+    "a_riga": 88
+   },
+   {
+    "titolo": "ISO 9001",
+    "da_riga": 89,
+    "a_riga": 95
    }
   ]
  },
@@ -9337,7 +10563,12 @@
    "piegatura",
    "force to bend",
    "crack on the bend",
-   "hole near the bend"
+   "hole near the bend",
+   "springback",
+   "plate rolling",
+   "three-roll bending",
+   "rolling a cylinder",
+   "metal spinning"
   ],
   "dati": [],
   "verifica": "B/C",
@@ -9355,22 +10586,32 @@
    {
     "titolo": "Die, flange and force, 90° air bend",
     "da_riga": 31,
-    "a_riga": 57
+    "a_riga": 47
+   },
+   {
+    "titolo": "Minimum bend radius (check C)",
+    "da_riga": 48,
+    "a_riga": 59
    },
    {
     "titolo": "Design rules",
-    "da_riga": 58,
-    "a_riga": 65
+    "da_riga": 60,
+    "a_riga": 67
    },
    {
     "titolo": "Blanking and punching",
-    "da_riga": 66,
-    "a_riga": 74
+    "da_riga": 68,
+    "a_riga": 76
    },
    {
     "titolo": "Deep drawing",
-    "da_riga": 75,
-    "a_riga": 84
+    "da_riga": 77,
+    "a_riga": 87
+   },
+   {
+    "titolo": "Springback and plate rolling",
+    "da_riga": 88,
+    "a_riga": 94
    }
   ]
  },
@@ -9482,7 +10723,12 @@
    "point load",
    "propped cantilever",
    "sag",
-   "how much it bends"
+   "how much it bends",
+   "Castigliano",
+   "strain energy",
+   "L bracket",
+   "deflection of a frame",
+   "L-shaped arm"
   ],
   "dati": [],
   "verifica": "A",
@@ -9503,14 +10749,19 @@
     "a_riga": 46
    },
    {
-    "titolo": "Example",
+    "titolo": "Strain energy and Castigliano",
     "da_riga": 47,
-    "a_riga": 51
+    "a_riga": 59
+   },
+   {
+    "titolo": "Example",
+    "da_riga": 60,
+    "a_riga": 64
    },
    {
     "titolo": "Limits of validity",
-    "da_riga": 52,
-    "a_riga": 59
+    "da_riga": 65,
+    "a_riga": 72
    }
   ]
  },
@@ -9531,7 +10782,9 @@
    "effective length",
    "critical load",
    "compression member",
-   "strut"
+   "strut",
+   "slender bar",
+   "compressed bar"
   ],
   "dati": [],
   "verifica": "A",
@@ -9583,7 +10836,11 @@
    "elbow motor",
    "shoulder motor",
    "stop a mass",
-   "inertia of a pulley"
+   "inertia of a pulley",
+   "centrifugal governor",
+   "Watt governor",
+   "steady state machine",
+   "driving and resisting work"
   ],
   "dati": [],
   "verifica": "A/B",
@@ -9614,14 +10871,19 @@
     "a_riga": 70
    },
    {
-    "titolo": "Impacts and stops",
+    "titolo": "Machine in steady motion",
     "da_riga": 71,
     "a_riga": 76
    },
    {
-    "titolo": "Example",
+    "titolo": "Impacts and stops",
     "da_riga": 77,
-    "a_riga": 79
+    "a_riga": 82
+   },
+   {
+    "titolo": "Example",
+    "da_riga": 83,
+    "a_riga": 85
    }
   ]
  },
@@ -9975,7 +11237,9 @@
    "torsion",
    "radius of gyration",
    "parallel axis theorem",
-   "hollow section"
+   "hollow section",
+   "square tube",
+   "stiffness of a tube"
   ],
   "dati": [],
   "verifica": "A",
@@ -10023,7 +11287,11 @@
    "static moment",
    "hold the arm still",
    "torque at rest",
-   "does it tip over"
+   "does it tip over",
+   "virtual work",
+   "toggle",
+   "toggle clamp",
+   "mechanical advantage"
   ],
   "dati": [],
   "verifica": "A",
@@ -10054,9 +11322,14 @@
     "a_riga": 66
    },
    {
-    "titolo": "Tipping and robot joints",
+    "titolo": "Virtual work",
     "da_riga": 67,
-    "a_riga": 72
+    "a_riga": 73
+   },
+   {
+    "titolo": "Tipping and robot joints",
+    "da_riga": 74,
+    "a_riga": 79
    }
   ]
  },
@@ -10082,7 +11355,14 @@
    "bending",
    "stress",
    "combined stress",
-   "will it break"
+   "will it break",
+   "Mohr's circle",
+   "principal stresses",
+   "biaxial bending",
+   "combined bending and torsion",
+   "core of a section",
+   "eccentric load",
+   "combined loads"
   ],
   "dati": [],
   "verifica": "A/C",
@@ -10113,9 +11393,19 @@
     "a_riga": 60
    },
    {
-    "titolo": "Fatigue and other failures",
+    "titolo": "Mohr's circle",
     "da_riga": 61,
-    "a_riga": 66
+    "a_riga": 69
+   },
+   {
+    "titolo": "Combined loads",
+    "da_riga": 70,
+    "a_riga": 81
+   },
+   {
+    "titolo": "Fatigue and other failures",
+    "da_riga": 82,
+    "a_riga": 87
    }
   ]
  },
@@ -10413,7 +11703,13 @@
    "frizione",
    "hold without power",
    "parking brake",
-   "electromagnetic brake"
+   "electromagnetic brake",
+   "torque limiter",
+   "overload",
+   "shear pin",
+   "one-way clutch",
+   "backstop",
+   "safety coupling"
   ],
   "dati": [
    "materiali-freni.csv"
@@ -10441,9 +11737,14 @@
     "a_riga": 55
    },
    {
-    "titolo": "Safety",
+    "titolo": "Overload protection",
     "da_riga": 56,
-    "a_riga": 58
+    "a_riga": 67
+   },
+   {
+    "titolo": "Safety",
+    "da_riga": 68,
+    "a_riga": 70
    }
   ]
  },
@@ -10590,7 +11891,12 @@
    "flat belt",
    "friction wheels",
    "ratio per stage",
-   "zero backlash reducer"
+   "zero backlash reducer",
+   "variator",
+   "variable speed",
+   "CVT",
+   "speed control",
+   "inverter"
   ],
   "dati": [],
   "verifica": "B/C",
@@ -10611,14 +11917,19 @@
     "a_riga": 49
    },
    {
-    "titolo": "Flat belts",
+    "titolo": "Variable speed drives",
     "da_riga": 50,
-    "a_riga": 59
+    "a_riga": 54
+   },
+   {
+    "titolo": "Flat belts",
+    "da_riga": 55,
+    "a_riga": 64
    },
    {
     "titolo": "Friction wheels",
-    "da_riga": 60,
-    "a_riga": 64
+    "da_riga": 65,
+    "a_riga": 69
    }
   ]
  },
@@ -10720,6 +12031,73 @@
     "titolo": "Practical rules (check C)",
     "da_riga": 41,
     "a_riga": 46
+   }
+  ]
+ },
+ {
+  "id": "conveyors",
+  "lingua": "en",
+  "gemella": "trasportatori",
+  "titolo": "Conveyors: belts, screws, roller tracks",
+  "file": "schede/en/09-machine-elements/conveyors.md",
+  "sezione": "09 Machine elements",
+  "norme": [
+   "ISO 5048",
+   "ISO 7119"
+  ],
+  "parole": [
+   "belt conveyor",
+   "conveyor",
+   "conveyor capacity",
+   "conveyor power",
+   "screw conveyor",
+   "auger",
+   "roller conveyor",
+   "rollers",
+   "bulk material",
+   "belt slope",
+   "tonnes per hour",
+   "handling"
+  ],
+  "dati": [
+   "nastri-trasportatori.csv"
+  ],
+  "verifica": "B/C",
+  "paragrafi": [
+   {
+    "titolo": "Conveyors",
+    "da_riga": 12,
+    "a_riga": 15
+   },
+   {
+    "titolo": "Belt: flow",
+    "da_riga": 16,
+    "a_riga": 31
+   },
+   {
+    "titolo": "Belt: power (ISO 5048)",
+    "da_riga": 32,
+    "a_riga": 45
+   },
+   {
+    "titolo": "Maximum slope (check C)",
+    "da_riga": 46,
+    "a_riga": 56
+   },
+   {
+    "titolo": "Screw (ISO 7119)",
+    "da_riga": 57,
+    "a_riga": 65
+   },
+   {
+    "titolo": "Roller tracks",
+    "da_riga": 66,
+    "a_riga": 71
+   },
+   {
+    "titolo": "Safety",
+    "da_riga": 72,
+    "a_riga": 74
    }
   ]
  },
@@ -11130,6 +12508,78 @@
   ]
  },
  {
+  "id": "inch-threads",
+  "lingua": "en",
+  "gemella": "filettature-pollici",
+  "titolo": "Inch threads UNC and UNF: pitch, tap drill, clearance hole, screw grades",
+  "file": "schede/en/09-machine-elements/inch-threads.md",
+  "sezione": "09 Machine elements",
+  "norme": [
+   "ASME B1.1",
+   "ASME B18.2.8",
+   "ISO 1222"
+  ],
+  "parole": [
+   "UNC",
+   "UNF",
+   "inch screw",
+   "American thread",
+   "1/4-20",
+   "quarter inch",
+   "3/8-16",
+   "10-32",
+   "6-32",
+   "4-40",
+   "tripod screw",
+   "camera thread",
+   "PC case screw",
+   "tpi",
+   "threads per inch",
+   "Whitworth",
+   "BSW",
+   "grade 5",
+   "grade 8",
+   "SAE J429",
+   "1/4-20 tap drill"
+  ],
+  "dati": [
+   "filettature-pollici.csv"
+  ],
+  "verifica": "A",
+  "paragrafi": [
+   {
+    "titolo": "Inch threads UNC and UNF",
+    "da_riga": 12,
+    "a_riga": 15
+   },
+   {
+    "titolo": "Reading the designation",
+    "da_riga": 16,
+    "a_riga": 21
+   },
+   {
+    "titolo": "Sizes, mm",
+    "da_riga": 22,
+    "a_riga": 60
+   },
+   {
+    "titolo": "Where you meet them",
+    "da_riga": 61,
+    "a_riga": 72
+   },
+   {
+    "titolo": "Dangerous mix-ups",
+    "da_riga": 73,
+    "a_riga": 83
+   },
+   {
+    "titolo": "Screw grades (SAE J429)",
+    "da_riga": 84,
+    "a_riga": 92
+   }
+  ]
+ },
+ {
   "id": "lead-screws",
   "lingua": "en",
   "gemella": "viti-trapezie",
@@ -11224,7 +12674,12 @@
    "crane rope",
    "rigging",
    "two-leg sling",
-   "sling length"
+   "sling length",
+   "hoist",
+   "winch",
+   "mechanism group",
+   "hoist power",
+   "pulley block"
   ],
   "dati": [
    "golfari-din580.csv"
@@ -11252,9 +12707,14 @@
     "a_riga": 65
    },
    {
-    "titolo": "Working coefficients",
+    "titolo": "Hoist: rope, drum, motor",
     "da_riga": 66,
-    "a_riga": 77
+    "a_riga": 79
+   },
+   {
+    "titolo": "Working coefficients",
+    "da_riga": 80,
+    "a_riga": 91
    }
   ]
  },
@@ -11581,6 +13041,80 @@
   ]
  },
  {
+  "id": "operating-elements",
+  "lingua": "en",
+  "gemella": "organi-manovra",
+  "titolo": "Operating elements: knobs, ball knobs, knurled screws, handwheels",
+  "file": "schede/en/09-machine-elements/operating-elements.md",
+  "sezione": "09 Machine elements",
+  "norme": [
+   "DIN 319",
+   "DIN 6336",
+   "DIN 464",
+   "DIN 950"
+  ],
+  "parole": [
+   "knob",
+   "star knob",
+   "star grip",
+   "ball knob",
+   "handle",
+   "handwheel",
+   "knurled screw",
+   "thumb screw",
+   "tighten without a key",
+   "hand tightening",
+   "DIN 319",
+   "DIN 6336",
+   "DIN 464",
+   "DIN 950",
+   "crank",
+   "lever",
+   "direction of rotation"
+  ],
+  "dati": [
+   "organi-manovra.csv"
+  ],
+  "verifica": "B",
+  "paragrafi": [
+   {
+    "titolo": "Operating elements",
+    "da_riga": 12,
+    "a_riga": 15
+   },
+   {
+    "titolo": "Which one",
+    "da_riga": 16,
+    "a_riga": 26
+   },
+   {
+    "titolo": "Ball knobs DIN 319, form C, mm",
+    "da_riga": 27,
+    "a_riga": 39
+   },
+   {
+    "titolo": "Star knobs DIN 6336, mm",
+    "da_riga": 40,
+    "a_riga": 51
+   },
+   {
+    "titolo": "High knurled screws DIN 464, mm",
+    "da_riga": 52,
+    "a_riga": 66
+   },
+   {
+    "titolo": "Handwheels DIN 950, mm",
+    "da_riga": 67,
+    "a_riga": 79
+   },
+   {
+    "titolo": "Design rules",
+    "da_riga": 80,
+    "a_riga": 86
+   }
+  ]
+ },
+ {
   "id": "other-springs",
   "lingua": "en",
   "gemella": "molle-altre",
@@ -11735,7 +13269,9 @@
    "rivetto",
    "glue two parts",
    "glue tubes",
-   "riveting"
+   "riveting",
+   "double shear",
+   "pin in shear"
   ],
   "dati": [
    "rivetti-iso15977.csv"
@@ -11882,7 +13418,8 @@
    "EN 1092-1",
    "EN 13480-3",
    "EN 13445-3",
-   "ISO 6708"
+   "ISO 6708",
+   "ISO 4126-7"
   ],
   "parole": [
    "pipe",
@@ -11904,7 +13441,14 @@
    "compressed air",
    "gas bottle",
    "air receiver",
-   "pipe flange"
+   "pipe flange",
+   "pipe expansion",
+   "expansion joint",
+   "expansion loop",
+   "bellows",
+   "safety valve",
+   "relief valve",
+   "overpressure"
   ],
   "dati": [
    "tubi-acciaio.csv",
@@ -11938,9 +13482,19 @@
     "a_riga": 97
    },
    {
-    "titolo": "Safety rules",
+    "titolo": "Pipe expansion",
     "da_riga": 98,
-    "a_riga": 102
+    "a_riga": 104
+   },
+   {
+    "titolo": "Safety valve",
+    "da_riga": 105,
+    "a_riga": 111
+   },
+   {
+    "titolo": "Safety rules",
+    "da_riga": 112,
+    "a_riga": 116
    }
   ]
  },
@@ -12123,6 +13677,54 @@
   ]
  },
  {
+  "id": "rod-ends-cam-followers",
+  "lingua": "en",
+  "gemella": "snodi-perni-folli",
+  "titolo": "Rod ends and cam followers: sizes, mounting, adjustment",
+  "file": "schede/en/09-machine-elements/rod-ends-cam-followers.md",
+  "sezione": "09 Machine elements",
+  "norme": [
+   "ISO 12240-4"
+  ],
+  "parole": [
+   "rod end",
+   "heim joint",
+   "ball joint",
+   "spherical bearing",
+   "adjustable rod",
+   "tie rod",
+   "cam follower",
+   "track roller",
+   "stud type roller",
+   "KR22",
+   "guide roller",
+   "misalignment",
+   "ISO 12240"
+  ],
+  "dati": [
+   "snodi-iso12240-4.csv",
+   "perni-folli.csv"
+  ],
+  "verifica": "B",
+  "paragrafi": [
+   {
+    "titolo": "Rod ends and cam followers",
+    "da_riga": 12,
+    "a_riga": 15
+   },
+   {
+    "titolo": "Rod ends series K, mm",
+    "da_riga": 16,
+    "a_riga": 38
+   },
+   {
+    "titolo": "Cam followers KR, mm",
+    "da_riga": 39,
+    "a_riga": 61
+   }
+  ]
+ },
+ {
   "id": "roller-chains",
   "lingua": "en",
   "gemella": "catene",
@@ -12151,7 +13753,9 @@
    "noisy chain",
    "slack chain",
    "sprocket teeth",
-   "chain tensioner"
+   "chain tensioner",
+   "silent chain",
+   "inverted tooth chain"
   ],
   "dati": [
    "catene-iso606.csv"
@@ -12181,7 +13785,12 @@
    {
     "titolo": "Practical rules (check C)",
     "da_riga": 70,
-    "a_riga": 76
+    "a_riga": 77
+   },
+   {
+    "titolo": "Silent chains",
+    "da_riga": 78,
+    "a_riga": 80
    }
   ]
  },
@@ -12348,7 +13957,8 @@
   "norme": [
    "ISO 6194-1",
    "DIN 3760",
-   "DIN 3761-1"
+   "DIN 3761-1",
+   "EN 12756"
   ],
   "parole": [
    "oil seal",
@@ -12362,7 +13972,13 @@
    "FKM",
    "seal housing",
    "paraolio",
-   "oil leaks from the shaft"
+   "oil leaks from the shaft",
+   "gland packing",
+   "stuffing box",
+   "mechanical seal",
+   "face seal",
+   "leaking pump",
+   "EN 12756"
   ],
   "dati": [
    "paraolio.csv"
@@ -12397,7 +14013,17 @@
    {
     "titolo": "Other seals",
     "da_riga": 106,
-    "a_riga": 111
+    "a_riga": 112
+   },
+   {
+    "titolo": "Packed gland (check C)",
+    "da_riga": 113,
+    "a_riga": 118
+   },
+   {
+    "titolo": "Mechanical seals (EN 12756)",
+    "da_riga": 119,
+    "a_riga": 128
    }
   ]
  },
@@ -12435,17 +14061,17 @@
    {
     "titolo": "Formulas",
     "da_riga": 16,
-    "a_riga": 27
+    "a_riga": 28
    },
    {
     "titolo": "Caution",
-    "da_riga": 28,
-    "a_riga": 34
+    "da_riga": 29,
+    "a_riga": 35
    },
    {
     "titolo": "Example",
-    "da_riga": 35,
-    "a_riga": 37
+    "da_riga": 36,
+    "a_riga": 38
    }
   ]
  },
@@ -12474,7 +14100,11 @@
    "Woodruff key",
    "scanalato",
    "key is not enough",
-   "shaft that slides and carries torque"
+   "shaft that slides and carries torque",
+   "Hirth",
+   "Hirth coupling",
+   "face spline",
+   "face gear coupling"
   ],
   "dati": [
    "scanalati-iso14.csv"
@@ -12502,9 +14132,14 @@
     "a_riga": 85
    },
    {
-    "titolo": "Which connection to choose",
+    "titolo": "Hirth couplings",
     "da_riga": 86,
-    "a_riga": 96
+    "a_riga": 91
+   },
+   {
+    "titolo": "Which connection to choose",
+    "da_riga": 92,
+    "a_riga": 102
    }
   ]
  },

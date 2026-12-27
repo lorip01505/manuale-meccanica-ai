@@ -4,7 +4,7 @@ it: statica
 title: Statics: equilibrium, supports, centroids, simple machines
 section: 08 Mechanics
 standards: []
-keywords: [statics, equilibrium, supports, reactions, pin, roller, fixed end, centroid, centre of gravity, lever, pulley, hoist, inclined plane, tipping, static moment, hold the arm still, torque at rest, does it tip over]
+keywords: [statics, equilibrium, supports, reactions, pin, roller, fixed end, centroid, centre of gravity, lever, pulley, hoist, inclined plane, tipping, static moment, hold the arm still, torque at rest, does it tip over, virtual work, toggle, toggle clamp, mechanical advantage]
 data: []
 check: A
 sources: [F00]
@@ -63,6 +63,13 @@ Composite shape: x = Σ(Aᵢ·xᵢ) / ΣAᵢ; holes are subtracted. For weights 
 | toggle, angle α from the pin line | 2·Q·tan α |
 
 - Wedge and screw: see [lead screws](../09-machine-elements/lead-screws.md) and [friction](friction-efficiency.md).
+
+## Virtual work
+
+In a machine without friction work in equals work out: F1·s1 = F2·s2, torque · angle included. Just compare how far the two points move.
+
+- Screw: F = 2·π·T·η/lead. Hoist with n falls: F = Q/(n·η).
+- Toggle, two equal links at angle α to the line of force: F = P/(2·tan α). At 5° the push is multiplied by 5.7, at 1° by 29: that is why toggle clamps lock.
 
 ## Tipping and robot joints
 

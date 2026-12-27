@@ -51,7 +51,7 @@ sources: [F129, F130, F00]
 | nitriding | 5–10 µm | +0.015 mm |
 
 - H7 hole to be hard anodized 50 µm: machine it 0.05 mm larger, or mask it.
-- M6 thread with 8 µm zinc: the pitch diameter grows by 4 times the thickness, 0.032 mm: position g or looser is needed (6g has 26 µm).
+- Threads: the pitch diameter grows by 4 times the thickness. An M6 6g screw has 26 µm of room, so 6 µm of zinc at most; for 8 µm (32 µm on the pitch diameter) a looser position is needed, f or e.
 
 ## Corrosivity of the environment (ISO 9223)
 

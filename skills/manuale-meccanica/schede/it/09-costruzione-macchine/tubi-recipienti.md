@@ -3,11 +3,11 @@ id: tubi-recipienti
 en: pipes-vessels
 titolo: Tubi, flange e recipienti in pressione
 sezione: 09 Costruzione di macchine
-norme: [ISO 4200, EN 10255, EN 1092-1, EN 13480-3, EN 13445-3, ISO 6708]
-parole: [tubo, tubi, tubazione, DN, PN, schedula, flangia, PN16, recipiente in pressione, serbatoio, spessore del tubo, PED, velocità nei tubi, pipe, pressure vessel, fondo bombato, DN50, aria compressa, bombola, serbatoio in pressione, flangia per tubo]
+norme: [ISO 4200, EN 10255, EN 1092-1, EN 13480-3, EN 13445-3, ISO 6708, ISO 4126-7]
+parole: [tubo, tubi, tubazione, DN, PN, schedula, flangia, PN16, recipiente in pressione, serbatoio, spessore del tubo, PED, velocità nei tubi, pipe, pressure vessel, fondo bombato, DN50, aria compressa, bombola, serbatoio in pressione, flangia per tubo, dilatazione dei tubi, compensatore, giunto di dilatazione, lira di dilatazione, valvola di sicurezza, valvola di sfiato, sovrapressione]
 dati: [tubi-acciaio.csv, flange-pn16.csv]
 verifica: A/B
-fonti: [F19, F92, F101, F00]
+fonti: [F19, F92, F101, F00, F182]
 ---
 # Tubi, flange e recipienti in pressione
 
@@ -94,6 +94,20 @@ Calcolo diretto: `python manuale.py calcola tubo pressione=16 D=114.3 s=3.6 Re=2
 | olio idraulico, aspirazione | 0,5–1,2 |
 
 Diametro interno: d = 18,8·√(Q / v), con Q in m³/h, v in m/s, d in mm.
+
+## Dilatazione delle tubazioni
+
+- Acciaio 1,2 mm per metro ogni 100 °C, inox austenitico 1,7. Calcolo: `python manuale.py calcola dilatazione L=10000 dT=100`
+- Una curva assorbe la dilatazione se il tratto libero dopo la curva è lungo L = √(3·E·D·ΔL/σ). Acciaio con σ 100 MPa: L = 79·√(D·ΔL).
+- Esempio: DN 50 (D 60,3), 10 m, 100 °C: ΔL 12 mm, tratto libero 2,1 m.
+- Il compensatore a soffietto spinge sui punti fissi con pressione · area: DN 100 a 10 bar, circa 10 kN. Servono guide e ancoraggi veri.
+
+## Valvola di sicurezza
+
+- Tarata non sopra la pressione massima ammissibile PS; mentre scarica la pressione non deve superare 1,1·PS (PED). Nessun rubinetto tra recipiente e valvola.
+- Sezione minima per gas (ISO 4126-7): A = Qm·√(Z·T/M) / (C·p0·Kdr), con A in mm², Qm in kg/h, T in K, M in kg/kmol, p0 in bar assoluti; C = 2,70 per aria.
+- Esempio: aria 500 kg/h, PS 10 bar, p0 = 12 bar, 293 K, Kdr 0,7 → 70 mm², passaggio Ø 9,5.
+- Solo valvole marcate CE con la portata dichiarata; mai costruirla o ritararla da sé.
 
 ## Regole di sicurezza
 

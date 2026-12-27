@@ -4,10 +4,10 @@ en: roller-chains
 titolo: Catene a rulli ISO 606: misure, pignoni, scelta
 sezione: 09 Costruzione di macchine
 norme: [ISO 606, ISO 10823, DIN 8187-1, DIN 8188-1]
-parole: [catena a rulli, catena, pignone, corona, passo della catena, 08B, 10B, ANSI 40, maglie, interasse, trasmissione a catena, roller chain, sprocket, la catena fa rumore, catena lenta, denti del pignone, tendicatena]
+parole: [catena a rulli, catena, pignone, corona, passo della catena, 08B, 10B, ANSI 40, maglie, interasse, trasmissione a catena, roller chain, sprocket, la catena fa rumore, catena lenta, denti del pignone, tendicatena, catena silenziosa, catena dentata, catena morse]
 dati: [catene-iso606.csv]
 verifica: A/C
-fonti: [F71, F72]
+fonti: [F71, F72, F184]
 ---
 # Catene a rulli
 
@@ -74,3 +74,7 @@ Calcolo diretto: `python manuale.py calcola catena sigla=08B z1=19 z2=38 C=500 n
 - Avvolgimento sul pignone: 120° o più, almeno 6 denti in presa.
 - Ramo teso in alto negli azionamenti orizzontali. Rendimento circa 98 %.
 - Lubrificazione: a mano sotto 0,5 m/s, a goccia fino a 1,5, a bagno fino a 8, a circolazione oltre.
+
+## Catene silenziose
+
+Piastre dentate che ingranano come una ruota: fino a 30–50 m/s, rendimento fino a 0,99, pignone da almeno 17–21 denti. Poco rumore, ma più larghe e più care di una catena a rulli. Usi: distribuzione dei motori, mandrini.
