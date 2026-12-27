@@ -214,7 +214,7 @@ LETTERE = "js|JS|za|zb|zc|ZA|ZB|ZC|[cdefghjkmnprstuvxyzCDEFGHJKMNPRSTUVXYZ]"
 CLASSE = rf"(?:{LETTERE})(?:1[0-8]|[1-9])"
 DUE_CLASSI = rf"(?P<prima>{CLASSE})(?![\w.])(?:\s?/\s?(?P<seconda>{CLASSE})(?![\w.]))?"
 MISURA_CLASSE = re.compile(
-    rf"(?<![\w.,/-])Ø?\s?(?P<misura>\d{{1,3}}(?:\.\d{{1,3}})?)\s?(?:mm\s?)?"
+    rf"(?<![\w.,/-])Ø?\s?(?P<misura>\d{{1,3}}(?:\.\d{{1,3}})?)(?!x)\s?(?:mm\s?)?"  # 5x5 è una linguetta, non la classe x5
     rf"(?:[(:]\s?)?(?:con |in |toll\w*\.? |tolerance |foro |albero |hole |shaft |bore |class\w* )*{DUE_CLASSI}"
 )
 CLASSE_MISURA = re.compile(

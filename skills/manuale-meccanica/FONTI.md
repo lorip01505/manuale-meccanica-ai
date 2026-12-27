@@ -73,6 +73,10 @@ Ogni scheda cita le fonti con il codice F. I testi delle schede sono originali; 
 | F64 | [Rastahl, Hardness converter](https://www.rastahl.com/en/tools/hardness-converter) | confronto delle durezze | – |
 | F65 | [Axomek, Fits and press fits](https://axomek.com/guides/theory/fits/) | esempio di forzamento DIN 7190 | – |
 | F66 | [eAssistant, Interference fits](https://www.eassistant.eu/fileadmin/dokumente/eassistant/etc/HTMLHandbuch/en/eAssistantHandbch15.html) | attrito e rugosità nei forzamenti | – |
+| F67 | [NTN, Ball and Roller Bearings, CAT. No. 2203/E](https://www.ntnglobal.com/en/products/catalog/pdf/2203E.pdf), tab. 14.3 e pag. B-22–B-48 | smussi dei cuscinetti, spallamenti, controllo di tutte le dimensioni | © produttore, solo dati |
+| F68 | [URB, Deep groove ball bearings](https://www.urbgroup.com/wp-content/uploads/2024/12/Deep-Grove-ball-bearing.pdf), tab. 6 | spallamenti e raccordi (DIN 5418), confronto degli smussi | © produttore, solo dati; refuso noto: 16006 smusso 3 |
+| F69 | [DIN, anteprima di DIN Handbook 193](https://api.pageplace.de/preview/DT0400.9783410274964_A35868027/preview-9783410274964_A35868027.pdf), DIN 76-1:2016-08 | confronto della profondità dei fori ciechi | © DIN, solo confronto |
+| F70 | [din-76-undercuts](https://github.com/zencnc/din-76-undercuts) (DIN 76-1:2025-10) | profondità dei fori ciechi filettati | MIT |
 
 ## Attribuzioni richieste dalle licenze
 

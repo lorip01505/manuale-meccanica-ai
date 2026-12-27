@@ -4,10 +4,10 @@ it: cuscinetti
 title: Deep groove ball bearings: dimensions, life, seats
 section: 09 Machine elements
 standards: [ISO 15, ISO 281, ISO 76, ISO 492, ISO 5753-1]
-keywords: [bearing, ball bearing, deep groove, 608, 6204, 6804, 61804, bearing life, L10, dynamic load rating, bearing seat, shaft tolerance for bearing, housing tolerance for bearing, 2RS, ZZ]
-data: [cuscinetti-radiali-sfere.csv]
+keywords: [bearing, ball bearing, deep groove, 608, 6204, 6804, 61804, bearing life, L10, dynamic load rating, bearing seat, shaft tolerance for bearing, housing tolerance for bearing, 2RS, ZZ, shoulder, fillet radius, abutment]
+data: [cuscinetti-radiali-sfere.csv, spallamenti-cuscinetti.csv]
 check: A/B/C
-sources: [F03, F14, F15, F19]
+sources: [F03, F14, F15, F19, F67, F68]
 ---
 # Deep groove ball bearings
 
@@ -138,6 +138,31 @@ ISO 281:2007 is under revision: the draft ISO/DIS 281 exists.
 | rotating outer ring, light load | g6 or h6 | M7 |
 
 Values in mm: `python manuale.py fit 20 k5`. In workshop practice k6 instead of k5 is common: it reduces the internal clearance more, consider C3.
+
+## Shoulders and fillets (DIN 5418, F67 and F68)
+
+`python manuale.py cad bearing-seat 6204` works everything out for a designation. rs min is the bearing chamfer, column `rs_min_mm` of the CSV.
+
+<!-- tabella: spallamenti-cuscinetti.csv | chamfer rs min=rs_min_mm; fillet ra max=ra_max_mm; shoulder height h min=h_min_mm -->
+| chamfer rs min | fillet ra max | shoulder height h min |
+|---|---|---|
+| 0.15 | 0.15 | 0.7 |
+| 0.2 | 0.2 | 0.9 |
+| 0.3 | 0.3 | 1.2 |
+| 0.6 | 0.6 | 2.1 |
+| 1 | 1 | 2.8 |
+| 1.1 | 1 | 3.5 |
+| 1.5 | 1.5 | 4.5 |
+| 2 | 2 | 5.5 |
+| 2.1 | 2 | 6 |
+| 3 | 2.5 | 7 |
+| 4 | 3 | 8.5 |
+<!-- /tabella -->
+
+- Shaft: shoulder Ø ≥ d + 2·h. Housing: shoulder bore Ø ≤ D − 2·h.
+- h is for series 60, 62 and 63; for the thin series 618, 619 and 160 it can be 0.2–1.1 mm less. NTN values differ by 0.5 mm at most.
+- The fillet of the part must be smaller than the bearing chamfer, otherwise the ring does not seat.
+- A much higher shoulder touches cage and shields and leaves no grip for a puller.
 
 ## Common suffixes
 

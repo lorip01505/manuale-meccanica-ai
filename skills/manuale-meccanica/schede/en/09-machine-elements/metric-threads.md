@@ -4,10 +4,10 @@ it: filettature-metriche
 title: ISO metric threads: pitch, tap drill, stress area, engagement
 section: 09 Machine elements
 standards: [ISO 68-1, ISO 261, ISO 262, ISO 724, ISO 965-1, ISO 273]
-keywords: [thread, metric thread, pitch, coarse pitch, fine pitch, tap drill, tapping, tap, tensile stress area, As, M3, M8, 6H, 6g, thread engagement, thread depth, tapped hole, blind hole, drill bit, drill size, minimum depth, how deep]
-data: [filettature-metriche.csv]
+keywords: [thread, metric thread, pitch, coarse pitch, fine pitch, tap drill, tapping, tap, tensile stress area, As, M3, M8, 6H, 6g, thread engagement, thread depth, tapped hole, blind hole, drill bit, drill size, minimum depth, how deep, blind hole depth, DIN 76]
+data: [filettature-metriche.csv, fori-ciechi-din76.csv]
 check: A
-sources: [F13, F15, F16, F19]
+sources: [F13, F15, F16, F19, F69, F70]
 ---
 # ISO metric threads
 
@@ -72,6 +72,30 @@ Up to M48 in `dati/filettature-metriche.csv`.
 - d2 = d − 0.6495·P; d3 = d − 1.2269·P (screw root); D1 = d − 1.0825·P (nut minor diameter).
 - Tensile stress area As = π/4 · ((d2 + d3) / 2)². Tension: σ = F / As.
 - Usual tolerance: 6g screw, 6H nut. On a drawing: `M8 – 6H`, fine pitch `M8×1 – 6H`.
+
+## Blind tapped hole (DIN 76-1, F69 and F70)
+
+The tap does not thread down to the bottom: tap drill depth ≥ full thread + e1. Entry chamfer 120°, diameter from 1 to 1.05·d. All at once: `python manuale.py cad tapped-hole M5 aluminium`.
+
+<!-- tabella: fori-ciechi-din76.csv | pitch P=P_mm; e1=e1_mm | P_mm<=3 -->
+| pitch P | e1 |
+|---|---|
+| 0.35 | 2.1 |
+| 0.4 | 2.3 |
+| 0.45 | 2.6 |
+| 0.5 | 2.8 |
+| 0.6 | 3.4 |
+| 0.7 | 3.8 |
+| 0.75 | 4 |
+| 0.8 | 4.2 |
+| 1 | 5.1 |
+| 1.25 | 6.2 |
+| 1.5 | 7.3 |
+| 1.75 | 8.3 |
+| 2 | 9.3 |
+| 2.5 | 11.2 |
+| 3 | 13.1 |
+<!-- /tabella -->
 
 ## Minimum engagement length (guide, check C, F15)
 

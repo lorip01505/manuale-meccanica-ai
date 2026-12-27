@@ -160,6 +160,9 @@ MODELLI_COMANDI = (
     (r"\b((?:JS|[C-HJKMNPR-Z])\d{1,2}\s*/\s*(?:js|[c-hjkmnpr-z])\d{1,2})\s*(?:per|su|a|at|for|on|di|of|da)?\s*Ø?\s*(\d+(?:[.,]\d+)?)\b", "tolleranza {1} {0}", "fit {1} {0}"),
     # 20x2.5 e 40x20 sono misure, non la classe x: la lettera x vale solo se staccata dal numero.
     (r"(?:^|[\sØ])(\d+(?:[.,]\d+)?)(?!x)\s*(?:mm\s*)?((?:JS|js|[C-HJKNPR-Z]|[c-hjkmnpr-z])\d{1,2})\b(?![.,/]\d)", "tolleranza {0} {1}", "fit {0} {1}"),
+    (r"(?i)\b(?:sed[ei]|alloggiament\w+|spallament\w+|seats?|housings?|shoulders?)\b\D*(6\d{2,4}|16\d{3}|61[89]/\d+)\b", "cad sede-cuscinetto {0}", "cad bearing-seat {0}"),
+    (r"(?i)\b(6\d{2,4}|16\d{3}|61[89]/\d+)\b\D*\b(?:sed[ei]|alloggiament\w+|spallament\w+|seats?|housings?|shoulders?)\b", "cad sede-cuscinetto {0}", "cad bearing-seat {0}"),
+    (r"(?i)\b(?:for[oi] ciec\w+|blind (?:tapped )?holes?)\D*(M\d+(?:[.,]\d+)?(?:[x×]\d+(?:[.,]\d+)?)?)", "cad foro-filettato {0}", "cad tapped-hole {0}"),
     (r"(?i)\b(?:cuscinett\w*|bearings?)\D*(\d{3,5}|61[89]/\d+)\b", "cuscinetto {0}", "bearing {0}"),
     (r"\b(IPE|HEA|HEB)\s*(\d{2,3})\b", "profilo {0}{1}", "section {0}{1}"),
     (r"\b(UNI|DIN|ISO|EN)(?:\s+EN)?(?:\s+ISO)?(?:/T[SR])?\s*(\d[\d-]*(?::\d{4})?)", "norma {0} {1}", "standard {0} {1}"),

@@ -2,7 +2,7 @@
 
 Serve sia i client nuovi (revisione 2026-07-28: ogni richiesta porta la versione in _meta,
 server/discover) sia quelli precedenti, che aprono con initialize.
-Quattro strumenti di sola lettura: cerca, leggi, comando, verifica.
+Cinque strumenti di sola lettura: cerca, quote, leggi, comando, verifica.
 """
 
 import json
@@ -11,6 +11,7 @@ import sys
 
 from . import VERSIONE
 from .base import ErroreManuale, imposta_lingua, lingua, t
+from .cad import ELEMENTI, cad, separa
 from .comandi import COMANDI, INGLESI, esegui
 
 VERSIONI_MODERNE = ("2026-07-28",)
@@ -22,7 +23,7 @@ VALIDITA_MS = 3600000
 # Comandi di sola consultazione che un client può chiedere con lo strumento «comando».
 CONSULTABILI = (
     "tolleranza", "vite", "filetto", "cuscinetto", "linguetta", "anello", "spina", "cinghia", "oring", "inserto", "motore", "flangia",
-    "durezza", "profilo", "materiale", "norma", "calcola",
+    "durezza", "profilo", "materiale", "norma", "calcola", "cad",
 )
 
 
@@ -32,9 +33,11 @@ def informazioni():
 
 def istruzioni():
     return t(
-        "Dati di meccanica verificati e stato di tutte le norme ISO. Prima di scrivere un valore normato usa «cerca»; "
+        "Dati di meccanica verificati e stato di tutte le norme ISO. Quando progetti o modelli un pezzo prendi con «quote» le misure di fori, sedi, gole e cave, "
+        "e dopo aver modellato ripassale le misure lette dal modello. Prima di scrivere un valore normato usa «cerca»; "
         "prima di consegnare una risposta con numeri o norme passala a «verifica» e correggi gli errori. Cita norma, scheda e livello di verifica.",
-        "Verified mechanical engineering data and the status of every ISO standard. Before writing a standardised value call “search”; "
+        "Verified mechanical engineering data and the status of every ISO standard. When you design or model a part take the sizes of holes, seats, grooves and keyways from “dimensions”, "
+        "and after modelling pass it the sizes read from the model. Before writing a standardised value call “search”; "
         "before delivering an answer with numbers or standards run it through “check” and fix the errors. Cite standard, sheet and check level.",
     )
 
@@ -58,6 +61,22 @@ def strumenti():
             {"domanda": {**testo, "description": t("parole chiave o domanda", "keywords or question")}} if lingua() == "it" else {"question": {**testo, "description": "keywords or question"}},
         ),
         (
+            t("quote", "dimensions"), t("Quote pronte per il CAD", "Ready-to-draw dimensions"),
+            t(
+                "Misure in mm, con tolleranze, degli elementi normalizzati di un pezzo che stai progettando. Elementi, anche più d'uno per volta: ",
+                "Sizes in mm, with tolerances, of the standard features of a part you are designing. Features, several at once if needed: ",
+            ) + "; ".join(f"{t(italiano, voce[0])} {t(voce[4], voce[5])}" for italiano, voce in ELEMENTI.items()) + t(
+                ". Con «misurate» confronta con il manuale le misure lette dal modello.", ". With “measured” it compares the sizes read from the model with the handbook.",
+            ),
+            {
+                t("elementi", "features"): {**testo, "description": t("per esempio: sede-cuscinetto 6204, foro-vite M5 cilindrica", "for example: bearing-seat 6204, screw-hole M5 socket")},
+                t("misurate", "measured"): {
+                    "type": "object", "additionalProperties": {"type": "number"},
+                    "description": t("facoltativo, un solo elemento: {\"clearance_hole\": 5.5, \"counterbore_diameter\": 10}", "optional, one feature only: {\"clearance_hole\": 5.5, \"counterbore_diameter\": 10}"),
+                },
+            },
+        ),
+        (
             t("leggi", "read"), t("Leggi una scheda", "Read a sheet"),
             t("Testo di una scheda trovata con cerca, intera o un solo paragrafo.", "Text of a sheet found with search, whole or a single section."),
             {"id": testo, "paragrafo": {**testo, "description": "parole del titolo del paragrafo"}} if lingua() == "it" else {"id": testo, "section": {**testo, "description": "words of the section title"}},
@@ -76,7 +95,7 @@ def strumenti():
             {t("testo", "text"): testo},
         ),
     )
-    obbligatori = {t("leggi", "read"): ["id"]}
+    obbligatori = {t("leggi", "read"): ["id"], t("quote", "dimensions"): [t("elementi", "features")]}
     return [
         {
             "name": nome, "title": titolo, "description": descrizione,
@@ -94,6 +113,21 @@ def esegui_comando(riga):
         ammessi = ", ".join(t(voce, COMANDI[voce][0]) for voce in CONSULTABILI)
         raise ErroreManuale(t(f"comandi ammessi: {ammessi}", f"allowed commands: {ammessi}"))
     return esegui(parti)[0]
+
+
+def chiama_quote(nome, argomenti):
+    """(testo, dati) dello strumento quote: gli stessi numeri per chi legge e per i programmi."""
+    imposta_lingua("en" if nome == "dimensions" else "it")
+    richiesta = [str(argomenti.get("elementi") or argomenti.get("features") or "")]
+    misurate = argomenti.get("misurate") or argomenti.get("measured") or {}
+    if not isinstance(misurate, dict):
+        raise ErroreManuale(t("misurate deve essere un oggetto nome: numero", "measured must be an object of name: number"))
+    coppie = [f"{chiave}={valore}" for chiave, valore in misurate.items()]
+    testo, _ = cad(richiesta, "testo", coppie)
+    if not separa(richiesta):
+        return testo, {"features": []}
+    dati = json.loads(cad(richiesta, "json", coppie)[0])
+    return testo, {"comparison" if coppie else "features": dati}
 
 
 def chiama(nome, argomenti):
@@ -162,13 +196,21 @@ def rispondi(messaggio, lingua_iniziale):
         return risultato({"tools": strumenti()}, True)
     if metodo == "tools/call":
         nome, argomenti = parametri.get("name"), parametri.get("arguments") or {}
+        dati = None
         try:
-            testo, fallito = chiama(nome, argomenti), False
+            if nome in ("quote", "dimensions"):
+                testo, dati = chiama_quote(nome, argomenti)
+            else:
+                testo = chiama(nome, argomenti)
+            fallito = False
         except KeyError:
             return errore(identificativo, -32602, f"Unknown tool: {nome}")
         except (ErroreManuale, ValueError) as problema:
             testo, fallito = f"{t('Non disponibile', 'Not available')}: {problema}", True
-        return risultato({"content": [{"type": "text", "text": testo}], "isError": fallito})
+        contenuto = {"content": [{"type": "text", "text": testo}], "isError": fallito}
+        if dati is not None:
+            contenuto["structuredContent"] = dati
+        return risultato(contenuto)
     return errore(identificativo, -32601, f"Method not found: {metodo}")
 
 

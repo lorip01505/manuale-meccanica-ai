@@ -44,6 +44,18 @@ class Documenti(unittest.TestCase):
                     eseguiti += 1
         self.assertGreaterEqual(eseguiti, 6)
 
+    def test_intestazione_della_skill(self):
+        """YAML semplice e valido: un ': ' dentro un testo senza virgolette fa scartare la skill ad alcuni agenti."""
+        testo = (RADICE / "skills" / "manuale-meccanica" / "SKILL.md").read_text(encoding="utf-8")
+        intestazione = testo.split("---\n")[1]
+        campi = dict(re.findall(r"(?m)^([a-z]+): (.+)$", intestazione))
+        self.assertEqual(campi["name"], "manuale-meccanica")
+        self.assertLessEqual(len(campi["description"]), 1024)
+        for nome, valore in campi.items():
+            self.assertNotIn(": ", valore, nome)
+            self.assertNotIn(" #", valore, nome)
+        self.assertLess(len(testo), 24000)
+
     def test_niente_dati_personali(self):
         for percorso in RADICE.rglob("*"):
             relativo = percorso.relative_to(RADICE)

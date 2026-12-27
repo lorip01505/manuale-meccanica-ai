@@ -136,7 +136,7 @@ Read this index, then open **one** sheet. Check level: A two sources or a verifi
 | `dati/anelli-alberi-din471.csv` | circlips and grooves, shafts 3–100 | A |
 | `dati/anelli-fori-din472.csv` | circlips and grooves, bores 8–100 | A |
 | `dati/spine-elastiche-iso8752.csv` | spring pins 1–20 mm: diameters and shear | A |
-| `dati/cuscinetti-radiali-sfere.csv` | 181 ball bearings up to d 120: dimensions; typical C and C0 for 70 | A/C |
+| `dati/cuscinetti-radiali-sfere.csv` | 181 ball bearings up to d 120: dimensions and chamfer; typical C and C0 for 70 | A/C |
 | `dati/profilati-ipe-hea-heb.csv` | IPE, HEA, HEB: dimensions and section properties | A |
 | `dati/iso286-gradi-it.csv` | IT01–IT18 grades in µm up to 500 mm | A |
 | `dati/iso286-scostamenti-alberi.csv` | fundamental deviations c–zc in µm | A |
@@ -158,6 +158,8 @@ Read this index, then open **one** sheet. Check level: A two sources or a verifi
 | `dati/durezza-acciai.csv` | conversion between HV, HB, HRB, HRC and Rm for steels | A |
 | `dati/proprieta-fisiche.csv` | E, G, ν, density, expansion, conductivity | B |
 | `dati/registro-iso-tutte.csv` | all published ISO standards, over 33,000: current edition, withdrawn ones, replacement | A |
+| `dati/spallamenti-cuscinetti.csv` | minimum shoulder height and maximum fillet for each bearing chamfer | A |
+| `dati/fori-ciechi-din76.csv` | extra tap drill depth beyond the full thread | A |
 | `dati/traduzioni.csv` | English translation of the texts in the tables |  |
 | `dati/argomenti-assenti.csv` | related topics the handbook does not cover |  |
 

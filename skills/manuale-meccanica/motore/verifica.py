@@ -36,6 +36,20 @@ LATEX = tuple((re.compile(modello), sostituto) for modello, sostituto in (
     (r"_\{([^{}]*)\}\s*\^\{([^{}]*)\}", r" \2/\1 "),
     (r"[\^_]\{([^{}]*)\}", r"\1"),
 ))
+# Una quota in uno script o in una lista: 'HOLE_D = 5.5  # foro passante M5', 'lamatura diametro = 10 (≥ 9)'.
+ASSEGNAZIONE = re.compile(
+    r"^\s*(?:const |let |var |final |double |float |local )?(?P<nome>[A-Za-z_À-ÿ][\w.À-ÿ-]*(?: [\wÀ-ÿ-]+){0,6})\s*:?=\s*(?P<valore>\d+(?:\.\d+)?)\s*(?:mm\b)?\s*;?\s*"
+    r"(?:(?:#|//|--|%|/\*)\s*(?P<commento>.*?)(?:\*/)?|(?P<campo>(?:[A-Za-z]{1,2}\d{1,2}\b)?\s*[+\-(±≥0][^A-Za-z]*))?$"
+)
+# Nomi abbreviati di chi scrive script: 'M5_CBORE_D' → 'M5 counterbore diameter'.
+ABBREVIAZIONI = (
+    (r"(?i)\bc[ -]?bore\b", "counterbore"), (r"(?i)\bcsk\b", "countersink"), (r"(?i)\b(?:d|dia|diam)$", "diameter"),
+    (r"(?i)\bclearance(?= diameter$|$)", "clearance hole"), (r"(?i)\bthrough(?= diameter$|$)", "through hole"), (r"(?i)\btap(?= diameter$|$)", "tap drill"),
+)
+# Se il nome dice un'altra grandezza, 'SPESSORE = 8  # piastra con foro passante M6', il valore non è quello del foro.
+ALTRA_GRANDEZZA = re.compile(r"(?i)^(?:n|nr|no|num|z)\b|spessor|thick|lungh|length|dist|spacing|interass|\bpasso|pitch|altezz|height|depth|profond|largh|width|offset|numero|count|qty|quant|margin|angol|angle|raggi|radius|raccord|fillet|smuss|chamfer")
+PAROLE_DI_FORO = re.compile(r"(?i)pre-?for\w+|for[oi] (?:passant|liber|di pass|filettat|per insert)\w*|(?:clearance|through|tapp?ing|pilot)[ -]?(?:holes?|drill)|tap ?drill|lamatur\w+|counterbore\w*|\bfor[oi]\b|\bholes?\b|gola|cava|groove|inser[tz]\w*|chiave|wrench|key")
+COMMENTO = re.compile(r"^\s*(?:#|//|--|%|/\*|\*)+\s*(?P<testo>.*?)(?:\*/)?\s*$")
 INTERRUTTORE = re.compile(r"(?i)<!-\s?-\s*(?:check|verifica)\s*:\s*(off|no|on|s[iì])\s*-\s?->")
 UNITA_COLONNA = re.compile(r"[(\[]\s*(N·m|Nm|mm|µm|MPa|kN)\s*[)\]]")
 
@@ -81,6 +95,27 @@ def misura_di_riga(intestazioni, celle):
     return None
 
 
+def leggi_assegnazione(riga, titolo):
+    """La quota di uno script come frase: 'Viti M5 ISO 4762: foro passante M5: 5.5 mm'. None se la riga non è una quota."""
+    trovata = ASSEGNAZIONE.match(riga)
+    if not trovata:
+        return None
+    nome = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", " ", trovata.group("nome").replace("_", " ").replace(".", " "))
+    if nome.isupper():
+        nome = nome.lower()
+    nome = re.sub(r"\bm(?=\d)", "M", nome)
+    for modello, intero in ABBREVIAZIONI:
+        nome = re.sub(modello, intero, nome)
+    valore, commento = trovata.group("valore"), (trovata.group("commento") or trovata.group("campo") or "").strip()
+    commento = re.sub(r"\[[^\]]*\]", " ", commento)
+    if re.match(r"[A-Za-z]{1,2}\d{1,2}\b", commento) or re.match(r"[+\-±]\s?\d", commento):
+        return f"{titolo}: {nome} Ø{valore} {commento}"  # il commento porta la classe o gli scostamenti
+    dettagli = re.sub(r"\([^)]*\d[^)]*\)", " ", commento)  # tra parentesi: campi ammessi e tolleranze, non la quota
+    if ALTRA_GRANDEZZA.search(nome):
+        titolo, dettagli = (PAROLE_DI_FORO.sub(" ", voce) for voce in (titolo, dettagli))
+    return f"{titolo}: {nome} {dettagli}: {valore} mm"
+
+
 def frammenti(testo):
     """Frasi e righe di tabella, con il contesto del paragrafo.
 
@@ -91,6 +126,7 @@ def frammenti(testo):
     contesto = {}
     intestazioni = None
     sospeso = False
+    titolo = ""  # ultimo commento o titolo prima di una serie di quote
     for indice, riga in enumerate(righe):
         interruttore = INTERRUTTORE.search(riga)
         if interruttore:
@@ -98,7 +134,11 @@ def frammenti(testo):
         if sospeso or interruttore:
             continue
         if not riga.strip():
-            contesto, intestazioni = {}, None
+            contesto, intestazioni, titolo = {}, None, ""
+            continue
+        quota = leggi_assegnazione(riga, titolo)
+        if quota:
+            yield Frammento(indice + 1, quota, {})
             continue
         if riga.count("|") >= 2:
             celle = [cella.strip() for cella in riga.strip().strip("|").split("|")]
@@ -113,6 +153,8 @@ def frammenti(testo):
                 yield Frammento(indice + 1, unisci_tabella(intestazioni, celle), {"misura": misura} if misura else {})
             continue
         intestazioni = None
+        commento = COMMENTO.match(riga)
+        titolo = re.sub(r"[-=*#/]{3,}", " ", commento.group("testo") if commento else riga).strip()[:160]
         for frase in re.split(r"(?<=[.;!?])\s+(?=[A-ZÀ-ÝØ(\[])", riga):
             yield Frammento(indice + 1, frase, contesto)
 

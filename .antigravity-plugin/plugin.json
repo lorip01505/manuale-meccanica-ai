@@ -3,12 +3,12 @@
   "name": "manuale-meccanica",
   "displayName": "Manuale di meccanica",
   "version": "2.0.0",
-  "description": "Mechanical engineering handbook for AI agents: ISO fits, threads, torque, bearings, materials, calculations and the status of every ISO standard, plus a checker for the answer. Italian and English, offline.",
+  "description": "Mechanical engineering handbook for AI agents that design parts: sizes of holes, bearing seats, keyways, grooves and mounts ready to draw, ISO fits, torque, materials, calculations, the status of every ISO standard, and a checker for models, scripts and answers. Italian and English, offline.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "Che foro passante e che coppia di serraggio servono per una vite M8 10.9?",
-    "Check this drawing note against the handbook: Ø25 H7 +0.025/0, roughness to ISO 1302.",
-    "Dimensiona l'albero e la linguetta per 1,5 kW a 1400 giri/min."
+    "Modella un supporto in alluminio per un cuscinetto 6204, con seeger e 4 viti M5 a brugola.",
+    "Write a CadQuery script for a NEMA 17 motor plate with M4 heat-set inserts.",
+    "Controlla questa nota del disegno: Ø25 H7 +0,025/0, rugosità secondo ISO 1302."
   ],
   "author": {
     "name": "lorip01505",

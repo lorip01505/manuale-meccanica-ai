@@ -4,10 +4,10 @@ en: metric-threads
 titolo: Filettature metriche ISO: passi, preforo, sezione resistente, impegno
 sezione: 09 Costruzione di macchine
 norme: [ISO 68-1, ISO 261, ISO 262, ISO 724, ISO 965-1, ISO 273]
-parole: [filettatura, filetto, passo, passo grosso, passo fine, preforo, maschiatura, maschio, sezione resistente, As, M3, M8, 6H, 6g, impegno filetto, profondità del filetto, foro filettato, foro cieco, thread, tap drill, punta da trapano, filettare, profondità minima, quanto avvitare]
-dati: [filettature-metriche.csv]
+parole: [filettatura, filetto, passo, passo grosso, passo fine, preforo, maschiatura, maschio, sezione resistente, As, M3, M8, 6H, 6g, impegno filetto, profondità del filetto, foro filettato, foro cieco, thread, tap drill, punta da trapano, filettare, profondità minima, quanto avvitare, profondità preforo, DIN 76]
+dati: [filettature-metriche.csv, fori-ciechi-din76.csv]
 verifica: A
-fonti: [F13, F15, F16, F19]
+fonti: [F13, F15, F16, F19, F69, F70]
 ---
 # Filettature metriche ISO
 
@@ -72,6 +72,30 @@ Fino a M48 in `dati/filettature-metriche.csv`.
 - d2 = d − 0,6495·P; d3 = d − 1,2269·P (nocciolo vite); D1 = d − 1,0825·P (nocciolo madrevite).
 - Sezione resistente As = π/4 · ((d2 + d3) / 2)². Trazione: σ = F / As.
 - Tolleranza usuale: 6g vite, 6H madrevite. Su un disegno: `M8 – 6H`, passo fine `M8×1 – 6H`.
+
+## Foro cieco filettato (DIN 76-1, F69 e F70)
+
+Il maschio non filetta fino in fondo: profondità del preforo ≥ filetto utile + e1. Smusso di imbocco a 120°, diametro da 1 a 1,05·d. Tutto insieme: `python manuale.py cad foro-filettato M5 alluminio`.
+
+<!-- tabella: fori-ciechi-din76.csv | passo P=P_mm; e1=e1_mm | P_mm<=3 -->
+| passo P | e1 |
+|---|---|
+| 0.35 | 2.1 |
+| 0.4 | 2.3 |
+| 0.45 | 2.6 |
+| 0.5 | 2.8 |
+| 0.6 | 3.4 |
+| 0.7 | 3.8 |
+| 0.75 | 4 |
+| 0.8 | 4.2 |
+| 1 | 5.1 |
+| 1.25 | 6.2 |
+| 1.5 | 7.3 |
+| 1.75 | 8.3 |
+| 2 | 9.3 |
+| 2.5 | 11.2 |
+| 3 | 13.1 |
+<!-- /tabella -->
 
 ## Lunghezza di impegno minima (guida, verifica C, F15)
 

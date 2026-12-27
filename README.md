@@ -2,7 +2,7 @@
 
 <h1 align="center">Manuale di meccanica</h1>
 
-<p align="center"><b>The mechanical engineering handbook your AI looks things up in, instead of answering from memory.</b><br>
+<p align="center"><b>The mechanical engineering handbook your AI uses while it designs and answers, instead of going from memory.</b><br>
 Fits, threads, torque, bearings, materials, beams, and the status of every ISO standard. English and Italian.</p>
 
 <p align="center">
@@ -25,15 +25,42 @@ npx skills add lorip01505/manuale-meccanica-ai -g
 
 This installs the handbook for all your projects, in the agents found on your computer: Codex, Antigravity, Claude Code, Cursor and many others. To choose them yourself add for example `-a codex -a antigravity`. Restart the agent, then just ask:
 
+> Model a 6082 block for a 6204 bearing, with circlip and four M5 socket head screws.
+>
 > Which clearance hole and tightening torque for an M8 10.9 screw?
 >
-> Size the shaft and the key for 1.5 kW at 1400 rpm.
->
 > Check this drawing note against the handbook.
+
+You do not have to name it: the agent opens it by itself when the task is a part, a drawing or a standardised value.
 
 Python 3.9 or later is recommended and nothing else needs installing. Without Python the agent reads the same sheets as text. [Other ways to install](#other-ways-to-install).
 
 ## What it does
+
+**It gives the sizes while the AI designs.** Screw and tapped holes, bearing seats and shoulders, keyways, circlip and O-ring grooves, inserts, motor and robot mounts, gears, pulleys, fits: all the numbers for a sketch in one call, instead of a web search for each.
+
+```console
+$ python manuale.py cad screw-hole M5 socket
+Hole for M5 screw, ISO 4762
+  clearance hole = 5.5 (5.3–5.8)
+  counterbore diameter = 10 (≥ 9)
+  counterbore depth = 5.4 (≥ 5)
+  head diameter = 8.5
+  head height = 5
+  key size = 4
+  note: ISO 273 medium series; with a washer widen the counterbore to its diameter and add its thickness
+mm; ISO 273, ISO 4762 — sheet holes-for-screws — check A
+```
+
+`--python` gives named variables for a CadQuery or FreeCAD script, `--json` the same data for any other program. After modelling, the sizes read from the model go back to the handbook:
+
+```console
+$ python manuale.py cad screw-hole M5 --compare clearance_hole=5.5 counterbore_diameter=8.5
+Hole for M5 screw, ISO 4762
+  OK clearance hole: model 5.5, handbook 5.5 (5.3–5.8)
+  REVIEW counterbore diameter: model 8.5, handbook 10 (≥ 9)
+2 dimensions compared, 1 to review — ISO 273, ISO 4762 — sheet holes-for-screws
+```
 
 **It looks values up.** One command, the right line, with standard and check level.
 
@@ -45,7 +72,7 @@ CLEARANCE fit: clearance from 7 to 41 µm
 Source: ISO 286-1:2010, ISO 286-2:2010 — sheet iso286-fits — check A
 ```
 
-**It checks answers.** `check` finds the statements it can judge in a text and compares them with the tables. The agent runs it on its own draft before you read it; you can run it on any document.
+**It checks answers and scripts.** `check` finds the statements it can judge in a text and compares them with the tables, including variables such as `CBORE_D = 8.5  # counterbore M5` in a CAD script. The agent runs it on its own draft before you read it; you can run it on any file.
 
 <!-- check: off -->
 ```console
@@ -99,6 +126,8 @@ One run per case, 27 December 2026. The questions were picked to be hard (less c
 
 Plus 14 calculators (`python manuale.py calc` lists them) and the tables as plain CSV in [`dati/`](skills/manuale-meccanica/dati). Everything is listed in the [index](skills/manuale-meccanica/INDEX.md), together with what is missing.
 
+**What it is not**: a replacement for a complete printed handbook. It covers part of drawing, materials, structures, machine elements and robot interfaces. Thermodynamics, fluid machinery, electrical engineering, control, chemistry and mathematics are not here, nor are the explanations of a textbook.
+
 ## Can you trust the numbers?
 
 Every sheet and table carries a check level: **A** two independent sources agree, or a calculation matches published values; **B** one reliable source; **C** typical value, to be confirmed. [All sources, with their licences](skills/manuale-meccanica/FONTI.md).
@@ -107,6 +136,7 @@ Checked by the tests at every change:
 
 - beam formulas against a finite element model, section properties against numerical integration, a press fit against a published example;
 - hole-basis and shaft-basis fits against each other, stress areas and thread diameters against their formulas;
+- every ready-to-draw size against the same tables in both languages, and against the geometry it must satisfy, such as the squeeze of an O-ring;
 - the checker on about 1,700 sentences per language generated from the tables, some right and some deliberately wrong, plus neutral text that must raise no alarm;
 - both languages of every sheet: same numbers, same standards, same data.
 
@@ -127,6 +157,20 @@ Compared once with outside data: 4,478 ISO 286 classes against an independent pr
 | No AI at all | it is also a normal command line program: `python manuale.py --help` |
 
 Update with `npx skills update -g`. In Codex you can call it by name with `$manuale-meccanica`, in Antigravity and Claude Code with `/manuale-meccanica`.
+
+## Use it from your own software
+
+Any CAD plug-in, script or MCP server can ask the handbook for sizes. There is nothing to install and nothing to import: [a working example in Python](esempi/da_un_programma.py), 15 lines to copy.
+
+| Your software | How |
+|---|---|
+| any language | run `python <path>/manuale.py cad "bearing-seat 6204, screw-hole M5" --json` and read the output: sizes in mm, keys always in English, exit code 2 if a feature is not available |
+| an AI client with several MCP servers | add this one beside your CAD server: the model calls `dimensions` here, then draws with yours. Results carry `structuredContent` |
+| your own agent or system prompt | “For standard mechanical features take the sizes from `manuale.py cad …`, not from memory or the web; after modelling run it again with `--compare`.” |
+
+```json
+{"mcpServers": {"manuale-meccanica": {"command": "python", "args": ["<path>/skills/manuale-meccanica/manuale.py", "mcp", "--lang", "en"]}}}
+```
 
 ## Check documents automatically
 

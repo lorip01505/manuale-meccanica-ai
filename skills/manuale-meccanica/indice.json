@@ -1415,10 +1415,14 @@
    "ZZ",
    "ball bearing",
    "tolleranza sede cuscinetto",
-   "tolleranza albero cuscinetto"
+   "tolleranza albero cuscinetto",
+   "spallamento",
+   "raccordo",
+   "sede"
   ],
   "dati": [
-   "cuscinetti-radiali-sfere.csv"
+   "cuscinetti-radiali-sfere.csv",
+   "spallamenti-cuscinetti.csv"
   ],
   "verifica": "A/B/C",
   "paragrafi": [
@@ -1448,9 +1452,14 @@
     "a_riga": 141
    },
    {
-    "titolo": "Suffissi comuni",
+    "titolo": "Spallamenti e raccordi (DIN 5418, F67 e F68)",
     "da_riga": 142,
-    "a_riga": 144
+    "a_riga": 166
+   },
+   {
+    "titolo": "Suffissi comuni",
+    "da_riga": 167,
+    "a_riga": 169
    }
   ]
  },
@@ -1605,10 +1614,13 @@
    "punta da trapano",
    "filettare",
    "profondità minima",
-   "quanto avvitare"
+   "quanto avvitare",
+   "profondità preforo",
+   "DIN 76"
   ],
   "dati": [
-   "filettature-metriche.csv"
+   "filettature-metriche.csv",
+   "fori-ciechi-din76.csv"
   ],
   "verifica": "A",
   "paragrafi": [
@@ -1633,9 +1645,14 @@
     "a_riga": 75
    },
    {
-    "titolo": "Lunghezza di impegno minima (guida, verifica C, F15)",
+    "titolo": "Foro cieco filettato (DIN 76-1, F69 e F70)",
     "da_riga": 76,
-    "a_riga": 90
+    "a_riga": 99
+   },
+   {
+    "titolo": "Lunghezza di impegno minima (guida, verifica C, F15)",
+    "da_riga": 100,
+    "a_riga": 114
    }
   ]
  },
@@ -3574,10 +3591,14 @@
    "shaft tolerance for bearing",
    "housing tolerance for bearing",
    "2RS",
-   "ZZ"
+   "ZZ",
+   "shoulder",
+   "fillet radius",
+   "abutment"
   ],
   "dati": [
-   "cuscinetti-radiali-sfere.csv"
+   "cuscinetti-radiali-sfere.csv",
+   "spallamenti-cuscinetti.csv"
   ],
   "verifica": "A/B/C",
   "paragrafi": [
@@ -3607,9 +3628,14 @@
     "a_riga": 141
    },
    {
-    "titolo": "Common suffixes",
+    "titolo": "Shoulders and fillets (DIN 5418, F67 and F68)",
     "da_riga": 142,
-    "a_riga": 144
+    "a_riga": 166
+   },
+   {
+    "titolo": "Common suffixes",
+    "da_riga": 167,
+    "a_riga": 169
    }
   ]
  },
@@ -4037,10 +4063,13 @@
    "drill bit",
    "drill size",
    "minimum depth",
-   "how deep"
+   "how deep",
+   "blind hole depth",
+   "DIN 76"
   ],
   "dati": [
-   "filettature-metriche.csv"
+   "filettature-metriche.csv",
+   "fori-ciechi-din76.csv"
   ],
   "verifica": "A",
   "paragrafi": [
@@ -4065,9 +4094,14 @@
     "a_riga": 75
    },
    {
-    "titolo": "Minimum engagement length (guide, check C, F15)",
+    "titolo": "Blind tapped hole (DIN 76-1, F69 and F70)",
     "da_riga": 76,
-    "a_riga": 90
+    "a_riga": 99
+   },
+   {
+    "titolo": "Minimum engagement length (guide, check C, F15)",
+    "da_riga": 100,
+    "a_riga": 114
    }
   ]
  },

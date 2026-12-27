@@ -6,8 +6,14 @@ First public release. Version 1 was a private draft in Italian.
 
 **Handbook**
 - 42 sheets, each in English and in Italian with the same numbers, checked automatically.
-- 40 data tables with source and check level; 66 sources with licence.
+- 42 data tables with source and check level; 70 sources with licence.
 - Status of 33,360 ISO standards from ISO Open Data, refreshed weekly.
+
+**For designing**
+- `cad` gives all the sizes of 14 standard features in one call, as text, JSON or Python variables: bearing seats, screw and tapped holes, keyways, circlip and O-ring grooves, pins, heat-set inserts, motor and robot mounts, pulleys, gears, pipe threads, fits.
+- `cad … --compare` checks the sizes read from a finished model.
+- `check` also reads the variables of CAD scripts in Python, OpenSCAD, JavaScript and similar languages.
+- MCP tool `dimensions` with structured results, for CAD plug-ins and other agents.
 
 **Program**
 - One command answers a question: `search` runs the right lookup and points to the sheet.

@@ -147,7 +147,7 @@ def giudica_coppia(frammento, filetto, classe, coppia, attrito):
 PAROLE_PONTE = (
     r"(?:[\s:=≈~Ø()|,;>-]|\b(?:da|di|del|della|diametro|diameter|dia|of|is|be|è|e'|sono|are|should|deve essere|medi[oa]|fine|larg[oa]|medium|normal|close|free|loose|"
     r"coarse|serie|series|iso|standard|nominale|nominal|per|for|un|una|il|la|a|an|the|with|con|filett\w+|thread\w*|vit[ei]|screws?|bolts?|tcei|classe|h1[2-4]|std|"
-    r"consigliat\w+|recommended|circa|about|mm|passo grosso|passo|pitch|punta|drill|bit|foro|hole|size)\b)*"
+    r"consigliat\w+|recommended|circa|about|socket|head|cap|testa|cilindric\w+|mm|passo grosso|passo|pitch|punta|drill|bit|foro|hole|size)\b)*"
 )
 PREFORO = r"(?:pre-?for[oi]|for[oi] (?:di|da|per) (?:pre)?maschia\w+|punta per (?:il )?(?:maschi\w+|filettare)|tap(?:ping)?[ -]?drill(?:ed)?|tapping hole|drill (?:size )?for (?:the )?tap\w*|pilot hole)"
 PASSANTE = r"(?:for[oi] passant[ei]|for[oi] liber[oi]|for[oi] di passaggio|clearance[ -]holes?|through[ -]holes?)"
@@ -290,7 +290,7 @@ def controlla_inserti(frammento):
     testo = senza_norme(frammento.testo)
     if not re.search(r"(?i)insert[oi]?\b|heat-?set", testo):
         return []
-    trovato = re.search(rf"(?i)\b(?:foro|fori|hole)\b[^\d]{{0,40}}(?:M\s?\d+(?:\.\d)?)?[^\d]{{0,25}}?(?<!M)(?<!M\s)(?<![\d.])({NUMERO})\s?mm", testo)
+    trovato = re.search(rf"(?i)\b(?:foro|fori|hole)\b(?![^\d]{{0,20}}(?:profond|depth|deep|lungh|length))[^\d]{{0,40}}(?:M\s?\d+(?:\.\d)?)?[^\d]{{0,25}}?(?<!M)(?<!M\s)(?<![\d.])({NUMERO})\s?mm", testo)
     vite = VITE.search(testo)
     if not trovato or not vite:
         return []
@@ -475,8 +475,9 @@ def controlla_profili(frammento):
 
 
 def controlla_nema(frammento):
-    trovato = re.search(r"(?i)\bNEMA\s?(\d{2})\b", frammento.testo)
-    interasse = re.search(rf"(?i)(?:interass\w+|passo (?:dei )?fori|hole (?:spacing|pattern|distance)|bolt (?:spacing|pattern))[^\d]{{0,20}}({NUMERO})", frammento.testo)
+    trovato = re.search(r"(?i)\bNEMA\s?(\d{2})(?!\d)", frammento.testo)
+    senza_taglia = VITE.sub(" ", re.sub(r"(?i)\bNEMA\s?\d{2}\b", "NEMA", frammento.testo))
+    interasse = re.search(rf"(?i)(?:interass\w+|passo (?:dei )?fori|hole (?:spacing|pattern|distance)|bolt (?:spacing|pattern))[^\d]{{0,40}}({NUMERO})", senza_taglia)
     riga = riga_uguale("motori-nema.csv", "taglia", f"NEMA {trovato.group(1)}") if trovato and interasse else None
     if riga is None:
         return []

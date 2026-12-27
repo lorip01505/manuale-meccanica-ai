@@ -109,6 +109,58 @@ function campiTolleranza(inizio) {
     <text x="${x1 + largo + 36}" y="${y(12)}" font-size="28" fill="#12304d" ${e("appari", inizio + 1.9, 0.4)}>${T.gioco_max}</text>`;
 }
 
+/** Supporto per 6204 in sezione, quote prese da «cad sede-cuscinetto 6204, foro-vite M5». Scala 7,4 px/mm. */
+function supporto(inizio) {
+  const s = 7.4, cy = 392, x0 = 330;
+  const spalla = 4 * s, largo = 14 * s, gola = 1.85 * s, bordo = 3.8 * s, tutto = spalla + largo + gola + bordo;
+  const r = (diametro) => (diametro / 2) * s, meta = 40 * s, vite = 30 * s;
+  const n = (testo) => (LINGUA === "it" ? testo.replace(/\./g, ",") : testo);
+  const grosso = 'stroke="#12304d" stroke-width="4" stroke-linejoin="round"';
+  // Metà superiore del pezzo, con la lamatura della vite a sinistra; sotto è specchiata.
+  const mezza = (v) => {
+    const y = (d) => cy - v * d;
+    const xs = x0 + spalla, xg = xs + largo, xf = xg + gola, xe = x0 + tutto, lam = 5.4 * s;
+    const sopra = `M${x0} ${y(meta)}H${xe}V${y(vite + r(5.5))}H${x0 + lam}V${y(vite + r(10))}H${x0}Z`;
+    const sotto = `M${x0} ${y(vite - r(10))}H${x0 + lam}V${y(vite - r(5.5))}H${xe}V${y(r(47))}H${xf}V${y(r(49.5))}H${xg}V${y(r(47))}H${xs}V${y(r(40))}H${x0}Z`;
+    return `<path d="${sopra}${sotto}" fill="url(#tratteggio)" ${grosso}/>
+      <path d="M${x0} ${y(vite + r(10))}V${y(vite - r(10))}M${x0 + lam} ${y(vite + r(5.5))}V${y(vite - r(5.5))}M${xe} ${y(vite + r(5.5))}V${y(vite - r(5.5))}" stroke="#12304d" stroke-width="2.5"/>
+      <path d="M${x0 - 26} ${y(vite)}H${xe + 26}" stroke="#5b7083" stroke-width="2.2" stroke-dasharray="24 7 5 7"/>`;
+  };
+  const xs = x0 + spalla, xe = x0 + tutto;
+  const cuscinetto = [1, -1].map((v) => {
+    const alto = (d) => cy - v * r(d), da = Math.min(alto(47), alto(39.6)), db = Math.min(alto(27.4), alto(20));
+    return `<rect x="${xs + 1}" y="${da}" width="${largo - 2}" height="${r(47) - r(39.6)}" rx="5" fill="url(#tratteggioBlu)" stroke="#2f78b7" stroke-width="3.5"/>
+      <rect x="${xs + 1}" y="${db}" width="${largo - 2}" height="${r(27.4) - r(20)}" rx="5" fill="url(#tratteggioBlu)" stroke="#2f78b7" stroke-width="3.5"/>
+      <circle cx="${xs + largo / 2}" cy="${cy - v * r(33.5)}" r="${3.95 * s}" fill="#fff" stroke="#2f78b7" stroke-width="3.5"/>`;
+  }).join("");
+  const seeger = [1, -1].map((v) => `<rect x="${xs + largo + 1}" y="${Math.min(cy - v * r(49.5), cy - v * r(42.5))}" width="${1.75 * s}" height="${r(49.5) - r(42.5)}" fill="#ff9f1c" stroke="#b86c00" stroke-width="2.5"/>`).join("");
+  const testo = (x, y, t, contenuto, ancora = "start", colore = "#2a8f62") => `<text x="${x}" y="${y}" font-size="33" font-weight="600" text-anchor="${ancora}" fill="${colore}" ${e("su", t, 0.35)}>${n(contenuto)}</text>`;
+  const verticale = (x, d, t, contenuto, y) => `
+    <g ${e("appari", t, 0.35)}><path d="M${xe - 4} ${cy - r(d)}H${x + 12}M${xe - 4} ${cy + r(d)}H${x + 12}" stroke="#2a8f62" stroke-width="2"/>
+      <path d="M${x} ${cy - r(d)}V${cy + r(d)}" stroke="#2a8f62" stroke-width="3" marker-start="url(#freccia)" marker-end="url(#freccia)"/></g>
+    ${testo(x + 16, y, t, contenuto)}`;
+  const orizzontale = (xa, xb, y, da, t, contenuto, ancora, xt) => `
+    <g ${e("appari", t, 0.35)}><path d="M${xa} ${da}V${y - 12}M${xb} ${da}V${y - 12}" stroke="#2a8f62" stroke-width="2"/>
+      <path d="M${xa} ${y}H${xb}" stroke="#2a8f62" stroke-width="3" ${xb - xa > 60 ? 'marker-start="url(#freccia)" marker-end="url(#freccia)"' : ""}/></g>
+    ${testo(xt, y - 12, t, contenuto, ancora)}`;
+  const richiamo = (x1, y1, x2, y2, t, righe, ancora) => `
+    <path pathLength="1" d="M${x1} ${y1}L${x2} ${y2}" stroke="#2a8f62" stroke-width="3" fill="none" ${e("traccia", t, 0.3)}/>
+    ${righe.map((voce, i) => testo(x2 + (ancora === "end" ? -10 : 10), y2 + 10 + i * 40, t + 0.1 * i, voce, ancora)).join("")}`;
+  const q = inizio + 2.4;
+  return `
+    <g ${e("su", inizio, 0.6)}>${mezza(1)}${mezza(-1)}</g>
+    <path d="M${x0 - 60} ${cy}H${xe + 60}" stroke="#5b7083" stroke-width="2.4" stroke-dasharray="30 9 6 9" ${e("appari", inizio + 0.4, 0.4)}/>
+    <g ${e("destra", inizio + 0.9, 0.6)}>${cuscinetto}</g>
+    <g ${e("destra", inizio + 1.5, 0.5)}>${seeger}</g>
+    ${verticale(xe + 62, 47, q, "Ø47 H7", cy - 16)}
+    ${testo(xe + 78, cy + 26, q + 0.1, "+0.025 / 0")}
+    ${richiamo(xs + largo + gola / 2, cy - r(49), xe + 72, cy - r(49.5) - 66, q + 0.6, ["Ø49.5 × 1.85"], "start")}
+    ${richiamo(x0 + 6, cy - vite - r(10) + 6, x0 - 70, cy - meta - 8, q + 1.2, ["Ø10 × 5.4", "Ø5.5"], "end")}
+    ${orizzontale(xs, xs + largo, cy + meta + 62, cy + meta + 6, q + 1.8, "14", "middle", xs + largo / 2 - 1)}
+    ${richiamo(x0 + 3, cy + r(40), x0 - 70, cy + r(40) - 40, q + 2.4, ["Ø40"], "end")}
+    ${testo(x0 - 80, cy + r(40) + 10, q + 2.5, LINGUA === "it" ? "max Ø41,4" : "max Ø41.4", "end", "#5b7083")}`;
+}
+
 // ---------------------------------------------------------------------------
 // Scene
 // ---------------------------------------------------------------------------
@@ -151,7 +203,27 @@ const SCENE = [
     },
   },
   {
-    inizio: 28, fine: 41.6,
+    inizio: 28, fine: 40.4,
+    html: () => {
+      const riga = (nome, valore, t) => `<div ${e("appari", t, 0.15)}>  ${nome} = <mark>${valore}</mark></div>`;
+      const n = LINGUA === "it";
+      const quote = [
+        [n ? "sede diametro" : "housing diameter", "47 H7 +0.025 / 0"], [n ? "cuscinetto larghezza" : "bearing width", "14"], [n ? "spallamento sede foro max" : "housing shoulder bore max", "41.4"],
+        [n ? "anello nella sede gola diametro" : "circlip in housing groove diameter", "49.5 +0.250 / 0"], [n ? "anello nella sede gola larghezza min" : "circlip in housing groove width min", "1.85"],
+        [n ? "foro passante" : "clearance hole", "5.5 (5.3–5.8)"], [n ? "lamatura diametro" : "counterbore diameter", "10 (≥ 9)"], [n ? "lamatura profondità" : "counterbore depth", "5.4 (≥ 5)"],
+      ];
+      return `
+      <div class="bolla mia" style="left:84px;top:104px;width:930px;font-size:37px" ${e("su", 0.1)}>${T.richiesta_pezzo}</div>
+      <div class="terminale" style="left:84px;top:290px;width:1010px;height:552px" ${e("su", 1.0)}>
+        <div class="barra"><i></i><i></i><i></i></div>
+        <div class="corpo" style="font-size:25.5px;line-height:1.62"><div class="comando"><span ${e("scrivi", 1.4, 1.2)}>${T.comando_cad}</span></div>${quote.map(([nome, valore], i) => riga(nome, valore, 2.8 + i * 0.12)).join("")}<div ${e("appari", 3.9, 0.15)}>  … ISO 15, ISO 286-2, DIN 472, ISO 273, ISO 4762</div></div>
+      </div>
+      <svg class="p" style="left:1078px;top:76px" width="760" height="790" viewBox="0 0 760 790">${supporto(3.0)}</svg>
+      ${didascalie([[0.3, 6.6, T.progetta_1], [6.9, 99, T.progetta_2]])}`;
+    },
+  },
+  {
+    inizio: 40.4, fine: 54,
     html: () => {
       const y = (i) => 250 + i * 192;
       const righe = T.righe_bozza.map(([prima, sbagliato, giusto], i) => {
@@ -176,7 +248,7 @@ const SCENE = [
     },
   },
   {
-    inizio: 41.6, fine: 51.8,
+    inizio: 54, fine: 64.2,
     html: () => {
       const colori = ["var(--giallo)", "var(--rosso)", "var(--inchiostro)"];
       const casi = T.casi.map(([norma, stato, oggi], i) => `
@@ -196,7 +268,7 @@ const SCENE = [
     disegna: (t) => disegnaQuadratini(limita((t - 0.2) / 2.6)),
   },
   {
-    inizio: 51.8, fine: 60.6,
+    inizio: 64.2, fine: 73,
     html: () => {
       const scala = 1120 / 30, sinistra = 560;
       const gruppi = PUNTEGGI.map(([nome, prima, dopo], i) => {
@@ -218,7 +290,7 @@ const SCENE = [
     },
   },
   {
-    inizio: 60.6, fine: 69.4, resta: true,
+    inizio: 73, fine: 81.8, resta: true,
     html: () => `
       <svg class="p" style="left:84px;top:104px" width="150" height="150" viewBox="0 0 512 512" ${e("appari", 0)}><use href="#marchio"/></svg>
       <div class="p" style="left:268px;top:112px;font-size:84px;font-weight:700;letter-spacing:-1px" ${e("su", 0.1)}>${T.installa}</div>

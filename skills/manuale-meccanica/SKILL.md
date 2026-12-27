@@ -1,6 +1,6 @@
 ---
 name: manuale-meccanica
-description: Looks up verified mechanical engineering data and checks answers against it. Use whenever a reply needs or contains a standardised value - ISO 286 fits, general and geometrical tolerances, roughness, threads, screws, tightening torque, clearance and tap holes, counterbores, nuts, bearings, keys, circlips, pins, gears, timing belts, springs, O-rings, lead screws, heat-set inserts, press fits, steel, aluminium and plastic properties, hardness, beams, buckling, shafts, welds, robot flanges, NEMA motors, machine safety - or the status of an ISO, DIN or UNI standard. Manuale di meccanica - tolleranze, accoppiamenti, viti, coppie di serraggio, fori, cuscinetti, linguette, materiali, travi, norme vigenti o ritirate. Do not use for thermodynamics, fluid machinery, electronics, CAD commands or the full text of standards.
+description: Verified mechanical engineering data for designing parts and for checking answers. Use whenever you design, model or draw a mechanical part - in SolidWorks, Fusion, FreeCAD, Onshape, CadQuery, OpenSCAD, Blender or any CAD tool, script or MCP - to get the sizes of screw and tapped holes, counterbores, bearing seats, shaft shoulders, keyways, circlip and O-ring grooves, pins, heat-set inserts, NEMA and robot mounts, gears, pulleys and fits before modelling, and to compare the finished model with them. Use also when a reply contains a standardised value - ISO 286, general tolerances, threads, torque, materials, hardness, beams, welds, or the status of an ISO, DIN or UNI standard. Manuale di meccanica per progettare - quote, fori, sedi, tolleranze, viti, cuscinetti, materiali, travi, norme. Not for thermodynamics, fluid machinery, electronics or how to operate a CAD program.
 license: MIT for code, CC-BY-4.0 for sheets and data
 compatibility: Python 3.9+ recommended, no packages, no network. Without Python read INDEX.md or INDICE.md.
 metadata:
@@ -10,6 +10,22 @@ metadata:
 # Mechanical engineering handbook — Manuale di meccanica
 
 Paths are relative to this folder. Every sheet and command exists in Italian and in English: use the user's language and answer in it.
+
+## While designing
+
+When the task is a part, an assembly, a drawing or a CAD script, do this before the first sketch, without being asked:
+
+1. List the standard features: holes for screws, threads, bearing seats, keyways, grooves, inserts, motor mounts, fits.
+2. Get all their sizes in one call. Do not search the web or PDFs for them.
+   `python manuale.py cad "bearing-seat 6204, screw-hole M5 socket, circlip-groove bore 47"`
+   Add `--python` for a script or `--json` for another program. `cad` alone lists the features.
+3. Model with these numbers as named parameters, and write the tolerances on the drawing.
+4. Read the sizes back from the finished model and compare them:
+   `python manuale.py cad screw-hole M5 --compare clearance_hole=5.5 counterbore_diameter=10`
+   Fix or explain every REVIEW.
+5. Say which sizes come from the handbook and which are your own design choices. Loads, life and torque: `calc` and `screw`.
+
+In Italian: `cad "sede-cuscinetto 6204, foro-vite M5 cilindrica"` and `--confronta`.
 
 ## Rules
 
@@ -28,6 +44,7 @@ Run from this folder, or give the full quoted path to `manuale.py`. Use `python3
 | Need | English | Italiano |
 |---|---|---|
 | any question: direct value plus the right sheet | `python manuale.py search "tightening torque M8 10.9"` | `cerca "coppia di serraggio M8 10.9"` |
+| sizes to draw, or to compare with a model | `cad bearing-seat 6204` | `cad sede-cuscinetto 6204` |
 | check a text or a file | `check draft.md` | `verifica bozza.md` |
 | ISO 286 deviations and clearance | `fit 25 H7/g6` | `tolleranza 25 H7/g6` |
 | screw: holes, head, key, torque | `screw M8 10.9 --mu 0.12` | `vite M8 10.9 --mu 0.12` |

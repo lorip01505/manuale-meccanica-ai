@@ -14,7 +14,7 @@ linguette-din6885.csv,linguette e cave per alberi 6–230 mm,keys and keyways fo
 anelli-alberi-din471.csv,"anelli elastici e gole, alberi 3–100","circlips and grooves, shafts 3–100",DIN 471,A,F02 F13 F27
 anelli-fori-din472.csv,"anelli elastici e gole, fori 8–100","circlips and grooves, bores 8–100",DIN 472,A,F02 F13 F27
 spine-elastiche-iso8752.csv,spine elastiche 1–20 mm: diametri e taglio,spring pins 1–20 mm: diameters and shear,ISO 8752,A,F46
-cuscinetti-radiali-sfere.csv,181 cuscinetti a sfere fino a d 120: dimensioni; C e C0 tipici per 70,181 ball bearings up to d 120: dimensions; typical C and C0 for 70,ISO 15,A/C,F03 F14 F15 F19
+cuscinetti-radiali-sfere.csv,"181 cuscinetti a sfere fino a d 120: dimensioni e smusso; C e C0 tipici per 70","181 ball bearings up to d 120: dimensions and chamfer; typical C and C0 for 70",ISO 15,A/C,F03 F14 F15 F19 F67 F68
 profilati-ipe-hea-heb.csv,"IPE, HEA, HEB: dimensioni e proprietà statiche","IPE, HEA, HEB: dimensions and section properties",EN 10365,A,F14 F15 F23
 iso286-gradi-it.csv,gradi IT01–IT18 in µm fino a 500 mm,IT01–IT18 grades in µm up to 500 mm,ISO 286-1,A,F15 F17 F35
 iso286-scostamenti-alberi.csv,scostamenti fondamentali c–zc in µm,fundamental deviations c–zc in µm,ISO 286-1,A,F15 F17
@@ -36,5 +36,7 @@ inserti-a-caldo.csv,"inserti filettati M2–M10 per plastica: foro, parete","hea
 durezza-acciai.csv,"conversione HV, HB, HRB, HRC e Rm per acciai","conversion between HV, HB, HRB, HRC and Rm for steels",ISO 18265,A,F62 F63 F64
 proprieta-fisiche.csv,"E, G, ν, densità, dilatazione, conducibilità","E, G, ν, density, expansion, conductivity",,B,F04 F08 F09 F15 F31 F32 F33
 registro-iso-tutte.csv,"tutte le norme ISO pubblicate, oltre 33 000: edizione vigente, ritirate, sostituta","all published ISO standards, over 33,000: current edition, withdrawn ones, replacement",,A,F01
+spallamenti-cuscinetti.csv,"spallamento minimo e raccordo massimo per ogni smusso di cuscinetto","minimum shoulder height and maximum fillet for each bearing chamfer",DIN 5418,A,F67 F68
+fori-ciechi-din76.csv,"profondità in più del preforo oltre il filetto utile","extra tap drill depth beyond the full thread",DIN 76-1,A,F69 F70
 traduzioni.csv,traduzione inglese dei testi nelle tabelle,English translation of the texts in the tables,,,
 argomenti-assenti.csv,argomenti vicini che il manuale non tratta,related topics the handbook does not cover,,,

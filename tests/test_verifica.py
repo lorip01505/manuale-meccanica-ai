@@ -11,6 +11,7 @@ from comune import SKILL, comando, leggi_json
 
 from motore import verifica_regole
 from motore.base import imposta_lingua
+from motore.cad import cad
 from motore.norme import data_registro
 from motore.verifica import controlla_testo
 
@@ -51,6 +52,20 @@ class Casi(unittest.TestCase):
                 if not bene:
                     mancate.append((voce[posizione], trovati))
             self.assertEqual(mancate, [], lingua)
+
+    def test_script_cad(self):
+        """Le quote scritte come variabili: segnalate le righe sbagliate, e nessuna delle altre."""
+        for caso in leggi_json("casi_verifica.json")["script"]:
+            sbagliate = [esito.riga for esito in controlla_testo(caso["testo"]) if esito.livello in ("ERRORE", "AVVISO")]
+            self.assertEqual(sbagliate, caso["righe_sbagliate"], caso["testo"])
+
+    def test_le_quote_del_manuale_superano_il_controllo(self):
+        """Quello che «cad» dà da disegnare non deve mai essere segnalato da «verifica»."""
+        misure = ["foro-vite M3", "foro-vite M5 svasata", "foro-vite M8", "foro-filettato M6 alluminio", "sede-cuscinetto 6204", "sede-linguetta 25", "gola-anello albero 20", "gola-anello foro 47", "inserto M3", "attacco-motore 17"]
+        for richiesta in misure:
+            for formato in ("python", "testo"):
+                esiti = controlla_testo(cad([richiesta], formato)[0])
+                self.assertEqual([esito for esito in esiti if esito.livello in ("ERRORE", "AVVISO")], [], richiesta)
 
     def test_righe_escluse_apposta(self):
         testo = "Ø25 H7 = +0,025/0\n<!-- check: off -->\nØ25 H7 = +0,026/0\n<!-- check: on -->\nØ25 H7 = +0,027/0\n<!-- verifica: no -->\nISO 98765\n"

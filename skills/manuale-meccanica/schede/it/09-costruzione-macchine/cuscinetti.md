@@ -4,10 +4,10 @@ en: bearings
 titolo: Cuscinetti radiali rigidi a sfere: dimensioni, durata, sedi
 sezione: 09 Costruzione di macchine
 norme: [ISO 15, ISO 281, ISO 76, ISO 492, ISO 5753-1]
-parole: [cuscinetto, cuscinetto a sfere, 608, 6204, 6804, 61804, durata, L10, carico dinamico, sede cuscinetto, albero, alloggiamento, 2RS, ZZ, ball bearing, tolleranza sede cuscinetto, tolleranza albero cuscinetto]
-dati: [cuscinetti-radiali-sfere.csv]
+parole: [cuscinetto, cuscinetto a sfere, 608, 6204, 6804, 61804, durata, L10, carico dinamico, sede cuscinetto, albero, alloggiamento, 2RS, ZZ, ball bearing, tolleranza sede cuscinetto, tolleranza albero cuscinetto, spallamento, raccordo, sede]
+dati: [cuscinetti-radiali-sfere.csv, spallamenti-cuscinetti.csv]
 verifica: A/B/C
-fonti: [F03, F14, F15, F19]
+fonti: [F03, F14, F15, F19, F67, F68]
 ---
 # Cuscinetti radiali rigidi a sfere
 
@@ -138,6 +138,31 @@ ISO 281:2007 è in revisione: esiste il progetto ISO/DIS 281.
 | anello esterno rotante, carico leggero | g6 oppure h6 | M7 |
 
 Valori in mm: `python manuale.py tolleranza 20 k5`. In pratica d'officina k6 al posto di k5 è comune: riduce di più il gioco interno, valuta C3.
+
+## Spallamenti e raccordi (DIN 5418, F67 e F68)
+
+`python manuale.py cad sede-cuscinetto 6204` calcola tutto per una sigla. rs min è lo smusso del cuscinetto, colonna `rs_min_mm` del CSV.
+
+<!-- tabella: spallamenti-cuscinetti.csv | smusso rs min=rs_min_mm; raccordo ra max=ra_max_mm; altezza spallamento h min=h_min_mm -->
+| smusso rs min | raccordo ra max | altezza spallamento h min |
+|---|---|---|
+| 0.15 | 0.15 | 0.7 |
+| 0.2 | 0.2 | 0.9 |
+| 0.3 | 0.3 | 1.2 |
+| 0.6 | 0.6 | 2.1 |
+| 1 | 1 | 2.8 |
+| 1.1 | 1 | 3.5 |
+| 1.5 | 1.5 | 4.5 |
+| 2 | 2 | 5.5 |
+| 2.1 | 2 | 6 |
+| 3 | 2.5 | 7 |
+| 4 | 3 | 8.5 |
+<!-- /tabella -->
+
+- Albero: Ø spallamento ≥ d + 2·h. Alloggiamento: Ø foro dello spallamento ≤ D − 2·h.
+- h vale per le serie 60, 62 e 63; per le serie sottili 618, 619 e 160 bastano 0,2–1,1 mm in meno. I valori di NTN differiscono al massimo di 0,5 mm.
+- Il raccordo del pezzo deve essere più piccolo dello smusso del cuscinetto, altrimenti l'anello non appoggia.
+- Uno spallamento molto più alto tocca gabbia e schermi e impedisce l'uso dell'estrattore.
 
 ## Suffissi comuni
 

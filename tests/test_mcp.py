@@ -43,7 +43,7 @@ class Protocollo(unittest.TestCase):
         self.assertEqual(risposte[0]["result"]["protocolVersion"], "2025-06-18")
         self.assertIn("tools", risposte[0]["result"]["capabilities"])
         self.assertNotIn("resultType", risposte[1]["result"])
-        self.assertEqual([strumento["name"] for strumento in risposte[1]["result"]["tools"]], ["cerca", "leggi", "comando", "verifica"])
+        self.assertEqual([strumento["name"] for strumento in risposte[1]["result"]["tools"]], ["cerca", "quote", "leggi", "comando", "verifica"])
 
     def test_versione_sconosciuta(self):
         risposta = dialogo([richiesta(1, "initialize", protocolVersion="1999-01-01", capabilities={})])[0]
@@ -53,7 +53,7 @@ class Protocollo(unittest.TestCase):
         risposte = dialogo([richiesta(1, "server/discover", _meta=META), richiesta(2, "tools/list", _meta=META)], "en")
         self.assertIn("2026-07-28", risposte[0]["result"]["supportedVersions"])
         self.assertEqual(risposte[0]["result"]["resultType"], "complete")
-        self.assertEqual([strumento["name"] for strumento in risposte[1]["result"]["tools"]], ["search", "read", "command", "check"])
+        self.assertEqual([strumento["name"] for strumento in risposte[1]["result"]["tools"]], ["search", "dimensions", "read", "command", "check"])
         self.assertGreater(risposte[1]["result"]["ttlMs"], 0)
         futura = dialogo([richiesta(1, "tools/list", _meta={**META, "io.modelcontextprotocol/protocolVersion": "2099-01-01"})])[0]
         self.assertEqual(futura["error"]["code"], -32022)
@@ -84,6 +84,21 @@ class Strumenti(unittest.TestCase):
         self.assertIn("deflection", self.risposta_di("command", "en", line="calc beam case=cantilever-end F=100 L=300 section=tube:30x2"))
         for vietato in ("installa", "aggiorna-norme", "indicizza", "mcp", "verifica file.md", ""):
             self.assertIn("comandi ammessi", self.risposta_di("comando", errore=True, riga=vietato))
+
+    def test_quote_per_il_cad(self):
+        risposte = dialogo([
+            chiamata(1, "dimensions", features="bearing-seat 6204, screw-hole M5 socket"),
+            chiamata(2, "quote", elementi="foro-vite M5", misurate={"clearance_hole": 5.5, "counterbore_diameter": 8.5}),
+            chiamata(3, "quote", elementi=""), chiamata(4, "quote", elementi="foro-vite M5", misurate={"pippo": 1}),
+        ])
+        elementi = risposte[0]["result"]["structuredContent"]["features"]
+        self.assertEqual(elementi[0]["dimensions"]["housing_diameter"], {"value": 47.0, "class": "H7", "upper": 0.025, "lower": 0.0})
+        self.assertEqual(elementi[1]["dimensions"]["counterbore_diameter"]["value"], 10.0)
+        self.assertIn("housing diameter = 47 H7", risposte[0]["result"]["content"][0]["text"])
+        self.assertEqual([voce["ok"] for voce in risposte[1]["result"]["structuredContent"]["comparison"]], [True, False])
+        self.assertIn("DA RIVEDERE", risposte[1]["result"]["content"][0]["text"])
+        self.assertIn("sede-cuscinetto", risposte[2]["result"]["content"][0]["text"])
+        self.assertTrue(risposte[3]["result"]["isError"])
 
     def test_verifica(self):
         testo = self.risposta_di("verifica", testo="Ø25 H7 = +0,025/0 e rugosità ISO 1302")

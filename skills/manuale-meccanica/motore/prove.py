@@ -33,6 +33,16 @@ def numeri_del_testo(testo):
     return sorted(re.findall(r"\d+(?:\.\d+)?", corpo), key=float)
 
 
+def foro_da_sigla(sigla):
+    """Diametro del foro scritto nella sigla: 6204 → 20, 61801 → 12, 608 → 8, 618/5 → 5, 62/22 → 22."""
+    if "/" in sigla:
+        return float(sigla.split("/")[1])
+    if len(sigla) == 3:
+        return float(sigla[-1])
+    codice = int(sigla[-2:])
+    return {0: 10, 1: 12, 2: 15, 3: 17}.get(codice, 5 * codice)
+
+
 def prove():
     """(numero di controlli, errori) sui soli dati pubblici."""
     precedente = lingua()
@@ -72,6 +82,7 @@ def esegui_prove():
             controlla(segno * (numero(riga["d2_gola_mm"]) - numero(riga["d1_mm"])) > 0, f"{nome}: gola incoerente per {riga['d1_mm']}")
     for riga in leggi_csv("cuscinetti-radiali-sfere.csv"):
         controlla(numero(riga["d_mm"]) < numero(riga["D_mm"]), f"cuscinetto incoerente: {riga['sigla']}")
+        controlla(numero(riga["d_mm"]) == foro_da_sigla(riga["sigla"]), f"cuscinetto {riga['sigla']}: il foro {riga['d_mm']} non corrisponde al codice")
     for riga in leggi_csv("filettature-gas.csv"):
         altezza = 0.640327 * 25.4 / int(riga["filetti_per_pollice"])
         controlla(abs(numero(riga["d_mm"]) - 2 * altezza - numero(riga["D1_mm"])) < 0.002, f"filetto gas incoerente: {riga['sigla']}")

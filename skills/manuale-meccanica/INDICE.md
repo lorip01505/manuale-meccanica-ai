@@ -136,7 +136,7 @@ Leggi questo indice, poi apri **una sola** scheda. Verifica: A due fonti o calco
 | `dati/anelli-alberi-din471.csv` | anelli elastici e gole, alberi 3–100 | A |
 | `dati/anelli-fori-din472.csv` | anelli elastici e gole, fori 8–100 | A |
 | `dati/spine-elastiche-iso8752.csv` | spine elastiche 1–20 mm: diametri e taglio | A |
-| `dati/cuscinetti-radiali-sfere.csv` | 181 cuscinetti a sfere fino a d 120: dimensioni; C e C0 tipici per 70 | A/C |
+| `dati/cuscinetti-radiali-sfere.csv` | 181 cuscinetti a sfere fino a d 120: dimensioni e smusso; C e C0 tipici per 70 | A/C |
 | `dati/profilati-ipe-hea-heb.csv` | IPE, HEA, HEB: dimensioni e proprietà statiche | A |
 | `dati/iso286-gradi-it.csv` | gradi IT01–IT18 in µm fino a 500 mm | A |
 | `dati/iso286-scostamenti-alberi.csv` | scostamenti fondamentali c–zc in µm | A |
@@ -158,6 +158,8 @@ Leggi questo indice, poi apri **una sola** scheda. Verifica: A due fonti o calco
 | `dati/durezza-acciai.csv` | conversione HV, HB, HRB, HRC e Rm per acciai | A |
 | `dati/proprieta-fisiche.csv` | E, G, ν, densità, dilatazione, conducibilità | B |
 | `dati/registro-iso-tutte.csv` | tutte le norme ISO pubblicate, oltre 33 000: edizione vigente, ritirate, sostituta | A |
+| `dati/spallamenti-cuscinetti.csv` | spallamento minimo e raccordo massimo per ogni smusso di cuscinetto | A |
+| `dati/fori-ciechi-din76.csv` | profondità in più del preforo oltre il filetto utile | A |
 | `dati/traduzioni.csv` | traduzione inglese dei testi nelle tabelle |  |
 | `dati/argomenti-assenti.csv` | argomenti vicini che il manuale non tratta |  |
 

@@ -13,6 +13,7 @@ from .base import ErroreManuale, imposta_lingua, lingua, t
 COMANDI = {
     "cerca": ("search", "trova la risposta o le righe giuste", "find the answer or the right lines"),
     "leggi": ("read", "stampa una scheda o un suo paragrafo", "print a sheet or one of its sections"),
+    "cad": ("cad", "quote pronte da disegnare: sede-cuscinetto 6204, foro-vite M5", "ready-to-draw dimensions: bearing-seat 6204, screw-hole M5"),
     "tolleranza": ("fit", "ISO 286: 25 H7 oppure 25 H7/g6", "ISO 286: 25 H7 or 25 H7/g6"),
     "vite": ("screw", "vite metrica: dimensioni, fori, coppia", "metric screw: dimensions, holes, torque"),
     "filetto": ("thread", "filetto gas o trapezio: G1/2, Tr16x4", "pipe or trapezoidal thread: G1/2, Tr16x4"),
@@ -61,6 +62,12 @@ def crea_analizzatore():
     analizzatori["leggi"].add_argument("paragrafo", nargs="*")
     for nome in ("tolleranza", "filetto", "cuscinetto", "cinghia", "oring", "inserto", "motore", "flangia", "durezza", "profilo", "materiale", "norma"):
         analizzatori[nome].add_argument("richiesta", nargs="+")
+    analizzatori["cad"].add_argument("elementi", nargs="*", help="elemento e misura, più d'uno separati da virgola — feature and size, several separated by commas")
+    formato = analizzatori["cad"].add_mutually_exclusive_group()
+    formato.add_argument("--json", action="store_const", const="json", dest="formato", help="per altri programmi — for other programs")
+    formato.add_argument("--python", action="store_const", const="python", dest="formato", help="variabili Python — Python variables")
+    analizzatori["cad"].add_argument("--confronta", "--compare", nargs="+", dest="misurate", metavar="nome=valore", help="misure lette dal modello — dimensions read from the model")
+    analizzatori["cad"].add_argument("--lingua", "--lang", choices=("it", "en"), help="lingua della risposta — language of the answer")
     analizzatori["vite"].add_argument("sigla")
     analizzatori["vite"].add_argument("classe", nargs="?", default="8.8")
     analizzatori["vite"].add_argument("--mu", type=float, default=0.12, help="attrito (predefinito 0.12) — friction")
@@ -152,6 +159,9 @@ def esegui(argomenti_riga):
     nome = INGLESI.get(argomenti.comando, argomenti.comando)
     if argomenti.comando in INGLESI and argomenti.comando not in COMANDI:
         imposta_lingua("en")
+    elif argomenti.comando == "cad":
+        from .cad import lingua_elementi
+        imposta_lingua(argomenti.lingua or lingua_elementi(argomenti.elementi) or lingua())
     elif argomenti.comando not in ("oring", "mcp"):
         imposta_lingua("it")
 
@@ -161,6 +171,9 @@ def esegui(argomenti_riga):
     if nome == "leggi":
         from .ricerca import leggi
         return leggi(argomenti.id, argomenti.paragrafo), 0
+    if nome == "cad":
+        from .cad import cad
+        return cad(argomenti.elementi, argomenti.formato or "testo", argomenti.misurate or ())
     if nome == "tolleranza":
         from .tolleranze import tolleranza
         return tolleranza(" ".join(argomenti.richiesta)), 0

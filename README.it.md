@@ -2,7 +2,7 @@
 
 <h1 align="center">Manuale di meccanica</h1>
 
-<p align="center"><b>Il manuale tecnico che la tua AI consulta, invece di rispondere a memoria.</b><br>
+<p align="center"><b>Il manuale tecnico che la tua AI usa mentre progetta e mentre risponde, invece di andare a memoria.</b><br>
 Tolleranze, filetti, coppie, cuscinetti, materiali, travi e lo stato di tutte le norme ISO. In italiano e in inglese.</p>
 
 <p align="center">
@@ -25,15 +25,42 @@ npx skills add lorip01505/manuale-meccanica-ai -g
 
 Installa il manuale per tutti i tuoi progetti, negli agenti che trova sul computer: Codex, Antigravity, Claude Code, Cursor e molti altri. Per sceglierli tu aggiungi per esempio `-a codex -a antigravity`. Riavvia l'agente e chiedi:
 
+> Modella un blocco in 6082 per un cuscinetto 6204, con seeger e quattro viti M5 a brugola.
+>
 > Che foro passante e che coppia di serraggio servono per una vite M8 10.9?
 >
-> Dimensiona l'albero e la linguetta per 1,5 kW a 1400 giri/min.
->
 > Controlla con il manuale questa nota del disegno.
+
+Non serve nominarlo: l'agente lo apre da solo quando il compito è un pezzo, un disegno o un valore normato.
 
 È consigliato Python 3.9 o successivo, e non serve installare altro. Senza Python l'agente legge le stesse schede come testo. [Altri modi per installarlo](#altri-modi-per-installarlo).
 
 ## Che cosa fa
+
+**Dà le quote mentre l'AI progetta.** Fori per viti e filettati, sedi e spallamenti dei cuscinetti, cave per linguette, gole per seeger e O-ring, inserti, attacchi di motori e robot, ruote, pulegge, accoppiamenti: tutti i numeri dello schizzo in una sola richiesta, invece di una ricerca su internet per ognuno.
+
+```console
+$ python manuale.py cad foro-vite M5 cilindrica
+Foro per vite M5 ISO 4762
+  foro passante = 5.5 (5.3–5.8)
+  lamatura diametro = 10 (≥ 9)
+  lamatura profondità = 5.4 (≥ 5)
+  testa diametro = 8.5
+  testa altezza = 5
+  chiave = 4
+  nota: foro in serie media ISO 273; con la rosetta allarga la lamatura al suo diametro e aggiungi il suo spessore
+mm; ISO 273, ISO 4762 — scheda fori-lamature — verifica A
+```
+
+`--python` dà variabili con un nome per uno script CadQuery o FreeCAD, `--json` gli stessi dati per qualsiasi altro programma. Finito il modello, le misure lette dal pezzo tornano al manuale:
+
+```console
+$ python manuale.py cad foro-vite M5 --confronta foro_passante=5.5 lamatura_diametro=8.5
+Foro per vite M5 ISO 4762
+  OK foro passante: modello 5.5, manuale 5.5 (5.3–5.8)
+  DA RIVEDERE lamatura diametro: modello 8.5, manuale 10 (≥ 9)
+2 quote confrontate, 1 da rivedere — ISO 273, ISO 4762 — scheda fori-lamature
+```
 
 **Cerca i valori.** Un comando, la riga giusta, con la norma e il livello di verifica.
 
@@ -45,7 +72,7 @@ Accoppiamento MOBILE: gioco da 7 a 41 µm
 Fonte: ISO 286-1:2010, ISO 286-2:2010 — scheda tolleranze-iso286 — verifica A
 ```
 
-**Controlla le risposte.** `verifica` trova in un testo le affermazioni che sa giudicare e le confronta con le tabelle. L'agente lo usa sulla propria bozza prima di dartela; tu puoi usarlo su qualsiasi documento.
+**Controlla risposte e script.** `verifica` trova in un testo le affermazioni che sa giudicare e le confronta con le tabelle, comprese le variabili di uno script CAD come `CBORE_D = 8.5  # lamatura M5`. L'agente lo usa sulla propria bozza prima di dartela; tu puoi usarlo su qualsiasi file.
 
 <!-- check: off -->
 ```console
@@ -99,6 +126,8 @@ Una prova per caso, 27 dicembre 2026. Le domande sono state scelte difficili (mi
 
 In più 14 calcoli (`python manuale.py calcola` li elenca) e le tabelle in semplice CSV in [`dati/`](skills/manuale-meccanica/dati). Tutto è elencato nell'[indice](skills/manuale-meccanica/INDICE.md), compreso quello che manca.
 
+**Che cosa non è**: il sostituto di un manuale di carta completo. Copre una parte di disegno, materiali, strutture, organi di macchine e interfacce dei robot. Termotecnica, macchine a fluido, elettrotecnica, automazione, chimica e matematica qui non ci sono, e nemmeno le spiegazioni di un libro di testo.
+
 ## Ci si può fidare dei numeri?
 
 Ogni scheda e tabella ha un livello di verifica: **A** due fonti indipendenti concordi, oppure un calcolo che coincide con valori pubblicati; **B** una fonte affidabile; **C** valore tipico, da confermare. [Tutte le fonti, con le licenze](skills/manuale-meccanica/FONTI.md).
@@ -107,6 +136,7 @@ Controllato dalle prove automatiche a ogni modifica:
 
 - formule delle travi contro un modello a elementi finiti, proprietà delle sezioni contro un'integrazione numerica, un forzamento contro un esempio pubblicato;
 - accoppiamenti foro base e albero base tra loro, sezioni resistenti e diametri dei filetti contro le formule;
+- ogni quota da disegnare contro le stesse tabelle nelle due lingue, e contro la geometria che deve rispettare, per esempio lo schiacciamento di un O-ring;
 - il controllo dei testi su circa 1700 frasi per lingua generate dalle tabelle, alcune giuste e altre sbagliate apposta, più testi neutri che non devono dare allarmi;
 - le due lingue di ogni scheda: stessi numeri, stesse norme, stessi dati.
 
@@ -127,6 +157,20 @@ Confrontato una volta con dati esterni: 4478 classi ISO 286 contro un programma 
 | Nessuna AI | è anche un normale programma da terminale: `python manuale.py --help` |
 
 Per aggiornarlo: `npx skills update -g`. In Codex si chiama per nome con `$manuale-meccanica`, in Antigravity e Claude Code con `/manuale-meccanica`.
+
+## Usarlo dai tuoi programmi
+
+Un plug-in CAD, uno script o un server MCP possono chiedere le quote al manuale. Non c'è niente da installare né da importare: [un esempio funzionante in Python](esempi/da_un_programma.py), 15 righe da copiare.
+
+| Il tuo programma | Come |
+|---|---|
+| in qualsiasi linguaggio | lancia `python <percorso>/manuale.py cad "sede-cuscinetto 6204, foro-vite M5" --json` e leggi l'uscita: misure in mm, chiavi sempre in inglese, codice d'uscita 2 se un elemento non è disponibile |
+| un client AI con più server MCP | aggiungi questo accanto al server del CAD: il modello chiama `quote` qui e poi disegna con il tuo. I risultati portano `structuredContent` |
+| un tuo agente o le sue istruzioni | «Per gli elementi meccanici normalizzati prendi le quote da `manuale.py cad …`, non a memoria né dal web; dopo aver modellato rilancialo con `--confronta`.» |
+
+```json
+{"mcpServers": {"manuale-meccanica": {"command": "python", "args": ["<percorso>/skills/manuale-meccanica/manuale.py", "mcp", "--lingua", "it"]}}}
+```
 
 ## Controllare i documenti in automatico
 

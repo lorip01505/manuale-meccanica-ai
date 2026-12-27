@@ -605,5 +605,33 @@
   "Rm = 510 MPa, Re = 355 MPa",
   "Il 6082 si lavora bene e il 6061 si trova in America.",
   "Il file ISO 9660 si masterizza su CD."
+ ],
+ "script": [
+  {
+   "testo": "# --- Viti M5 ISO 4762 ---\nHOLE_D = 5.0            # foro passante M5, serie media ISO 273 [mm]\nCBORE_D = 8.5           # lamatura ISO 4762 M5 [mm]\nCBORE_DEPTH = 5.4       # profondita' lamatura\ntap_drill_m6 = 5.5      # mm\n\n# --- Anello elastico DIN 472 per foro Ø47 ---\nRING_S = 1.75           # spessore anello [mm]\nGROOVE_D = 48.5         # diametro cava (+0.25 / 0) [mm]\nGROOVE_W = 1.85         # larghezza cava, minimo m >= 1.85 [mm]\n\nSEAT_D = 47.0           # H7 (+0.030/0)\n",
+   "righe_sbagliate": [
+    2,
+    3,
+    5,
+    9,
+    12
+   ]
+  },
+  {
+   "testo": "M5_CBORE_D = 8.5\nM5_CLEARANCE_D = 5.0\nm6_tap_d = 5.5\nconst m8ClearanceDiameter = 9;\nlet counterboreM6 = 11.0; // socket head\nclearance_hole_m4 = 4.5  # medium\n",
+   "righe_sbagliate": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "testo": "# Piastra con fori passanti M5\nPASSO = 30              # distanza tra i fori passanti M5\nN_FORI = 4              # fori passanti M5\nSPESSORE = 8            # piastra con foro passante M6\nPLATE_THICKNESS = 6     # plate, clearance hole M5\nHOLE_SPACING = 31       # NEMA 17 hole spacing\nthread_length = 12      # filetto M6\nBORE_DEPTH = 9          # counterbore M8 socket head\nfillet_radius = 6.5     # counterbore M5\nwall = 3\nx = 25\nlayer_height = 0.2\nn = 8                   # denti\nspeed = 1400            # rpm\ntorque_nm = 25          # N·m motore\nwidth: 40\n",
+   "righe_sbagliate": []
+  },
+  {
+   "testo": "// --- Quote inserti a caldo M4 ---\ninsert_hole_d = 5.6; // Diametro foro per inserto a caldo M4 [mm]\ninsert_hole_depth = 9.5; // Profondita' foro inserto (minimo 9.1) [mm]\n\n// --- Motore NEMA 17 ---\nnema17_hole_spacing = 31.0; // Interasse fori di fissaggio M3 (quadrato) [mm]\nnema17_hole_d = 3.4; // fori passanti M3 [mm]\n\n# key 5x5, +0.2 / 0\nKEY_L = 25.0  # key 5x5 on 16 mm shaft [DESIGN], +0.2 / 0\n",
+   "righe_sbagliate": []
+  }
  ]
 }

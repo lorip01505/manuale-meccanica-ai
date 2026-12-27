@@ -26,6 +26,7 @@ Licence text: https://creativecommons.org/licenses/by/4.0/legalcode — changes:
 - standards-mcp-server, https://github.com/ottonic/standards-mcp-server — Copyright (c) 2025-2026 Matt Mohandiss
 - ISO 2768 & ISO 286 CNC Tolerance Reference, https://github.com/zpvantech/iso-2768-286-cnc-tolerance-reference — Copyright (c) 2026 VANTECH CNC (Suzhou Vantech Metal Products Co., Ltd.)
 - kernelCAD standards tables, https://kernelcad.com/standards/ — Copyright (c) kernelCAD
+- din-76-undercuts, https://github.com/zencnc/din-76-undercuts — Copyright (c) 2026 ZENCNC
 
 The following notice applies to each of them:
 

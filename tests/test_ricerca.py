@@ -38,6 +38,7 @@ class Ricerca(unittest.TestCase):
             "coppia di serraggio M8 10.9": "vite M8 10.9", "gioco Ø25 H7/g6": "tolleranza 25 H7/g6", "H7/g6 per Ø25": "tolleranza 25 H7/g6",
             "cuscinetto 6204": "cuscinetto 6204", "seeger albero 20": "anello albero 20", "linguetta per albero 25": "linguetta 25", "peso IPE 200": "profilo IPE200",
             "ISO 1302 è ancora valida": "norma ISO 1302", "o-ring 20x2,5": "oring 20x2.5", "filetto G1/2": "filetto G1/2", "45 HRC in MPa": "durezza 45HRC",
+            "sede per cuscinetto 6204": "cad sede-cuscinetto 6204", "6204 housing tolerance": "cad sede-cuscinetto 6204", "foro cieco M6 profondità": "cad foro-filettato M6",
             "cinghia GT2": "cinghia GT2", "puleggia GT2 da 20 denti": "cinghia GT2 20", "GT2 pulley 20 teeth": "cinghia GT2 20", "20T HTD5M pulley": "cinghia HTD5M 20", "inserto M3 plastica": "inserto M3", "fori motore NEMA 17": "motore 17",
             "spina elastica Ø6 taglio": "spina 6", "flangia ISO 9409-1-50-4-M6": "flangia 50-4-M6", "snervamento S355": "materiale S355",
         }
